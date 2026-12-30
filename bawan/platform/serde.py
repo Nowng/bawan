@@ -75,7 +75,11 @@ def _msgpack_dict_to_dataframe(payload: dict[str, Any]) -> pd.DataFrame:
 
     if payload.get("index_type") == "datetime":
         dt_index = normalize_timezone(pd.to_datetime(payload["index_data"]))
-        inferred_freq = pd.infer_freq(dt_index)
+        # Opt in to pandas' future infer_freq behavior (BaseOffset instead of
+        # str) so no Pandas4Warning fires; DatetimeIndex.freq accepts both.
+        # See docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md P0-0.11.
+        with pd.option_context("future.infer_freq_returns_offset", True):
+            inferred_freq = pd.infer_freq(dt_index)
         if inferred_freq is not None:
             dt_index.freq = inferred_freq
         df.index = dt_index
@@ -125,7 +129,11 @@ def _json_envelope_to_dataframe(payload: dict[str, Any]) -> pd.DataFrame:
 
     if payload.get("index_type") == "datetime":
         dt_index = normalize_timezone(pd.to_datetime(df.index))
-        inferred_freq = pd.infer_freq(dt_index)
+        # Opt in to pandas' future infer_freq behavior (BaseOffset instead of
+        # str) so no Pandas4Warning fires; DatetimeIndex.freq accepts both.
+        # See docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md P0-0.11.
+        with pd.option_context("future.infer_freq_returns_offset", True):
+            inferred_freq = pd.infer_freq(dt_index)
         if inferred_freq is not None:
             dt_index.freq = inferred_freq
         df.index = dt_index

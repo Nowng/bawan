@@ -4,12 +4,14 @@
 
 import json
 import logging
+import warnings
 from datetime import UTC, datetime
 from typing import cast
 
 import numpy as np
 import pandas as pd
 import pytest
+from pandas.errors import Pandas4Warning
 
 from bawan.platform.serde import deserialize, ensure_timezone_naive, serialize
 
@@ -96,3 +98,26 @@ def test_dataframe_with_datetime_column_round_trips():
     result = deserialize(serialize(df))
     assert list(result["as_of"]) == list(df["as_of"])
     assert list(result["Open"]) == list(df["Open"])
+
+
+def test_infer_freq_regular_index_does_not_warn_pandas4():
+    # Phase 0 item 0.11: pandas 3.x warns that infer_freq will return a
+    # BaseOffset instead of a string (Pandas4Warning). serde opts into the
+    # future behavior, so a regular daily index must round-trip warning-free.
+    df = _ohlcv()
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", Pandas4Warning)
+        result = deserialize(serialize(df))
+    pd.testing.assert_frame_equal(result, df)
+
+
+def test_infer_freq_json_envelope_does_not_warn_pandas4():
+    # The JSON-envelope fallback path (non-index datetime64 column forces
+    # msgpack failure) infers the index frequency the same way; it must also
+    # be warning-free.
+    df = _ohlcv()
+    df["as_of"] = pd.date_range("2026-02-01", periods=5, freq="D")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", Pandas4Warning)
+        result = deserialize(serialize(df))
+    assert list(result["as_of"]) == list(df["as_of"])
