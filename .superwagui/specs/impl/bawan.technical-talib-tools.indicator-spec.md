@@ -9,8 +9,8 @@ confidence: 0.9
 title: Define a curated indicator specification
 sources:
   - path: bawan/technical/talib_tools.py
-    startLine: 93
-    endLine: 108
+    startLine: 94
+    endLine: 109
     digest: sha256:cf9d7be160f19851c0cc57571607b2f374cf48d1d8da343397940c21554082a8
     certainty: static
 edges: []

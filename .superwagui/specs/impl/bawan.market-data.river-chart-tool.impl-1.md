@@ -9,8 +9,8 @@ confidence: 0.9
 title: 河流圖實作：valuation_river＋valuation_history service
 sources:
   - path: bawan/market_data/market/valuation_river.py
-    startLine: 54
-    endLine: 111
+    startLine: 53
+    endLine: 110
     digest: sha256:36d0e54c2a7fa79a504a3594a5c0f368da6847b0eb78c9558027c9daf900944a
     certainty: static
   - path: bawan/market_data/services/valuation_history.py

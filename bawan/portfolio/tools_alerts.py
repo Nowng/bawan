@@ -14,6 +14,8 @@ from sqlalchemy import Engine
 from sqlalchemy.orm import sessionmaker
 
 from bawan.platform.db import ensure_schema, session_scope
+from bawan.platform.decorators import handle_api_errors
+from bawan.platform.errors import InvalidArgument
 from bawan.portfolio import alerts
 from bawan.portfolio.data import (
     METADATA,
@@ -78,6 +80,7 @@ def _require_engine() -> Engine:
     return _engine
 
 
+@handle_api_errors()
 def portfolio_price_alert_add(
     symbol: str,
     condition_type: str,
@@ -95,20 +98,18 @@ def portfolio_price_alert_add(
         note: 備註（可選，最长 200 字）。
 
     Returns:
-        成功：{"status": "success", "rule": {...}}；失敗：{"status": "error", "error": "..."}。
+        成功：{"status": "success", "rule": {...}}；失敗：例外經 @handle_api_errors 映射為 ToolError。
 
     Example:
         portfolio_price_alert_add("2330", "price_above", 900.5, note="突破前高")
     """
     _ensure_schema_once()  # seam check raises before the error-dict wrapper
-    try:
-        with session_scope(_require_session_factory(), sqlite_immediate=True) as session:
-            rule = add_price_alert_rule(session, symbol, condition_type, threshold, note=note)
-        return {"status": "success", "rule": rule}
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    with session_scope(_require_session_factory(), sqlite_immediate=True) as session:
+        rule = add_price_alert_rule(session, symbol, condition_type, threshold, note=note)
+    return {"status": "success", "rule": rule}
 
 
+@handle_api_errors()
 def portfolio_price_alert_remove(rule_id: str) -> dict[str, Any]:
     """删除一條價格警示規則。
 
@@ -116,20 +117,18 @@ def portfolio_price_alert_remove(rule_id: str) -> dict[str, Any]:
         rule_id: 規則 id（portfolio_price_alert_add 回傳的 rule.id）。
 
     Returns:
-        成功：{"status": "success", "removed": true}；找不到或失败：
-        {"status": "error", "error": "..."}。
+        成功：{"status": "success", "removed": true}；找不到或失败：例外
+        經 @handle_api_errors 映射為 ToolError。
     """
-    _ensure_schema_once()  # seam check raises before the error-dict wrapper
-    try:
-        with session_scope(_require_session_factory(), sqlite_immediate=True) as session:
-            removed = remove_price_alert_rule(session, rule_id)
-        if not removed:
-            return {"status": "error", "error": f"rule not found: {rule_id}"}
-        return {"status": "success", "removed": True}
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    _ensure_schema_once()  # seam check raises before the tool body
+    with session_scope(_require_session_factory(), sqlite_immediate=True) as session:
+        removed = remove_price_alert_rule(session, rule_id)
+    if not removed:
+        raise InvalidArgument(f"rule not found: {rule_id}")
+    return {"status": "success", "removed": True}
 
 
+@handle_api_errors()
 def portfolio_price_alert_list(enabled_only: bool = False) -> dict[str, Any]:
     """列出价格警示規則。
 
@@ -139,17 +138,15 @@ def portfolio_price_alert_list(enabled_only: bool = False) -> dict[str, Any]:
     Returns:
         {"status": "success", "rules": [{"id", "symbol", "condition_type",
         "threshold", "enabled", "note", "created_at", "updated_at"}, ...]}；
-        失败：{"status": "error", "error": "..."}。
+        失败：例外經 @handle_api_errors 映射為 ToolError。
     """
-    _ensure_schema_once()  # seam check raises before the error-dict wrapper
-    try:
-        with session_scope(_require_session_factory()) as session:
-            rules = list_price_alert_rules(session, enabled_only=enabled_only)
-        return {"status": "success", "rules": rules}
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    _ensure_schema_once()  # seam check raises before the tool body
+    with session_scope(_require_session_factory()) as session:
+        rules = list_price_alert_rules(session, enabled_only=enabled_only)
+    return {"status": "success", "rules": rules}
 
 
+@handle_api_errors()
 async def price_alert_check() -> dict[str, Any]:
     """價格警示 one-shot 掃描（pull-based：呼叫時才評估，無主動推播）。
 
@@ -160,24 +157,21 @@ async def price_alert_check() -> dict[str, Any]:
     Returns:
         {"status": "success", "rules_checked": int, "triggers": [...],
         "skipped": [...], "evaluated_at": ISO, "notes": [...]};
-        失败：{"status": "error", "error": "..."}。
+        失败：例外經 @handle_api_errors 映射為 ToolError。
 
     Example:
         price_alert_check()  # 回傳本次掃描摘要與命中清單
     """
     _ensure_schema_once()  # seam check raises before the error-dict wrapper
-    try:
-        result = await alerts.scan_all()
-        return {
-            "status": "success",
-            "rules_checked": result["rules_checked"],
-            "triggers": result["triggers"],
-            "skipped": result["skipped"],
-            "evaluated_at": result["evaluated_at"],
-            "notes": ["pull-based：僅在呼叫時評估，無主動推播"],
-        }
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    result = await alerts.scan_all()
+    return {
+        "status": "success",
+        "rules_checked": result["rules_checked"],
+        "triggers": result["triggers"],
+        "skipped": result["skipped"],
+        "evaluated_at": result["evaluated_at"],
+        "notes": ["pull-based：僅在呼叫時評估，無主動推播"],
+    }
 
 
 def register(registrar: "ToolRegistrar") -> None:

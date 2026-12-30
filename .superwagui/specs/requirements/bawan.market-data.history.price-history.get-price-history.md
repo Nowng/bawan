@@ -9,9 +9,9 @@ confidence: 0.9
 title: Fetch one ticker's cached OHLCV history
 sources:
   - path: bawan/market_data/history/price_history.py
-    startLine: 67
-    endLine: 78
-    digest: sha256:3bd78d61b3805ab01cc7829670f0143944afa717cf70581290fde14510ce847d
+    startLine: 71
+    endLine: 79
+    digest: sha256:85e50a06a1c83539338da5754015aee51c22515dec142baa46a389275706ff43
     certainty: static
 edges: []
 review:

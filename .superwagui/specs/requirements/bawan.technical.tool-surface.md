@@ -9,33 +9,33 @@ confidence: 0.85
 title: Technical Tool Surface
 sources:
   - path: bawan/technical/ta_tools.py
-    startLine: 19
-    endLine: 27
+    startLine: 20
+    endLine: 28
     digest: sha256:a7dc1803eb685f33d3f4e3d7384a9f222007b902c12186426a680cfdd90c4ecd
     certainty: static
   - path: bawan/technical/ta_tools.py
-    startLine: 19
-    endLine: 27
+    startLine: 20
+    endLine: 28
     digest: sha256:a7dc1803eb685f33d3f4e3d7384a9f222007b902c12186426a680cfdd90c4ecd
     certainty: static
   - path: bawan/technical/ta_tools.py
-    startLine: 19
-    endLine: 27
+    startLine: 20
+    endLine: 28
     digest: sha256:a7dc1803eb685f33d3f4e3d7384a9f222007b902c12186426a680cfdd90c4ecd
     certainty: static
   - path: bawan/technical/ta_tools.py
-    startLine: 19
-    endLine: 27
+    startLine: 20
+    endLine: 28
     digest: sha256:a7dc1803eb685f33d3f4e3d7384a9f222007b902c12186426a680cfdd90c4ecd
     certainty: static
   - path: bawan/technical/ta_tools.py
-    startLine: 19
-    endLine: 27
+    startLine: 20
+    endLine: 28
     digest: sha256:a7dc1803eb685f33d3f4e3d7384a9f222007b902c12186426a680cfdd90c4ecd
     certainty: static
   - path: bawan/technical/ta_tools.py
-    startLine: 19
-    endLine: 27
+    startLine: 20
+    endLine: 28
     digest: sha256:a7dc1803eb685f33d3f4e3d7384a9f222007b902c12186426a680cfdd90c4ecd
     certainty: static
 edges: []

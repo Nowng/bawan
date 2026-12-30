@@ -1,4 +1,8 @@
-"""technical_detect_patterns 工具殼契約：註冊名、錯誤契約（dict 不 raise）、happy path。
+"""technical_detect_patterns 工具殼契約：註冊名、ToolError 錯誤契約、happy path。
+
+P2（tech-debt）後錯誤通道統一為 fastmcp ToolError——失敗路徑不再回
+{"status": "error"} dict，改 pytest.raises(ToolError)。工具殼在
+bawan/technical/ta_tools.py；patterns service 本體維持 raise ValueError 契約。
 
 價格 seam（裁示 3）：經 `service._market_data`（PriceHistoryAdapter，還原權息
 adjusted bars）取 OHLCV；測試以 stub market_data 离线验证窗口默认值、大写栏位
@@ -10,6 +14,7 @@ from datetime import date, timedelta
 
 import pandas as pd
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.technical import ta_tools
 
@@ -173,33 +178,33 @@ def test_empty_history_returns_zero_candles(restore_service):
     assert payload["detections"] == []
 
 
-def test_unknown_pattern_returns_error_dict(restore_service):
+def test_unknown_pattern_raise_tool_error(restore_service):
     ta_tools.configure(_FakeService(_StubMarketData()))
-    payload = _run(
-        ta_tools.technical_detect_patterns(
-            "2330", start_date="2024-06-03", patterns=["not_a_pattern"]
+    with pytest.raises(ToolError) as exc_info:
+        _run(
+            ta_tools.technical_detect_patterns(
+                "2330", start_date="2024-06-03", patterns=["not_a_pattern"]
+            )
         )
-    )
-    assert payload["status"] == "error"
-    assert "not_a_pattern" in payload["error"]
+    assert "not_a_pattern" in str(exc_info.value)
 
 
-def test_invalid_date_returns_error_dict(restore_service):
+def test_invalid_date_raise_tool_error(restore_service):
     ta_tools.configure(_FakeService(_StubMarketData()))
-    payload = _run(ta_tools.technical_detect_patterns("2330", start_date="2024-13-99"))
-    assert payload["status"] == "error"
-    assert isinstance(payload["error"], str) and payload["error"]
+    with pytest.raises(ToolError) as exc_info:
+        _run(ta_tools.technical_detect_patterns("2330", start_date="2024-13-99"))
+    assert "month must be in 1..12" in str(exc_info.value)
 
 
-def test_market_data_failure_returns_error_dict(restore_service):
+def test_market_data_failure_raise_tool_error(restore_service):
     ta_tools.configure(_FakeService(_StubMarketData(exc=RuntimeError("boom"))))
-    payload = _run(ta_tools.technical_detect_patterns("2330", start_date="2024-06-03"))
-    assert payload["status"] == "error"
-    assert "boom" in payload["error"]
+    with pytest.raises(ToolError) as exc_info:
+        _run(ta_tools.technical_detect_patterns("2330", start_date="2024-06-03"))
+    assert "boom" in str(exc_info.value)
 
 
-def test_not_configured_returns_error_dict(restore_service):
+def test_not_configured_raise_tool_error(restore_service):
     ta_tools._service = None
-    payload = _run(ta_tools.technical_detect_patterns("2330", start_date="2024-06-03"))
-    assert payload["status"] == "error"
-    assert "configure" in payload["error"]
+    with pytest.raises(ToolError) as exc_info:
+        _run(ta_tools.technical_detect_patterns("2330", start_date="2024-06-03"))
+    assert "configure" in str(exc_info.value)

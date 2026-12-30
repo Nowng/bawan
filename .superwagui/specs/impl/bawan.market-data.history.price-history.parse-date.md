@@ -9,8 +9,8 @@ confidence: 0.9
 title: Parse an optional ISO date string
 sources:
   - path: bawan/market_data/history/price_history.py
-    startLine: 54
-    endLine: 55
+    startLine: 57
+    endLine: 58
     digest: sha256:d6ebd5583ce0e21eeb7816aeb3d6ea963871fe226be228cdc9ee644727f40565
     certainty: static
 edges: []

@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.backtest import tools
 from bawan.backtest.types import (
@@ -328,19 +329,17 @@ def stub_service():
 # ---------------------------------------------------------------------------
 
 
-async def test_unconfigured_service_returns_configure_error_payload():
+async def test_unconfigured_service_raises_tool_error():
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    result = await tools.backtesting_list_strategies()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_list_strategies()
 
-    assert result == {
-        "status": "error",
-        "error": "backtesting.tools: configure(service) was not called",
-    }
+    assert "configure(service) was not called" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
-# success / error payload per tool
+# success / ToolError raise per tool
 # ---------------------------------------------------------------------------
 
 
@@ -373,12 +372,13 @@ async def test_run_backtest_success(stub_service):
     ]
 
 
-async def test_run_backtest_error_payload(stub_service):
+async def test_run_backtest_raises_tool_error(stub_service):
     stub_service.raise_on["run_backtest"] = ValueError("insufficient history")
 
-    result = await tools.backtesting_run_backtest("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_run_backtest("AAPL")
 
-    assert result == {"status": "error", "error": "insufficient history"}
+    assert "insufficient history" in str(exc_info.value)
 
 
 async def test_optimize_strategy_success(stub_service):
@@ -388,12 +388,13 @@ async def test_optimize_strategy_success(stub_service):
     assert result["symbol"] == "AAPL"
 
 
-async def test_optimize_strategy_error_payload(stub_service):
+async def test_optimize_strategy_raises_tool_error(stub_service):
     stub_service.raise_on["optimize_strategy"] = ValueError("boom")
 
-    result = await tools.backtesting_optimize_strategy("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_optimize_strategy("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_walk_forward_analysis_success(stub_service):
@@ -403,12 +404,13 @@ async def test_walk_forward_analysis_success(stub_service):
     assert result["periods_tested"] == 1
 
 
-async def test_walk_forward_analysis_error_payload(stub_service):
+async def test_walk_forward_analysis_raises_tool_error(stub_service):
     stub_service.raise_on["walk_forward_analysis"] = ValueError("boom")
 
-    result = await tools.backtesting_walk_forward_analysis("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_walk_forward_analysis("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_monte_carlo_simulation_success(stub_service):
@@ -418,12 +420,13 @@ async def test_monte_carlo_simulation_success(stub_service):
     assert result["num_simulations"] == 100
 
 
-async def test_monte_carlo_simulation_error_payload(stub_service):
+async def test_monte_carlo_simulation_raises_tool_error(stub_service):
     stub_service.raise_on["monte_carlo_simulation"] = ValueError("boom")
 
-    result = await tools.backtesting_monte_carlo_simulation("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_monte_carlo_simulation("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_compare_strategies_success(stub_service):
@@ -435,12 +438,13 @@ async def test_compare_strategies_success(stub_service):
     assert stub_service.calls["compare_strategies"][0][1]["strategies"] == ["sma_cross"]
 
 
-async def test_compare_strategies_error_payload(stub_service):
+async def test_compare_strategies_raises_tool_error(stub_service):
     stub_service.raise_on["compare_strategies"] = ValueError("boom")
 
-    result = await tools.backtesting_compare_strategies("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_compare_strategies("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_list_strategies_success(stub_service):
@@ -450,12 +454,13 @@ async def test_list_strategies_success(stub_service):
     assert result["total_count"] == 1
 
 
-async def test_list_strategies_error_payload(stub_service):
+async def test_list_strategies_raises_tool_error(stub_service):
     stub_service.raise_on["list_strategies"] = ValueError("boom")
 
-    result = await tools.backtesting_list_strategies()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_list_strategies()
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_backtest_portfolio_success(stub_service):
@@ -465,14 +470,15 @@ async def test_backtest_portfolio_success(stub_service):
     assert stub_service.calls["backtest_portfolio"][0][0] == ["AAPL", "MSFT"]
 
 
-async def test_backtest_portfolio_error_payload(stub_service):
+async def test_backtest_portfolio_raises_tool_error(stub_service):
     stub_service.raise_on["backtest_portfolio"] = ValueError(
         "No symbols could be backtested"
     )
 
-    result = await tools.backtesting_backtest_portfolio(["AAPL"])
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_backtest_portfolio(["AAPL"])
 
-    assert result == {"status": "error", "error": "No symbols could be backtested"}
+    assert "No symbols could be backtested" in str(exc_info.value)
 
 
 async def test_run_ml_strategy_backtest_success(stub_service):
@@ -482,12 +488,13 @@ async def test_run_ml_strategy_backtest_success(stub_service):
     assert result["ml_metrics"]["strategy_type"] == "ml_predictor"
 
 
-async def test_run_ml_strategy_backtest_error_payload(stub_service):
+async def test_run_ml_strategy_backtest_raises_tool_error(stub_service):
     stub_service.raise_on["run_ml_strategy_backtest"] = ValueError("boom")
 
-    result = await tools.backtesting_run_ml_strategy_backtest("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_run_ml_strategy_backtest("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_train_ml_predictor_success(stub_service):
@@ -497,12 +504,13 @@ async def test_train_ml_predictor_success(stub_service):
     assert result["symbol"] == "AAPL"
 
 
-async def test_train_ml_predictor_error_payload(stub_service):
+async def test_train_ml_predictor_raises_tool_error(stub_service):
     stub_service.raise_on["train_ml_predictor"] = ValueError("boom")
 
-    result = await tools.backtesting_train_ml_predictor("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_train_ml_predictor("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_analyze_market_regimes_success(stub_service):
@@ -512,12 +520,13 @@ async def test_analyze_market_regimes_success(stub_service):
     assert result["n_regimes"] == 3
 
 
-async def test_analyze_market_regimes_error_payload(stub_service):
+async def test_analyze_market_regimes_raises_tool_error(stub_service):
     stub_service.raise_on["analyze_market_regimes"] = ValueError("boom")
 
-    result = await tools.backtesting_analyze_market_regimes("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_analyze_market_regimes("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 async def test_create_strategy_ensemble_success(stub_service):
@@ -527,12 +536,13 @@ async def test_create_strategy_ensemble_success(stub_service):
     assert stub_service.calls["create_strategy_ensemble"][0][0] == ["AAPL", "MSFT"]
 
 
-async def test_create_strategy_ensemble_error_payload(stub_service):
+async def test_create_strategy_ensemble_raises_tool_error(stub_service):
     stub_service.raise_on["create_strategy_ensemble"] = ValueError("boom")
 
-    result = await tools.backtesting_create_strategy_ensemble(["AAPL"])
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_create_strategy_ensemble(["AAPL"])
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -722,7 +732,7 @@ async def test_parse_strategy_reports_llm_method_on_success(monkeypatch):
     assert result["strategy"]["strategy_type"] == "macd"
 
 
-async def test_parse_strategy_error_payload_on_unexpected_exception(monkeypatch):
+async def test_parse_strategy_raises_tool_error_on_unexpected_exception(monkeypatch):
     def _raise_unexpected(_self, _description):
         raise RuntimeError("boom")
 
@@ -735,9 +745,10 @@ async def test_parse_strategy_error_payload_on_unexpected_exception(monkeypatch)
         lambda: (_ for _ in ()).throw(ValueError("not configured")),
     )
 
-    result = await tools.backtesting_parse_strategy("anything")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_parse_strategy("anything")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Register indicator tools as read-only
 sources:
   - path: bawan/technical/talib_tools.py
-    startLine: 459
-    endLine: 462
+    startLine: 456
+    endLine: 459
     digest: sha256:1800c5bbabc3d84d55b1ebf7ba0851f6654ce9b2e4b8bdc61d89b3369057e2f2
     certainty: static
 edges: []

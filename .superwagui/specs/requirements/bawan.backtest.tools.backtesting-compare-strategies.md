@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compare and rank strategies on one symbol
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 292
-    endLine: 306
-    digest: sha256:58c74f30f64dc8bbeda75e451838f30c2f41f27f2df52ac2cf5f9659b02a5c59
+    startLine: 282
+    endLine: 293
+    digest: sha256:12e39b665488cab6bf2f9f59842aa82f591044cd6d47cc0c2719ffb9ca8bea27
     certainty: static
 edges: []
 review:

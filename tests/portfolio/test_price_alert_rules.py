@@ -10,6 +10,7 @@ import uuid
 from decimal import Decimal
 
 import pytest
+from fastmcp.exceptions import ToolError
 from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 
@@ -173,20 +174,21 @@ def test_tool_add_list_remove_roundtrip(configured_tools):
     assert removed["removed"] is True
 
 
-def test_tool_add_invalid_returns_error_dict(configured_tools):
-    result = configured_tools.portfolio_price_alert_add(
-        symbol="2330", condition_type="bogus", threshold=100
-    )
-    assert result["status"] == "error"
-    assert "condition_type" in result["error"]
+def test_tool_add_invalid_raise_tool_error(configured_tools):
+    with pytest.raises(ToolError) as exc_info:
+        configured_tools.portfolio_price_alert_add(
+            symbol="2330", condition_type="bogus", threshold=100
+        )
+    assert "condition_type" in str(exc_info.value)
 
 
-def test_tool_remove_missing_returns_error_dict(configured_tools):
-    result = configured_tools.portfolio_price_alert_remove(rule_id=str(uuid.uuid4()))
-    assert result["status"] == "error"
+def test_tool_remove_missing_raise_tool_error(configured_tools):
+    with pytest.raises(ToolError) as exc_info:
+        configured_tools.portfolio_price_alert_remove(rule_id=str(uuid.uuid4()))
+    assert "rule not found" in str(exc_info.value)
 
 
 def test_tool_unconfigured_raises(configured_tools):
     configured_tools.reset()
-    with pytest.raises(RuntimeError, match="configure"):
+    with pytest.raises(ToolError, match="configure"):
         configured_tools.portfolio_price_alert_list()

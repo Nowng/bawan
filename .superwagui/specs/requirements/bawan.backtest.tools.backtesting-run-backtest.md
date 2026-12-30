@@ -9,9 +9,9 @@ confidence: 0.9
 title: Run a single-strategy backtest
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 74
-    endLine: 115
-    digest: sha256:3141155f9292bd1e490d7b42aeda46b4e1c2c213e53f361b0df1057ba9fc9de0
+    startLine: 76
+    endLine: 114
+    digest: sha256:594f314f47fba588f78ea23d8a3f1135246bc44a9a088cfc323bbf838cc0fa49
     certainty: static
 edges: []
 review:

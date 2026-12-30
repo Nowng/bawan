@@ -20,6 +20,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.backtest.reporting import (
     METRICS,
@@ -269,7 +270,7 @@ async def test_tool_end_to_end_lazy_render(tmp_path, monkeypatch):
     assert Path(payload["path"]).exists()
 
 
-async def test_tool_error_contract(monkeypatch):
+async def test_generate_report_service_exception_raises_tool_error(monkeypatch):
     from bawan.backtest import tools
 
     class BoomService:
@@ -277,5 +278,6 @@ async def test_tool_error_contract(monkeypatch):
             raise RuntimeError("boom")
 
     monkeypatch.setattr(tools, "_require_service", lambda: BoomService())
-    payload = await tools.backtesting_generate_report("2330")
-    assert payload == {"status": "error", "error": "boom"}
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_generate_report("2330")
+    assert "boom" in str(exc_info.value)

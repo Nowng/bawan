@@ -18,6 +18,7 @@ pytest.importorskip("vectorbt")
 pytest.importorskip("sklearn")
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.backtest import tools
 from bawan.backtest.service import BacktestingService
@@ -105,10 +106,10 @@ async def test_tool_success_payload():
     assert set(result["records"][0]) == {"ticker", "date", "value"}
 
 
-async def test_tool_unknown_strategy_error_dict():
-    result = await tools.backtesting_export_signals("2330", strategy="nope")
-    assert result["status"] == "error"
-    assert "error" in result
+async def test_tool_unknown_strategy_raises_tool_error():
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_export_signals("2330", strategy="nope")
+    assert "Unknown strategy type" in str(exc_info.value)
 
 
 async def test_tool_not_registered_without_extra(monkeypatch):

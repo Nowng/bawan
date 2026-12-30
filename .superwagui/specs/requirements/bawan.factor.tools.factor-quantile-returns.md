@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compute quantile-bucketed forward returns
 sources:
   - path: bawan/factor/tools.py
-    startLine: 59
-    endLine: 72
-    digest: sha256:f85891dc261a8cbab7f8d2a695cfb51c6309df150fc1180c2d99aa8443cfb20c
+    startLine: 60
+    endLine: 70
+    digest: sha256:2833e5b686d623882be2f9dcb3c7871dc2f296350ead277aebba63f87cdc1a8e
     certainty: static
 edges: []
 review:

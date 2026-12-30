@@ -9,24 +9,24 @@ confidence: 0.85
 title: Backtest ML Tools
 sources:
   - path: bawan/backtest/tools_ml.py
-    startLine: 81
-    endLine: 113
-    digest: sha256:ddb4598a2a3b577dc5f3d7fd58cc1efff0a59b4a2adc944ca0ddef8538f01b31
+    startLine: 79
+    endLine: 108
+    digest: sha256:c2b514a8086b5f57d130e9fb6f28b7c84214638fa7e8e92cd164bf6d761048a1
     certainty: static
   - path: bawan/backtest/tools_ml.py
-    startLine: 116
-    endLine: 137
-    digest: sha256:a2697ab3f6572f887db730df616fd7f27698612ab70b2e69bce12bbd1b2cf923
+    startLine: 112
+    endLine: 130
+    digest: sha256:654be6ba84be482572c279301daf60b1562d55d2b88b8d2104e35a1efaaf7df2
     certainty: static
   - path: bawan/backtest/tools_ml.py
-    startLine: 16
-    endLine: 48
-    digest: sha256:adfb053e7446b4ad0c31a4a55706e36a6179c2ae67a480a8b37f7a6311847d43
+    startLine: 18
+    endLine: 47
+    digest: sha256:6143b5114c8ffc5926d500f9a39ac2f3ac20cbc9781d8067c13f6c2e15547a99
     certainty: static
   - path: bawan/backtest/tools_ml.py
     startLine: 51
-    endLine: 78
-    digest: sha256:4445f260fcd700af92aee890c2d36a3807be5a3211b169b0d4338231029f722e
+    endLine: 75
+    digest: sha256:91c497924b54ac59f358a3a0a5b3902eee4e0288447c38e104165a86365d2a6b
     certainty: static
 edges: []
 review:

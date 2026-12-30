@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.platform.registry import ToolRegistrar
 from bawan.screening import tools
@@ -135,15 +136,13 @@ def stub_service() -> Any:
 # ---------------------------------------------------------------------------
 
 
-async def test_unconfigured_service_returns_configure_error_payload():
+async def test_unconfigured_service_raise_tool_error():
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    result = await tools.screening_get_bullish()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.screening_get_bullish()
 
-    assert result == {
-        "status": "error",
-        "error": "screening.tools: configure(service) was not called",
-    }
+    assert "configure" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -166,12 +165,13 @@ async def test_get_bullish_defaults(stub_service):
     assert stub_service.bullish_calls == [(20, None)]
 
 
-async def test_get_bullish_service_exception_returns_error_payload(stub_service):
+async def test_get_bullish_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_bullish = RuntimeError("boom")
 
-    result = await tools.screening_get_bullish()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.screening_get_bullish()
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -281,9 +281,7 @@ async def test_run_screens_with_explicit_screen_runs_only_that_one(stub_service)
     assert stub_service.run_all_calls == 0
 
 
-def _assert_empty_universe_error(result: dict[str, Any]) -> None:
-    assert result["status"] == "error"
-    message = result["error"]
+def _assert_empty_universe_error(message: str) -> None:
     assert "No symbols are known locally yet" in message
     assert "market_data_get_price_history" in message
     assert "market_data_get_price_history_batch" in message
@@ -298,9 +296,10 @@ async def test_run_screens_all_with_empty_universe_explains_how_to_add_symbols(
         for name in ("bullish", "bearish", "supply_demand")
     }
 
-    result = await tools.screening_run_screens()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.screening_run_screens()
 
-    _assert_empty_universe_error(result)
+    _assert_empty_universe_error(str(exc_info.value))
 
 
 async def test_run_screens_one_with_empty_universe_explains_how_to_add_symbols(
@@ -308,9 +307,10 @@ async def test_run_screens_one_with_empty_universe_explains_how_to_add_symbols(
 ):
     stub_service.run_screen_result = _run("bullish", screened=0, qualified=0)
 
-    result = await tools.screening_run_screens(screen="bullish")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.screening_run_screens(screen="bullish")
 
-    _assert_empty_universe_error(result)
+    _assert_empty_universe_error(str(exc_info.value))
 
 
 async def test_run_screens_with_no_qualifiers_is_still_success(stub_service):
@@ -322,12 +322,13 @@ async def test_run_screens_with_no_qualifiers_is_still_success(stub_service):
     assert result["results"]["bullish"]["symbols_qualified"] == 0
 
 
-async def test_run_screens_service_exception_returns_error_payload(stub_service):
+async def test_run_screens_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_run_screen = ValueError("Unknown screen: 'bogus'")
 
-    result = await tools.screening_run_screens(screen="bogus")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.screening_run_screens(screen="bogus")
 
-    assert result == {"status": "error", "error": "Unknown screen: 'bogus'"}
+    assert "Unknown screen" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

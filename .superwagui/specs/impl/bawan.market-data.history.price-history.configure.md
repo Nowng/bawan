@@ -9,8 +9,8 @@ confidence: 0.9
 title: Inject the price-history service instance
 sources:
   - path: bawan/market_data/history/price_history.py
-    startLine: 35
-    endLine: 43
+    startLine: 38
+    endLine: 46
     digest: sha256:4417e5e664971307c71af308817e43f87522baa5cee003ac14fa1e0d2519ecff
     certainty: static
 edges: []

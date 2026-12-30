@@ -9,9 +9,9 @@ confidence: 0.9
 title: Catalog TA-Lib functions and curated subset
 sources:
   - path: bawan/technical/talib_tools.py
-    startLine: 271
-    endLine: 316
-    digest: sha256:06880ac3239c77a2e39c5945174d4c599989d373be408d91458961d1b42a09de
+    startLine: 273
+    endLine: 315
+    digest: sha256:7584461a27b6804ee4f722b338fa8be361cf8a8b0aa8aa79207362d02baba278
     certainty: static
 edges: []
 review:

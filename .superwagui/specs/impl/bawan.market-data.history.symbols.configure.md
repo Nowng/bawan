@@ -9,8 +9,8 @@ confidence: 0.9
 title: Configure module engine seam
 sources:
   - path: bawan/market_data/history/symbols.py
-    startLine: 36
-    endLine: 44
+    startLine: 37
+    endLine: 45
     digest: sha256:83a037b6cc11e4136c1414273aa465258fa9a39450cfd64ce34966228cf7fdfd
     certainty: static
 edges: []

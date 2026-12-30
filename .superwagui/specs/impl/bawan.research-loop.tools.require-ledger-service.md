@@ -9,8 +9,8 @@ confidence: 0.9
 title: Require a configured ledger service
 sources:
   - path: bawan/research_loop/tools.py
-    startLine: 39
-    endLine: 45
+    startLine: 41
+    endLine: 47
     digest: sha256:6f213944a75e1041c0b4b334965f58ebc2b7575f6a60b338d6e2d21143df61fe
     certainty: static
 edges: []

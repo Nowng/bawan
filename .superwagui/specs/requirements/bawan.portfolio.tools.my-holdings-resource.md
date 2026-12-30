@@ -9,8 +9,8 @@ confidence: 0.9
 title: Serve portfolio://my-holdings resource
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 484
-    endLine: 506
+    startLine: 445
+    endLine: 467
     digest: sha256:e907a99ee280476b51df5171153c067deae930d1b887ee6c6ad38870f2d2562c
     certainty: static
 edges: []

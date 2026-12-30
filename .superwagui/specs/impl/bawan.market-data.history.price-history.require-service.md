@@ -9,8 +9,8 @@ confidence: 0.9
 title: Require the injected price-history service
 sources:
   - path: bawan/market_data/history/price_history.py
-    startLine: 46
-    endLine: 51
+    startLine: 49
+    endLine: 54
     digest: sha256:58cb6c17121c4204c52c80aad83049a1d08656eecafe549a63f6b98ea787043f
     certainty: static
 edges: []

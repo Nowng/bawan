@@ -9,8 +9,8 @@ confidence: 0.9
 title: Register symbols tool
 sources:
   - path: bawan/market_data/history/symbols.py
-    startLine: 91
-    endLine: 95
+    startLine: 90
+    endLine: 94
     digest: sha256:c951e575b0f9f2cdba85e8bcbd63fc2dbccc6dfae902c847e8d7db88f00f84aa
     certainty: static
 edges: []

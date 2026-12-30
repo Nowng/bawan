@@ -9,9 +9,9 @@ confidence: 0.9
 title: Remove a scheduled job by name
 sources:
   - path: bawan/scheduler/tools.py
-    startLine: 91
-    endLine: 105
-    digest: sha256:3bb2a98f839d3dbeaf46bde55c7caf32bbd122f4644580ec40d8bdda25d1ea57
+    startLine: 89
+    endLine: 99
+    digest: sha256:0e4539712702016d92a1f7785a598050c94d5533ff68513b2b107efd080acd13
     certainty: static
 edges: []
 review:

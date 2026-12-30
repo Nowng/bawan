@@ -14,9 +14,9 @@ sources:
     digest: sha256:49eeee62c90d3c61c04f34ff88f787103f58af74a0c3b10a114e754600889b7d
     certainty: static
   - path: bawan/briefing/tools.py
-    startLine: 47
-    endLine: 67
-    digest: sha256:2edd52dd175353cb21280952189a78d70393b1140a2ccee880ebea8f2f5718a6
+    startLine: 46
+    endLine: 62
+    digest: sha256:e7d2b89d584383f8dfc86310c83a6e05f8d094f1d84b59016222fbc0f9f5ad5e
     certainty: static
 edges:
   - type: related_to

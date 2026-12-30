@@ -2,8 +2,8 @@
 scheduler_remove_job / scheduler_run_now.
 
 Wiring 慣例照 bawan/factor/tools.py：module-level `_service` seam＋
-`configure(service)`＋`_require_service()`；工具回 dict、例外轉
-`{"status": "error", "error": str(exc)}`。Availability contract 照
+`configure(service)`＋`_require_service()`；工具回 dict、例外經
+@handle_api_errors 映射為 ToolError。Availability contract 照
 portfolio-opt 前例：apscheduler 缺席時零工具註冊＋一行 warning
 （bawan/portfolio/tools.py:460 前例）。
 """
@@ -13,6 +13,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
+from bawan.platform.decorators import handle_api_errors
 from bawan.platform.scheduler import SchedulerService, is_available
 
 if TYPE_CHECKING:
@@ -51,6 +52,7 @@ def _require_service() -> SchedulerService:
     return _service
 
 
+@handle_api_errors()
 async def scheduler_add_job(
     name: str, task: str, cron: str, args: dict[str, Any] | None = None
 ) -> dict[str, Any]:
@@ -64,47 +66,40 @@ async def scheduler_add_job(
 
     Returns:
         {"status": "success", "job": {"name", "task", "cron", "args",
-         "status", "last_run", "last_error", "run_count"}} 或
-        {"status": "error", "error": ...}
+         "status", "last_run", "last_error", "run_count"}}；失敗例外
+        經 @handle_api_errors 映射為 ToolError
     """
-    try:
-        job = _require_service().add_job(name, task, cron, args)
-        return {"status": "success", "job": job}
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    job = _require_service().add_job(name, task, cron, args)
+    return {"status": "success", "job": job}
 
 
+@handle_api_errors()
 async def scheduler_list_jobs() -> dict[str, Any]:
     """列出所有排程 job（含状态：scheduled/ok/error、last_run、last_error）。
 
     Returns:
-        {"status": "success", "jobs": [...], "count": N} 或
-        {"status": "error", "error": ...}
+        {"status": "success", "jobs": [...], "count": N}；失敗例外
+        經 @handle_api_errors 映射為 ToolError
     """
-    try:
-        jobs = _require_service().list_jobs()
-        return {"status": "success", "jobs": jobs, "count": len(jobs)}
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    jobs = _require_service().list_jobs()
+    return {"status": "success", "jobs": jobs, "count": len(jobs)}
 
 
+@handle_api_errors()
 async def scheduler_remove_job(name: str) -> dict[str, Any]:
-    """移除排程 job；不存在回 error。
+    """移除排程 job；不存在時 ValueError 經 @handle_api_errors 映射為 ToolError。
 
     Args:
         name: job 名稱
 
     Returns:
-        {"status": "success", "removed": name, "task": ...} 或
-        {"status": "error", "error": ...}
+        {"status": "success", "removed": name, "task": ...}
     """
-    try:
-        removed = _require_service().remove_job(name)
-        return {"status": "success", **removed}
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    removed = _require_service().remove_job(name)
+    return {"status": "success", **removed}
 
 
+@handle_api_errors()
 async def scheduler_run_now(name: str) -> dict[str, Any]:
     """立即同步執行一次 job 的 task（不走排程時間表）。
 
@@ -112,16 +107,13 @@ async def scheduler_run_now(name: str) -> dict[str, Any]:
         name: job 名稱
 
     Returns:
-        成功：{"status": "success", "job": name, "result": ...}
-        task 例外或 job 不存在：{"status": "error", "error": ...}
+        成功：{"status": "success", "job": name, "result": ...}；
+        task 例外或 job 不存在：ValueError 經 @handle_api_errors 映射為 ToolError
     """
-    try:
-        outcome = _require_service().run_now(name)
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    outcome = _require_service().run_now(name)
     if outcome["status"] == "ok":
         return {"status": "success", "job": name, "result": outcome.get("result")}
-    return {"status": "error", "job": name, "error": outcome.get("error", "task failed")}
+    raise ValueError(outcome.get("error", "task failed"))
 
 
 def register(registrar: ToolRegistrar) -> None:

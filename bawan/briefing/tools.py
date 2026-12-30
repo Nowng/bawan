@@ -1,23 +1,21 @@
 """§3d post_market_briefing MCP 工具壳（盘后日报编排）。
 
 接线惯例比照 bawan/derivatives/options/tools.py：module-level `_service` seam＋
-`configure(service)`＋`_require_service()`；工具回 dict、例外转
-`{"status": "error", "error": str(exc)}`。本工具为 **async live-fetch wrapper**：
+`configure(service)`＋`_require_service()`；工具例外经 ``@handle_api_errors``
+統一轉 fastmcp ``ToolError``。本工具为 **async live-fetch wrapper**：
 service 内部以 asyncio gather 平行抓六节（每节 to_thread＋超时上限，best-effort），
 单节失败/超时不拖垮整体（顶层契约恒 success）。
 """
 
 from __future__ import annotations
 
-import logging
 from typing import TYPE_CHECKING, Any
 
 from bawan.briefing.service import BriefingService
+from bawan.platform.decorators import handle_api_errors
 
 if TYPE_CHECKING:
     from bawan.platform.registry import ToolRegistrar
-
-logger = logging.getLogger(__name__)
 
 _READ_ONLY_ANNOTATIONS = {
     "read_only_hint": True,
@@ -44,6 +42,7 @@ def _require_service() -> BriefingService:
     return _service
 
 
+@handle_api_errors()
 async def post_market_briefing(
     date: str | None = None,
     focus: list[str] | None = None,
@@ -59,12 +58,8 @@ async def post_market_briefing(
     ``{"status": "success", "data": None, "note": "not_yet_published"}``。
     institutional 节含全市场加总与个股前三强（按买卖超净额降冪）。
     """
-    try:
-        service = _require_service()
-        return await service.build_briefing(date=date, focus=focus)
-    except Exception as exc:  # noqa: BLE001 — 工具契约：例外一律转 error dict
-        logger.exception("post_market_briefing failed")
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return await service.build_briefing(date=date, focus=focus)
 
 
 _READ_ONLY_TOOLS = [

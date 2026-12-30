@@ -9,9 +9,9 @@ confidence: 0.9
 title: Get market-regime-adjusted position sizing
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 263
-    endLine: 280
-    digest: sha256:a09754b5cb40b0e350cd843106285ee8562dbde647713e7ad39a5aa7e65fa7d7
+    startLine: 245
+    endLine: 259
+    digest: sha256:ec4ae304bba6619d42b742aaf0c20dfc1ea53af18d005d650e7ed2cf85230b1e
     certainty: static
 edges: []
 review:

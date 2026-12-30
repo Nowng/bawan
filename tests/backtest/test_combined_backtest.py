@@ -24,6 +24,8 @@ import pytest
 pytest.importorskip("vectorbt")
 pytest.importorskip("sklearn")
 
+from fastmcp.exceptions import ToolError
+
 from bawan.backtest import engine
 from bawan.backtest.config import BacktestingSettings
 from bawan.backtest.service import BacktestingService
@@ -368,7 +370,7 @@ async def test_tool_passes_explicit_mode_through():
         tools.configure(None)
 
 
-async def test_tool_converts_invalid_mode_to_error_payload():
+async def test_tool_invalid_mode_raises_tool_error():
     from bawan.backtest import tools
 
     stub = StubToolsService()
@@ -377,8 +379,8 @@ async def test_tool_converts_invalid_mode_to_error_payload():
     )
     tools.configure(stub)
     try:
-        result = await tools.backtesting_backtest_portfolio(["AAPL"], mode="bogus")
-        assert result["status"] == "error"
-        assert "mode must be" in result["error"]
+        with pytest.raises(ToolError) as exc_info:
+            await tools.backtesting_backtest_portfolio(["AAPL"], mode="bogus")
+        assert "mode must be" in str(exc_info.value)
     finally:
         tools.configure(None)

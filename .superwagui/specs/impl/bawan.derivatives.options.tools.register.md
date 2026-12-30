@@ -9,9 +9,9 @@ confidence: 0.9
 title: Register the four read-only options tools
 sources:
   - path: bawan/derivatives/options/tools.py
-    startLine: 182
-    endLine: 203
-    digest: sha256:7e86f4631795d42aeeb3fe016951c870ebab3fe41927ac40a66a420296dbe3c9
+    startLine: 178
+    endLine: 196
+    digest: sha256:86c51176dc0f7773c6abb172a6b574e9e132a085f91923cfa81506cc91030b0e
     certainty: static
 edges: []
 review:

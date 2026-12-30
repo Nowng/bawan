@@ -24,6 +24,8 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
+from bawan.platform.decorators import handle_api_errors
+from bawan.platform.errors import InvalidArgument
 from bawan.portfolio.service_journal import JournalService
 from bawan.portfolio.types import JournalEntryPayload
 
@@ -54,6 +56,7 @@ def _trade_payload(entry: JournalEntryPayload) -> dict[str, Any]:
     return payload
 
 
+@handle_api_errors()
 async def portfolio_journal_add_trade(
     symbol: str,
     side: str,
@@ -73,30 +76,25 @@ async def portfolio_journal_add_trade(
         try:
             datetime.fromisoformat(entry_date)
         except ValueError:
-            return {
-                "status": "error",
-                "error": (
-                    "entry_date must be an ISO 8601 date or datetime, for "
-                    f"example 2026-03-15 or 2026-03-15T14:30:00Z; got {entry_date!r}"
-                ),
-            }
-    try:
-        journal_service = _require_journal_service()
-        entry = await journal_service.add_trade(
-            symbol=symbol,
-            side=side,
-            entry_price=Decimal(str(entry_price)),
-            shares=Decimal(str(shares)),
-            entry_date=entry_date,
-            rationale=rationale,
-            tags=tags,
-            notes=notes,
-        )
-        return _trade_payload(entry)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+            raise InvalidArgument(
+                "entry_date must be an ISO 8601 date or datetime, for "
+                f"example 2026-03-15 or 2026-03-15T14:30:00Z; got {entry_date!r}"
+            )
+    journal_service = _require_journal_service()
+    entry = await journal_service.add_trade(
+        symbol=symbol,
+        side=side,
+        entry_price=Decimal(str(entry_price)),
+        shares=Decimal(str(shares)),
+        entry_date=entry_date,
+        rationale=rationale,
+        tags=tags,
+        notes=notes,
+    )
+    return _trade_payload(entry)
 
 
+@handle_api_errors()
 async def portfolio_journal_close_trade(
     entry_id: int,
     exit_price: float,
@@ -106,18 +104,16 @@ async def portfolio_journal_close_trade(
     (long: exit-entry, short: entry-exit), multiplied by shares, then
     rounded to cents with ROUND_HALF_UP. Exit price must be finite and
     positive. Strategy performance is recomputed for every trade tag."""
-    try:
-        journal_service = _require_journal_service()
-        entry = await journal_service.close_trade(
-            entry_id=entry_id,
-            exit_price=Decimal(str(exit_price)),
-            notes=notes,
-        )
-        return _trade_payload(entry)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    journal_service = _require_journal_service()
+    entry = await journal_service.close_trade(
+        entry_id=entry_id,
+        exit_price=Decimal(str(exit_price)),
+        notes=notes,
+    )
+    return _trade_payload(entry)
 
 
+@handle_api_errors()
 async def portfolio_journal_list_trades(
     symbol: str | None = None,
     status: str | None = None,
@@ -126,36 +122,32 @@ async def portfolio_journal_list_trades(
 ) -> dict[str, Any]:
     """List journal trades, optionally filtered by symbol, status
     (open/closed), or strategy tag. Newest entry date first."""
-    try:
-        journal_service = _require_journal_service()
-        entries = await journal_service.list_trades(
-            symbol=symbol, status=status, strategy_tag=strategy_tag, limit=limit
-        )
-        return {
-            "status": "success",
-            "trades": [entry.model_dump(mode="json") for entry in entries],
-            "count": len(entries),
-        }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    journal_service = _require_journal_service()
+    entries = await journal_service.list_trades(
+        symbol=symbol, status=status, strategy_tag=strategy_tag, limit=limit
+    )
+    return {
+        "status": "success",
+        "trades": [entry.model_dump(mode="json") for entry in entries],
+        "count": len(entries),
+    }
 
 
+@handle_api_errors()
 async def portfolio_journal_review(entry_id: int) -> dict[str, Any]:
     """Full detail for a single trade by ID, including the side-aware
     `pnl_pct` (only populated once the trade is closed). The trade's
     open/closed state is `trade_status`; `status` is the call's result."""
-    try:
-        journal_service = _require_journal_service()
-        review = await journal_service.review_trade(entry_id)
-        if review is None:
-            return {"status": "success", "found": False, "entry_id": entry_id}
-        payload = _trade_payload(review)
-        payload["found"] = True
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    journal_service = _require_journal_service()
+    review = await journal_service.review_trade(entry_id)
+    if review is None:
+        return {"status": "success", "found": False, "entry_id": entry_id}
+    payload = _trade_payload(review)
+    payload["found"] = True
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_get_strategy_performance(
     strategy_tag: str | None = None,
     compare: bool = False,
@@ -165,44 +157,38 @@ async def portfolio_get_strategy_performance(
     (required). `compare=True` returns every strategy ranked by expectancy
     descending, absorbing legacy's separate `get_strategy_comparison` tool
     into this one via the flag -- `strategy_tag` is ignored in that mode."""
-    try:
-        journal_service = _require_journal_service()
-        if compare:
-            strategies = await journal_service.compare_strategies()
-            return {
-                "status": "success",
-                "mode": "comparison",
-                "strategies": [
-                    {
-                        "rank": i + 1,
-                        "total_trades": s.win_count + s.loss_count,
-                        **s.model_dump(mode="json"),
-                    }
-                    for i, s in enumerate(strategies)
-                ],
-                "count": len(strategies),
-            }
+    journal_service = _require_journal_service()
+    if compare:
+        strategies = await journal_service.compare_strategies()
+        return {
+            "status": "success",
+            "mode": "comparison",
+            "strategies": [
+                {
+                    "rank": i + 1,
+                    "total_trades": s.win_count + s.loss_count,
+                    **s.model_dump(mode="json"),
+                }
+                for i, s in enumerate(strategies)
+            ],
+            "count": len(strategies),
+        }
 
-        if not strategy_tag:
-            return {
-                "status": "error",
-                "error": "strategy_tag is required when compare is False",
-            }
+    if not strategy_tag:
+        raise InvalidArgument("strategy_tag is required when compare is False")
 
-        perf = await journal_service.get_strategy_performance(strategy_tag)
-        if perf is None:
-            return {
-                "status": "success",
-                "mode": "single",
-                "found": False,
-                "strategy_tag": strategy_tag,
-                "message": ("No performance data found. Close some trades with this tag first."),
-            }
-        payload = perf.model_dump(mode="json")
-        payload["total_trades"] = perf.win_count + perf.loss_count
-        payload["status"] = "success"
-        payload["mode"] = "single"
-        payload["found"] = True
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    perf = await journal_service.get_strategy_performance(strategy_tag)
+    if perf is None:
+        return {
+            "status": "success",
+            "mode": "single",
+            "found": False,
+            "strategy_tag": strategy_tag,
+            "message": ("No performance data found. Close some trades with this tag first."),
+        }
+    payload = perf.model_dump(mode="json")
+    payload["total_trades"] = perf.win_count + perf.loss_count
+    payload["status"] = "success"
+    payload["mode"] = "single"
+    payload["found"] = True
+    return payload

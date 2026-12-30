@@ -1,8 +1,9 @@
 """§3A factor MCP 工具：factor_ic / factor_quantile_returns / factor_turnover。
 
 接線慣例比照 bawan/portfolio/tools.py：module-level `_service` seam＋
-`configure(service)`＋`_require_service()`；工具回 dict、例外轉
-`{"status": "error", "error": str(exc)}`。三支皆唯讀。
+`configure(service)`＋`_require_service()`；工具回 dict、例外經
+`@handle_api_errors` 轉 fastmcp ToolError（tech-debt P2 統一契約）。
+三支皆唯讀。
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from bawan.factor.service import FactorService
+from bawan.platform.decorators import handle_api_errors
 
 if TYPE_CHECKING:
     from bawan.platform.registry import ToolRegistrar
@@ -43,19 +45,18 @@ def _require_service() -> FactorService:
     return _service
 
 
+@handle_api_errors()
 async def factor_ic(records: list[dict], horizon: int = 5) -> dict[str, Any]:
     """計算因子 IC（Information Coefficient）統計：逐日截面 Spearman 相關。
 
     records: 因子記錄列表，每筆 {"ticker": "2330", "date": "2024-01-02", "value": 1.5}。
     horizon: 前視報酬天數（預設 5）。回傳 ic 序列、ic_mean、ic_std、icir、t_stat、coverage。
     """
-    try:
-        service = _require_service()
-        return await service.analyze_ic(records, horizon=horizon)
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return await service.analyze_ic(records, horizon=horizon)
 
 
+@handle_api_errors()
 async def factor_quantile_returns(
     records: list[dict], horizon: int = 5, n_quantiles: int = 5
 ) -> dict[str, Any]:
@@ -63,25 +64,20 @@ async def factor_quantile_returns(
 
     records 格式同 factor_ic；n_quantiles: 分數量數（預設 5，最低為 quantile 1）。
     """
-    try:
-        service = _require_service()
-        return await service.analyze_quantile_returns(
-            records, horizon=horizon, n_quantiles=n_quantiles
-        )
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return await service.analyze_quantile_returns(
+        records, horizon=horizon, n_quantiles=n_quantiles
+    )
 
 
+@handle_api_errors()
 async def factor_turnover(records: list[dict], periods: int = 1) -> dict[str, Any]:
     """因子 turnover：rank 自相關（periods 期），turnover = 1 − autocorrelation。
 
     純因子統計、不取價格資料。records 格式同 factor_ic。
     """
-    try:
-        service = _require_service()
-        return await service.analyze_turnover(records, periods=periods)
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return await service.analyze_turnover(records, periods=periods)
 
 
 _READ_ONLY_TOOLS = [factor_ic, factor_quantile_returns, factor_turnover]

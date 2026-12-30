@@ -9,8 +9,8 @@ confidence: 0.9
 title: Register factor tools as read-only MCP tools
 sources:
   - path: bawan/factor/tools.py
-    startLine: 90
-    endLine: 93
+    startLine: 86
+    endLine: 89
     digest: sha256:44680237b3cc6120e743188b4b4cfca72956306c471b48fceb0abeac35fb857c
     certainty: static
 edges: []

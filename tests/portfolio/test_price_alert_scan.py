@@ -11,6 +11,7 @@ from decimal import Decimal
 
 import pandas as pd
 import pytest
+from fastmcp.exceptions import ToolError
 from sqlalchemy import select
 
 from bawan.platform.config import DatabaseSettings
@@ -268,7 +269,7 @@ def test_register_includes_price_alert_check():
 
 def test_price_alert_check_unconfigured_raises():
     tools_alerts.reset()
-    with pytest.raises(RuntimeError, match="configure"):
+    with pytest.raises(ToolError, match="configure"):
         import asyncio
 
         asyncio.run(tools_alerts.price_alert_check())

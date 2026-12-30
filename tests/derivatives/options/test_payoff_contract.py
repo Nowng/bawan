@@ -1,7 +1,11 @@
-"""§3c options_compute_payoffs 工具殼契約：註冊名、錯誤契約（dict 不 raise）、happy path。
+"""§3c options_compute_payoffs 工具殼契約：註冊名、ToolError 契約、happy path。
 
-工具殼為同步（純計算、無 I/O），故測試亦同步；錯誤契約比照同域其他工具。
+工具殼為同步（純計算、無 I/O），故測試亦同步；P2（tech-debt）後錯誤契約比照
+同域其他工具——失敗路徑 raise fastmcp ToolError，不再回 {"status": "error"} dict。
 """
+
+import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.derivatives.options import tools
 
@@ -41,19 +45,19 @@ def test_payoff_tool_happy_path_no_configure_needed():
     assert result["premium_source"] == "intrinsic"
 
 
-def test_payoff_tool_error_contract_returns_dict():
-    result = tools.options_compute_payoffs([], underlying_price=100.0)
-    assert result["status"] == "error"
-    assert isinstance(result["error"], str) and result["error"]
+def test_payoff_tool_empty_legs_raise_tool_error():
+    with pytest.raises(ToolError) as exc_info:
+        tools.options_compute_payoffs([], underlying_price=100.0)
+    assert "non-empty" in str(exc_info.value)
 
 
 def test_payoff_tool_error_on_mixed_expiry():
-    result = tools.options_compute_payoffs(
-        [
-            {"type": "call", "side": "long", "strike": 100.0, "expiry": "2027-01-20"},
-            {"type": "put", "side": "long", "strike": 100.0, "expiry": "2027-02-17"},
-        ],
-        underlying_price=100.0,
-    )
-    assert result["status"] == "error"
-    assert "expiry" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        tools.options_compute_payoffs(
+            [
+                {"type": "call", "side": "long", "strike": 100.0, "expiry": "2027-01-20"},
+                {"type": "put", "side": "long", "strike": 100.0, "expiry": "2027-02-17"},
+            ],
+            underlying_price=100.0,
+        )
+    assert "expiry" in str(exc_info.value)

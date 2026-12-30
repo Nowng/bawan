@@ -1,8 +1,13 @@
-"""§3A factor tools 測試：註冊、configure seam、error payload、三支工具 happy path。"""
+"""§3A factor tools 測試：註冊、configure seam、ToolError 契約、三支工具 happy path。
+
+P2（tech-debt）後錯誤通道統一為 fastmcp ToolError——失敗路徑不再回
+{"status": "error"} dict，改 pytest.raises(ToolError)。
+"""
 
 import numpy as np
 import pandas as pd
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.factor import tools
 from bawan.factor.service import FactorService
@@ -77,11 +82,11 @@ def test_register_registers_three_readonly_tools():
 # --- configure seam -----------------------------------------------------------
 
 
-async def test_tools_without_configure_return_error():
+async def test_tools_without_configure_raise_tool_error():
     tools._service = None
-    result = await tools.factor_ic(_records())
-    assert result["status"] == "error"
-    assert "configure" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.factor_ic(_records())
+    assert "configure" in str(exc_info.value)
 
 
 # --- happy paths --------------------------------------------------------------
@@ -121,15 +126,15 @@ async def test_factor_turnover_success():
 # --- error paths --------------------------------------------------------------
 
 
-async def test_factor_ic_bad_records_returns_error():
+async def test_factor_ic_bad_records_raise_tool_error():
     tools.configure(FactorService(market_data=_FakeAdapter({})))
-    result = await tools.factor_ic([])
-    assert result["status"] == "error"
-    assert "non-empty" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.factor_ic([])
+    assert "non-empty" in str(exc_info.value)
 
 
-async def test_factor_ic_invalid_horizon_returns_error():
+async def test_factor_ic_invalid_horizon_raise_tool_error():
     tools.configure(FactorService(market_data=_FakeAdapter({"2330": _price_frame()})))
-    result = await tools.factor_ic(_records(), horizon=0)
-    assert result["status"] == "error"
-    assert "horizon" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.factor_ic(_records(), horizon=0)
+    assert "horizon" in str(exc_info.value)

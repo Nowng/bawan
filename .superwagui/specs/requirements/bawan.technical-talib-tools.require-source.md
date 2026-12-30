@@ -9,8 +9,8 @@ confidence: 0.9
 title: Require a configured price-history source
 sources:
   - path: bawan/technical/talib_tools.py
-    startLine: 72
-    endLine: 75
+    startLine: 73
+    endLine: 76
     digest: sha256:b967e65e5e2760760daacfc6f118df12560eb154759b98592c79859036a77468
     certainty: static
 edges: []

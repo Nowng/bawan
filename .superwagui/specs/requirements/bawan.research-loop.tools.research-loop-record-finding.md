@@ -9,9 +9,9 @@ confidence: 0.9
 title: Record a finding on an experiment
 sources:
   - path: bawan/research_loop/tools.py
-    startLine: 118
-    endLine: 139
-    digest: sha256:80aa69a8909d33a557316cbb02550fe84dc79821e24c7bc09cb08c5dc10eb1c5
+    startLine: 112
+    endLine: 127
+    digest: sha256:0020791cf67f25ccd3d9e757173230929e900b8bbae553177432bb6cd2deb072
     certainty: static
 edges: []
 review:

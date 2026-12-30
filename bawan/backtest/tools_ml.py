@@ -11,8 +11,10 @@ from __future__ import annotations
 from typing import Any
 
 from bawan.backtest.tools_support import require_service, success_payload
+from bawan.platform.decorators import handle_api_errors
 
 
+@handle_api_errors()
 async def backtesting_run_ml_strategy_backtest(
     symbol: str,
     strategy_type: str = "ml_predictor",
@@ -28,26 +30,24 @@ async def backtesting_run_ml_strategy_backtest(
 ) -> dict[str, Any]:
     """Run a backtest using an ML-enhanced strategy (ml_predictor, adaptive, ensemble, or
     regime_aware)."""
-    try:
-        service = require_service()
-        result = await service.run_ml_strategy_backtest(
-            symbol,
-            strategy_type=strategy_type,
-            start_date=start_date,
-            end_date=end_date,
-            initial_capital=initial_capital,
-            train_ratio=train_ratio,
-            model_type=model_type,
-            n_estimators=n_estimators,
-            max_depth=max_depth,
-            learning_rate=learning_rate,
-            adaptation_method=adaptation_method,
-        )
-        return success_payload(result)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = require_service()
+    result = await service.run_ml_strategy_backtest(
+        symbol,
+        strategy_type=strategy_type,
+        start_date=start_date,
+        end_date=end_date,
+        initial_capital=initial_capital,
+        train_ratio=train_ratio,
+        model_type=model_type,
+        n_estimators=n_estimators,
+        max_depth=max_depth,
+        learning_rate=learning_rate,
+        adaptation_method=adaptation_method,
+    )
+    return success_payload(result)
 
 
+@handle_api_errors()
 async def backtesting_train_ml_predictor(
     symbol: str,
     start_date: str | None = None,
@@ -60,24 +60,22 @@ async def backtesting_train_ml_predictor(
     min_samples_split: int = 2,
 ) -> dict[str, Any]:
     """Train a random-forest ML predictor model for trading signals."""
-    try:
-        service = require_service()
-        result = await service.train_ml_predictor(
-            symbol,
-            start_date=start_date,
-            end_date=end_date,
-            model_type=model_type,
-            target_periods=target_periods,
-            return_threshold=return_threshold,
-            n_estimators=n_estimators,
-            max_depth=max_depth,
-            min_samples_split=min_samples_split,
-        )
-        return success_payload(result)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = require_service()
+    result = await service.train_ml_predictor(
+        symbol,
+        start_date=start_date,
+        end_date=end_date,
+        model_type=model_type,
+        target_periods=target_periods,
+        return_threshold=return_threshold,
+        n_estimators=n_estimators,
+        max_depth=max_depth,
+        min_samples_split=min_samples_split,
+    )
+    return success_payload(result)
 
 
+@handle_api_errors()
 async def backtesting_analyze_market_regimes(
     symbol: str,
     start_date: str | None = None,
@@ -98,21 +96,19 @@ async def backtesting_analyze_market_regimes(
     `probabilities` are the fitted model's real posterior when one exists,
     otherwise an honest one-hot at the assigned regime -- never a fabricated
     uniform distribution."""
-    try:
-        service = require_service()
-        result = await service.analyze_market_regimes(
-            symbol,
-            start_date=start_date,
-            end_date=end_date,
-            method=method,
-            n_regimes=n_regimes,
-            lookback_period=lookback_period,
-        )
-        return success_payload(result)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = require_service()
+    result = await service.analyze_market_regimes(
+        symbol,
+        start_date=start_date,
+        end_date=end_date,
+        method=method,
+        n_regimes=n_regimes,
+        lookback_period=lookback_period,
+    )
+    return success_payload(result)
 
 
+@handle_api_errors()
 async def backtesting_create_strategy_ensemble(
     symbols: list[str],
     base_strategies: list[str] | None = None,
@@ -122,16 +118,13 @@ async def backtesting_create_strategy_ensemble(
     initial_capital: float = 10000.0,
 ) -> dict[str, Any]:
     """Create and backtest a weighted ensemble of base strategies across multiple symbols."""
-    try:
-        service = require_service()
-        result = await service.create_strategy_ensemble(
-            symbols,
-            base_strategies=base_strategies,
-            weighting_method=weighting_method,
-            start_date=start_date,
-            end_date=end_date,
-            initial_capital=initial_capital,
-        )
-        return success_payload(result)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = require_service()
+    result = await service.create_strategy_ensemble(
+        symbols,
+        base_strategies=base_strategies,
+        weighting_method=weighting_method,
+        start_date=start_date,
+        end_date=end_date,
+        initial_capital=initial_capital,
+    )
+    return success_payload(result)

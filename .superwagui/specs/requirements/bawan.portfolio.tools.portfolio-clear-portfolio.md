@@ -9,9 +9,9 @@ confidence: 0.9
 title: Clear portfolio only with explicit confirmation
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 144
-    endLine: 160
-    digest: sha256:dc208019dd3ed9d971eac3ea2713344f474493d929318116e6d045a3de4a0779
+    startLine: 141
+    endLine: 151
+    digest: sha256:6cb9b4c289ae9e5fbc26f394aa6fb811a9dd974c3c535c73a3c16a54b5216a94
     certainty: static
 edges: []
 review:

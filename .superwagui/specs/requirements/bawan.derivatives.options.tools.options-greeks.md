@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compute Black-76 analytic Greeks
 sources:
   - path: bawan/derivatives/options/tools.py
-    startLine: 91
-    endLine: 119
-    digest: sha256:22fecd6602a4fe96e023fa41e39b77fbeb3fde0c843e0c864798ab510136a4f7
+    startLine: 92
+    endLine: 117
+    digest: sha256:ee2e3bd690bb5495feacce43be632eaef256e85c0ec6223fb3d4e393fee983fe
     certainty: static
 edges: []
 review:

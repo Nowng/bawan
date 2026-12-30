@@ -16,6 +16,7 @@ import contextlib
 from datetime import date
 
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.derivatives.options import live_source, tools
 from bawan.derivatives.options.live_source import (
@@ -551,9 +552,9 @@ async def test_build_live_surface_unresolved_f_raises(monkeypatch):
 
 
 async def test_live_tool_requires_configure():
-    result = await tools.options_iv_surface_live(trade_date="2026-12-18")
-    assert result["status"] == "error"
-    assert "configure" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.options_iv_surface_live(trade_date="2026-12-18")
+    assert "configure" in str(exc_info.value)
 
 
 async def test_live_tool_success(monkeypatch):
@@ -582,17 +583,18 @@ async def test_live_tool_propagates_upstream_failure(monkeypatch):
         raise RuntimeError("FinMind TXO fetch failed: status=400")
 
     monkeypatch.setattr(live_source, "fetch_txo_settlements", _boom)
-    result = await tools.options_iv_surface_live(
-        trade_date="2026-12-18", contract_month=_CONTRACT_MONTH
-    )
-    assert result["status"] == "error"
-    assert "FinMind" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.options_iv_surface_live(
+            trade_date="2026-12-18", contract_month=_CONTRACT_MONTH
+        )
+    assert "FinMind" in str(exc_info.value)
 
 
-async def test_live_tool_bad_date_returns_error():
+async def test_live_tool_bad_date_raise_tool_error():
     tools.configure(OptionsService(), client=None)
-    result = await tools.options_iv_surface_live(trade_date="not-a-date")
-    assert result["status"] == "error"
+    with pytest.raises(ToolError) as exc_info:
+        await tools.options_iv_surface_live(trade_date="not-a-date")
+    assert "not-a-date" in str(exc_info.value)
 
 
 async def test_live_tool_weekly_token_passthrough(monkeypatch):
@@ -612,8 +614,8 @@ async def test_live_tool_weekly_token_passthrough(monkeypatch):
     assert result["provenance"]["expiry"] == "2027-01-27"
 
 
-async def test_live_tool_invalid_contract_token_returns_error():
+async def test_live_tool_invalid_contract_token_raise_tool_error():
     tools.configure(OptionsService(), client=None)
-    result = await tools.options_iv_surface_live(trade_date="2026-12-18", contract_month="202701X")
-    assert result["status"] == "error"
-    assert "contract token" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.options_iv_surface_live(trade_date="2026-12-18", contract_month="202701X")
+    assert "contract token" in str(exc_info.value)

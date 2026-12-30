@@ -10,6 +10,8 @@ import logging
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
+from bawan.platform.decorators import handle_api_errors
+from bawan.platform.errors import InvalidArgument
 from bawan.portfolio import optimizer, tools_alerts, tools_journal, tools_risk
 from bawan.portfolio.service import PortfolioService
 from bawan.portfolio.service_journal import JournalService
@@ -78,6 +80,7 @@ def _require_service() -> PortfolioService:
     return _service
 
 
+@handle_api_errors()
 async def portfolio_add_position(
     ticker: str,
     shares: float,
@@ -88,37 +91,33 @@ async def portfolio_add_position(
     portfolio_name: str = "My Portfolio",
 ) -> dict[str, Any]:
     """Add (or average into) a position in `portfolio_name`."""
-    try:
-        service = _require_service()
-        position = await service.add_position(
-            user_id,
-            portfolio_name,
-            ticker,
-            Decimal(str(shares)),
-            Decimal(str(purchase_price)),
-            purchase_date,
-            notes,
-        )
-        return {"status": "success", "position": position.model_dump(mode="json")}
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    position = await service.add_position(
+        user_id,
+        portfolio_name,
+        ticker,
+        Decimal(str(shares)),
+        Decimal(str(purchase_price)),
+        purchase_date,
+        notes,
+    )
+    return {"status": "success", "position": position.model_dump(mode="json")}
 
 
+@handle_api_errors()
 async def portfolio_get_my_portfolio(
     user_id: str = "default",
     portfolio_name: str = "My Portfolio",
 ) -> dict[str, Any]:
     """Full portfolio snapshot: every position plus live-priced metrics."""
-    try:
-        service = _require_service()
-        snapshot = await service.get_portfolio(user_id, portfolio_name)
-        payload = snapshot.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    snapshot = await service.get_portfolio(user_id, portfolio_name)
+    payload = snapshot.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_remove_position(
     ticker: str,
     shares: float | None = None,
@@ -126,21 +125,19 @@ async def portfolio_remove_position(
     portfolio_name: str = "My Portfolio",
 ) -> dict[str, Any]:
     """Remove `shares` from `ticker` (or the entire position when omitted)."""
-    try:
-        service = _require_service()
-        result = await service.remove_position(
-            user_id,
-            portfolio_name,
-            ticker,
-            Decimal(str(shares)) if shares is not None else None,
-        )
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.remove_position(
+        user_id,
+        portfolio_name,
+        ticker,
+        Decimal(str(shares)) if shares is not None else None,
+    )
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_clear_portfolio(
     confirm: bool = False,
     user_id: str = "default",
@@ -148,18 +145,13 @@ async def portfolio_clear_portfolio(
 ) -> dict[str, Any]:
     """Remove every position from `portfolio_name`. Requires `confirm=True`."""
     if not confirm:
-        return {
-            "status": "error",
-            "error": "Must set confirm=True to clear portfolio",
-        }
-    try:
-        service = _require_service()
-        count = await service.clear_portfolio(user_id, portfolio_name)
-        return {"status": "success", "positions_cleared": count}
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+        raise InvalidArgument("Must set confirm=True to clear portfolio")
+    service = _require_service()
+    count = await service.clear_portfolio(user_id, portfolio_name)
+    return {"status": "success", "positions_cleared": count}
 
 
+@handle_api_errors()
 async def portfolio_risk_adjusted_analysis(
     ticker: str,
     risk_level: float = 50.0,
@@ -168,16 +160,14 @@ async def portfolio_risk_adjusted_analysis(
 ) -> dict[str, Any]:
     """ATR-based position sizing/stop/target for `ticker`, plus an
     existing-position block if `portfolio_name` already holds it."""
-    try:
-        service = _require_service()
-        result = await service.risk_adjusted_analysis(user_id, portfolio_name, ticker, risk_level)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.risk_adjusted_analysis(user_id, portfolio_name, ticker, risk_level)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_compare_tickers(
     tickers: list[str] | None = None,
     days: int | None = None,
@@ -186,16 +176,14 @@ async def portfolio_compare_tickers(
 ) -> dict[str, Any]:
     """Side-by-side comparison of `tickers`, or of `portfolio_name`'s
     holdings when `tickers` is omitted (requires >= 2 holdings)."""
-    try:
-        service = _require_service()
-        result = await service.compare_tickers(user_id, portfolio_name, tickers, days)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.compare_tickers(user_id, portfolio_name, tickers, days)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_correlation_analysis(
     tickers: list[str] | None = None,
     days: int | None = None,
@@ -205,39 +193,35 @@ async def portfolio_correlation_analysis(
     """Correlation matrix and diversification metrics for `tickers`, or for
     `portfolio_name`'s holdings when `tickers` is omitted (requires >= 2
     holdings)."""
-    try:
-        service = _require_service()
-        result = await service.correlation_analysis(user_id, portfolio_name, tickers, days)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.correlation_analysis(user_id, portfolio_name, tickers, days)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_get_risk_dashboard(
     user_id: str = "default",
     portfolio_name: str = "My Portfolio",
 ) -> dict[str, Any]:
     """Full risk dashboard for `portfolio_name`: total value, sector
     concentration, parametric VaR (95/99), and total unrealized P&L."""
-    try:
-        service = _require_service()
-        result = await service.get_risk_dashboard(user_id, portfolio_name)
-        if result.position_count == 0:
-            return {
-                "status": "empty",
-                "message": f"No positions found in portfolio '{portfolio_name}'",
-                "portfolio_name": portfolio_name,
-            }
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        payload["portfolio_name"] = portfolio_name
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_risk_dashboard(user_id, portfolio_name)
+    if result.position_count == 0:
+        return {
+            "status": "empty",
+            "message": f"No positions found in portfolio '{portfolio_name}'",
+            "portfolio_name": portfolio_name,
+        }
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    payload["portfolio_name"] = portfolio_name
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_check_position_risk(
     ticker: str,
     shares: float,
@@ -247,19 +231,17 @@ async def portfolio_check_position_risk(
 ) -> dict[str, Any]:
     """Pre-trade risk check: current vs. projected portfolio risk if
     `shares` of `ticker` were added at `entry_price`."""
-    try:
-        service = _require_service()
-        result = await service.check_position_risk(
-            user_id, portfolio_name, ticker, shares, entry_price
-        )
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        payload["portfolio_name"] = portfolio_name
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.check_position_risk(
+        user_id, portfolio_name, ticker, shares, entry_price
+    )
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    payload["portfolio_name"] = portfolio_name
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_get_regime_adjusted_sizing(
     account_size: float,
     entry_price: float,
@@ -268,44 +250,40 @@ async def portfolio_get_regime_adjusted_sizing(
 ) -> dict[str, Any]:
     """Position size scaled by the current SPY-detected market regime
     (bull = full risk, choppy/transitional = 75%, bear = 50%)."""
-    try:
-        service = _require_service()
-        result = await service.get_regime_adjusted_sizing(
-            account_size, entry_price, stop_loss, risk_pct
-        )
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_regime_adjusted_sizing(
+        account_size, entry_price, stop_loss, risk_pct
+    )
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_get_risk_alerts(
     user_id: str = "default",
     portfolio_name: str = "My Portfolio",
 ) -> dict[str, Any]:
     """Current risk alerts for `portfolio_name`: sector concentration,
     oversized positions, and portfolio drawdown threshold breaches."""
-    try:
-        service = _require_service()
-        result = await service.get_risk_alerts(user_id, portfolio_name)
-        if result.position_count == 0:
-            return {
-                "status": "empty",
-                "message": f"No positions found in portfolio '{portfolio_name}'",
-                "portfolio_name": portfolio_name,
-                "alerts": [],
-            }
+    service = _require_service()
+    result = await service.get_risk_alerts(user_id, portfolio_name)
+    if result.position_count == 0:
         return {
-            "status": "success",
+            "status": "empty",
+            "message": f"No positions found in portfolio '{portfolio_name}'",
             "portfolio_name": portfolio_name,
-            "alert_count": result.alert_count,
-            "alerts": [alert.model_dump(mode="json") for alert in result.alerts],
+            "alerts": [],
         }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    return {
+        "status": "success",
+        "portfolio_name": portfolio_name,
+        "alert_count": result.alert_count,
+        "alerts": [alert.model_dump(mode="json") for alert in result.alerts],
+    }
 
 
+@handle_api_errors()
 async def portfolio_get_historical_var(
     user_id: str = "default",
     portfolio_name: str = "My Portfolio",
@@ -316,30 +294,28 @@ async def portfolio_get_historical_var(
 
     Returns the Value at Risk (VaR) as a positive float representing potential loss.
     """
-    try:
-        service = _require_service()
-        positions = await service.get_portfolio(user_id, portfolio_name)
-        if not positions:
-            return {
-                "status": "empty",
-                "message": f"No positions found in portfolio '{portfolio_name}'",
-                "portfolio_name": portfolio_name,
-            }
-
-        var = await service.get_historical_var(
-            positions, window_days, confidence
-        )
+    service = _require_service()
+    positions = await service.get_portfolio(user_id, portfolio_name)
+    if not positions:
         return {
-            "status": "success",
+            "status": "empty",
+            "message": f"No positions found in portfolio '{portfolio_name}'",
             "portfolio_name": portfolio_name,
-            "historical_var": var,
-            "window_days": window_days,
-            "confidence": confidence,
         }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+
+    var = await service.get_historical_var(
+        positions, window_days, confidence
+    )
+    return {
+        "status": "success",
+        "portfolio_name": portfolio_name,
+        "historical_var": var,
+        "window_days": window_days,
+        "confidence": confidence,
+    }
 
 
+@handle_api_errors()
 async def portfolio_get_beta_exposure(
     user_id: str = "default",
     portfolio_name: str = "My Portfolio",
@@ -354,88 +330,75 @@ async def portfolio_get_beta_exposure(
 
     Returns portfolio beta (weighted average) and per-position betas.
     """
-    try:
-        service = _require_service()
-        positions = await service.get_portfolio(user_id, portfolio_name)
-        if not positions:
-            return {
-                "status": "empty",
-                "message": f"No positions found in portfolio '{portfolio_name}'",
-                "portfolio_name": portfolio_name,
-            }
+    service = _require_service()
+    positions = await service.get_portfolio(user_id, portfolio_name)
+    if not positions:
+        return {
+            "status": "empty",
+            "message": f"No positions found in portfolio '{portfolio_name}'",
+            "portfolio_name": portfolio_name,
+        }
 
-        result = await service.get_beta_exposure(positions, benchmark)
-        result["status"] = "success"
-        result["portfolio_name"] = portfolio_name
-        return result
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    result = await service.get_beta_exposure(positions, benchmark)
+    result["status"] = "success"
+    result["portfolio_name"] = portfolio_name
+    return result
 
 
+@handle_api_errors()
 async def portfolio_watchlist_list() -> dict[str, Any]:
     """List saved watchlist IDs, names, and descriptions in creation order."""
-    try:
-        watchlists = await _require_service().list_watchlists()
-        return {
-            "status": "success",
-            "count": len(watchlists),
-            "watchlists": [item.model_dump(mode="json") for item in watchlists],
-        }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    watchlists = await _require_service().list_watchlists()
+    return {
+        "status": "success",
+        "count": len(watchlists),
+        "watchlists": [item.model_dump(mode="json") for item in watchlists],
+    }
 
 
+@handle_api_errors()
 async def portfolio_watchlist_create(name: str, description: str | None = None) -> dict[str, Any]:
     """Create a new named watchlist for tracking ticker symbols. The name
     must be unique."""
-    try:
-        service = _require_service()
-        result = await service.create_watchlist(name, description)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.create_watchlist(name, description)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_watchlist_add(
     watchlist_id: int, symbol: str, notes: str | None = None
 ) -> dict[str, Any]:
     """Add a ticker symbol to an existing watchlist. Repeat calls for the
     same symbol add another entry rather than replacing it."""
-    try:
-        service = _require_service()
-        result = await service.add_watchlist_item(watchlist_id, symbol, notes)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.add_watchlist_item(watchlist_id, symbol, notes)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_watchlist_remove(watchlist_id: int, symbol: str) -> dict[str, Any]:
     """Remove a ticker symbol from a watchlist."""
-    try:
-        service = _require_service()
-        result = await service.remove_watchlist_item(watchlist_id, symbol)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.remove_watchlist_item(watchlist_id, symbol)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def portfolio_watchlist_brief(watchlist_id: int) -> dict[str, Any]:
     """Intelligence brief for every symbol on a watchlist: notes, days on
     watchlist, and the current price via market_data."""
-    try:
-        service = _require_service()
-        result = await service.watchlist_brief(watchlist_id)
-        payload = result.model_dump(mode="json")
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.watchlist_brief(watchlist_id)
+    payload = result.model_dump(mode="json")
+    payload["status"] = "success"
+    return payload
 
 
 def _optimizer_extra_available() -> bool:
@@ -445,6 +408,7 @@ def _optimizer_extra_available() -> bool:
     return optimizer.is_available()
 
 
+@handle_api_errors()
 async def portfolio_optimize(
     tickers: list[str] | None = None,
     objective: str = "max_sharpe",
@@ -462,23 +426,20 @@ async def portfolio_optimize(
     parity). Omit `tickers` to optimize `portfolio_name`'s holdings (>= 2).
     `start_date`/`end_date` are ISO dates bounding the price history.
     """
-    try:
-        service = _require_service()
-        result = await service.optimize_portfolio(
-            user_id=user_id,
-            portfolio_name=portfolio_name,
-            tickers=tickers,
-            objective=objective,
-            start_date=start_date,
-            end_date=end_date,
-            risk_free_rate=risk_free_rate,
-            target_volatility=target_volatility,
-        )
-        payload = dict(result)
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.optimize_portfolio(
+        user_id=user_id,
+        portfolio_name=portfolio_name,
+        tickers=tickers,
+        objective=objective,
+        start_date=start_date,
+        end_date=end_date,
+        risk_free_rate=risk_free_rate,
+        target_volatility=target_volatility,
+    )
+    payload = dict(result)
+    payload["status"] = "success"
+    return payload
 
 
 async def _my_holdings_resource() -> str:

@@ -9,14 +9,14 @@ confidence: 0.85
 title: Report tool failures as localized MCP ToolError
 sources:
   - path: bawan/platform/decorators.py
-    startLine: 25
-    endLine: 55
-    digest: sha256:14792102eaff865126d0326e3855bf11a7318df013f556b02c7c376ebf78bc72
+    startLine: 50
+    endLine: 86
+    digest: sha256:0fb69ac69dd7dcc54bef8edc5b434773b7b38db330a6e304a066806f0f0035ee
     certainty: static
   - path: bawan/platform/decorators.py
-    startLine: 37
-    endLine: 51
-    digest: sha256:0b68a7a48b0661b4e3feb7a8924c33c8c2a146956dbe2721ebc97416567e496e
+    startLine: 26
+    endLine: 47
+    digest: sha256:1c4f6d91599a8809ce2a30d741321ffaf84a534dabf4e524975f3f57f4b51344
     certainty: static
 edges: []
 review:

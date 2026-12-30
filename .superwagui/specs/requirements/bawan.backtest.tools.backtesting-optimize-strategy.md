@@ -9,9 +9,9 @@ confidence: 0.9
 title: Grid-search strategy parameters
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 214
-    endLine: 237
-    digest: sha256:ef18c67575ac50c1827241de712f4d6a81c1a733c2c2482bcb8a6990fc95be29
+    startLine: 210
+    endLine: 230
+    digest: sha256:b82f306079ecd323731f3f074d205675f611815e582edfc82149d1cb11f23023
     certainty: static
 edges: []
 review:

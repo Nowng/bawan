@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compute factor IC statistics from records
 sources:
   - path: bawan/factor/tools.py
-    startLine: 46
+    startLine: 49
     endLine: 56
-    digest: sha256:f512f2be7e442c728b86fee88b6c8caf054ac2ea7664935084c76709b11b5cc8
+    digest: sha256:2bb0d31e6fc613a0af027b7e179bebd77aad59efd271365a0ee8505bc15657c3
     certainty: static
 edges: []
 review:

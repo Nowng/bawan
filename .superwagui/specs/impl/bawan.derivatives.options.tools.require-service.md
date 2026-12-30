@@ -9,8 +9,8 @@ confidence: 0.9
 title: Require configured options service
 sources:
   - path: bawan/derivatives/options/tools.py
-    startLine: 53
-    endLine: 56
+    startLine: 54
+    endLine: 57
     digest: sha256:dd921d67b77506415b2e73ac95c32353e28b1b4865f32c8dd165bb4147c2e27c
     certainty: static
 edges: []

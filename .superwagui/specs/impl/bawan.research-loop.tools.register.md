@@ -9,8 +9,8 @@ confidence: 0.9
 title: Register the research-loop ledger tools
 sources:
   - path: bawan/research_loop/tools.py
-    startLine: 142
-    endLine: 150
+    startLine: 130
+    endLine: 138
     digest: sha256:40309f602ea86990a241b634300ae14dd13285589d59fbc9f16c0b985a519923
     certainty: static
 edges: []

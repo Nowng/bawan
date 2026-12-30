@@ -9,8 +9,8 @@ confidence: 0.9
 title: Inject the price-history source
 sources:
   - path: bawan/technical/talib_tools.py
-    startLine: 66
-    endLine: 69
+    startLine: 67
+    endLine: 70
     digest: sha256:b1c6c50168bd04f17ab4083f54693e07d04ecc666073ebd9e7c4bc0e0b60329a
     certainty: static
 edges: []

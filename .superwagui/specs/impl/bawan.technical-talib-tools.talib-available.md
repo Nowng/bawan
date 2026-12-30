@@ -9,8 +9,8 @@ confidence: 0.9
 title: Probe TA-Lib extra availability
 sources:
   - path: bawan/technical/talib_tools.py
-    startLine: 78
-    endLine: 84
+    startLine: 79
+    endLine: 85
     digest: sha256:6c7892c1218498fa19b0135b63179d0211af72b2aa15a3468dd38b98529b4bb3
     certainty: static
 edges: []

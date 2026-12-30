@@ -23,10 +23,10 @@ on a live LLM call (not just a cached/rate-limited market data fetch) makes the 
 this server's own controlled dataset" signal more load-bearing for these three tools than for
 market_data's. Not backfilled onto market_data (out of this task's scope; surgical-changes rule).
 
-**Error payloads.** All three tools return `{"status": "error", "error": ...}` on any failure
-(unconfigured service, a `ResearchService` bug that raises, or a typed `ResearchError` the service
-returns for a research-level failure -- configuration/timeout/agent error, see `service.py`'s
-module docstring). On success, the typed envelope's own `model_dump(mode="json")` becomes the
+**Error handling.** All three tools let failures raise; `@handle_api_errors` maps them to
+fastmcp `ToolError` (unconfigured service, a `ResearchService` bug, or a typed `ResearchError`
+for a research-level failure -- configuration/timeout/agent error, see `service.py`'s module
+docstring). On success, the typed envelope's own `model_dump(mode="json")` becomes the
 payload with `"status": "success"` merged in (these envelopes already carry their own `success:
 Literal[True]` field per `types.py`, so `"status"` and `"success"` both appear -- kept rather than
 stripped, since `types.py`'s shape is frozen by Task 3 and every other domain's tools.py adds
@@ -42,6 +42,8 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from fastmcp import FastMCP
+
+from bawan.platform.decorators import handle_api_errors
 
 if TYPE_CHECKING:
     from bawan.research.service import ResearchService  # noqa: F401
@@ -71,6 +73,7 @@ def _require_service() -> ResearchService:
     return _service
 
 
+@handle_api_errors()
 async def research_run_comprehensive(
     query: str,
     persona: str | None = None,
@@ -87,22 +90,20 @@ async def research_run_comprehensive(
         max_sources: Maximum sources to analyze.
         timeframe: Time frame for search (1d, 1w, 1m, 3m).
     """
-    try:
-        service = _require_service()
-        result = await service.run_comprehensive(
-            query,
-            persona=persona,
-            research_scope=research_scope,
-            max_sources=max_sources,
-            timeframe=timeframe,
-        )
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.run_comprehensive(
+        query,
+        persona=persona,
+        research_scope=research_scope,
+        max_sources=max_sources,
+        timeframe=timeframe,
+    )
     payload = result.model_dump(mode="json")
     payload["status"] = "success" if result.success else "error"
     return payload
 
 
+@handle_api_errors()
 async def research_analyze_company(
     symbol: str,
     include_competitive_analysis: bool = False,
@@ -115,20 +116,18 @@ async def research_analyze_company(
         include_competitive_analysis: Include competitive-analysis focus areas.
         persona: Investor persona for analysis perspective.
     """
-    try:
-        service = _require_service()
-        result = await service.analyze_company(
-            symbol,
-            include_competitive_analysis=include_competitive_analysis,
-            persona=persona,
-        )
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.analyze_company(
+        symbol,
+        include_competitive_analysis=include_competitive_analysis,
+        persona=persona,
+    )
     payload = result.model_dump(mode="json")
     payload["status"] = "success" if result.success else "error"
     return payload
 
 
+@handle_api_errors()
 async def research_analyze_sentiment(
     topic: str,
     timeframe: str | None = None,
@@ -141,13 +140,10 @@ async def research_analyze_sentiment(
         timeframe: Time frame for analysis.
         persona: Investor persona.
     """
-    try:
-        service = _require_service()
-        result = await service.analyze_sentiment(
-            topic, timeframe=timeframe, persona=persona
-        )
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.analyze_sentiment(
+        topic, timeframe=timeframe, persona=persona
+    )
     payload = result.model_dump(mode="json")
     payload["status"] = "success" if result.success else "error"
     return payload

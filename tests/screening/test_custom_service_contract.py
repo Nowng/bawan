@@ -1,14 +1,18 @@
 """Contract tests for screening_run_custom (P2 roadmap Task 6).
 
 Offline: FastMCP + ToolRegistrar registration, invalid-JSON and unknown-field
-error payloads, and a live call against a configured stub service. No network,
-no DB: the module-level service seam is monkeypatched.
+ToolError contracts, and a live call against a configured stub service. No
+network, no DB: the module-level service seam is monkeypatched.
+
+P2 (tech-debt) unified the error channel on fastmcp ToolError: failures raise
+ToolError instead of returning {"status": "error"} dicts.
 """
 
 import json
 
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.platform.registry import ToolRegistrar
 from bawan.screening import custom_service, tools
@@ -37,34 +41,34 @@ async def test_screening_run_custom_is_read_only(registered_mcp):
     assert tool.annotations.read_only_hint is True
 
 
-async def test_invalid_json_returns_error_payload(registered_mcp, monkeypatch):
+async def test_invalid_json_raise_tool_error(registered_mcp, monkeypatch):
     monkeypatch.setattr(custom_service, "_service", _StubCustomService())
     async with Client(registered_mcp) as client:
-        result = await client.call_tool(
-            "screening_run_custom", {"filter": _BAD_FILTER_JSON}
-        )
-    assert result.data["status"] == "error"
-    assert result.data["error"]
+        with pytest.raises(ToolError) as exc_info:
+            await client.call_tool(
+                "screening_run_custom", {"filter": _BAD_FILTER_JSON}
+            )
+    assert "Expecting property name" in str(exc_info.value)
 
 
 async def test_unknown_field_returns_chinese_suggestion(registered_mcp, monkeypatch):
     monkeypatch.setattr(custom_service, "_service", _StubCustomService())
     async with Client(registered_mcp) as client:
-        result = await client.call_tool(
-            "screening_run_custom", {"filter": _UNKNOWN_FIELD_FILTER}
-        )
-    assert result.data["status"] == "error"
-    assert "pe_ratio" in result.data["error"]
+        with pytest.raises(ToolError) as exc_info:
+            await client.call_tool(
+                "screening_run_custom", {"filter": _UNKNOWN_FIELD_FILTER}
+            )
+    assert "pe_ratio" in str(exc_info.value)
 
 
-async def test_non_object_filter_returns_error_payload(registered_mcp, monkeypatch):
+async def test_non_object_filter_raise_tool_error(registered_mcp, monkeypatch):
     monkeypatch.setattr(custom_service, "_service", _StubCustomService())
     async with Client(registered_mcp) as client:
-        result = await client.call_tool(
-            "screening_run_custom", {"filter": json.dumps([1, 2, 3])}
-        )
-    assert result.data["status"] == "error"
-    assert "JSON" in result.data["error"] or "物件" in result.data["error"]
+        with pytest.raises(ToolError) as exc_info:
+            await client.call_tool(
+                "screening_run_custom", {"filter": json.dumps([1, 2, 3])}
+            )
+    assert "JSON" in str(exc_info.value) or "物件" in str(exc_info.value)
 
 
 class _StubCustomService:

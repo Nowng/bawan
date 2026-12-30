@@ -9,9 +9,9 @@ confidence: 0.9
 title: Parse a natural-language strategy description
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 368
-    endLine: 390
-    digest: sha256:cf36247fbe2e746f16111e40664f98eef8603cdb61d604f4061a592ba1fc7872
+    startLine: 352
+    endLine: 371
+    digest: sha256:39b44014fcd8c21639c492bd7e4b5419ed9f76be69d822ebb8d00cc3cd516459
     certainty: static
 edges: []
 review:

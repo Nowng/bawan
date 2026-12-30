@@ -9,9 +9,9 @@ confidence: 0.9
 title: Run pre-trade position risk check
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 241
-    endLine: 260
-    digest: sha256:069b03ede1c3dca46bd6cf17d137bf55772f0f8215799940db2ae548583dc093
+    startLine: 225
+    endLine: 241
+    digest: sha256:f24c36e75e7b79fb3c58cd3d58e501b15d3aa94565e2080c1f5a12acea914ec5
     certainty: static
 edges: []
 review:

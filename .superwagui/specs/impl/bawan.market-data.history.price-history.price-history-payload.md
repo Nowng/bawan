@@ -9,8 +9,8 @@ confidence: 0.9
 title: Build the per-ticker history payload
 sources:
   - path: bawan/market_data/history/price_history.py
-    startLine: 58
-    endLine: 64
+    startLine: 61
+    endLine: 67
     digest: sha256:f33fbe45514de1a4c50e9d63cd2e9aab203a2fd26eb5184d728c96555b19f891
     certainty: static
 edges: []

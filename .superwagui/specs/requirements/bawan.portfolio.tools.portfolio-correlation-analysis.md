@@ -9,9 +9,9 @@ confidence: 0.9
 title: Analyze ticker correlation and diversification
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 199
-    endLine: 215
-    digest: sha256:f65b53233a75a16f8eee87584bf52b160b97083f4a142d7d7ccb8cc8142d5b36
+    startLine: 187
+    endLine: 200
+    digest: sha256:087e2cd588b17650125b6fb33bcfe9a7d8057a13d19a848c6cdba4a91d2bcd4c
     certainty: static
 edges: []
 review:

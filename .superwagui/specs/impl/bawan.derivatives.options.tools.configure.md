@@ -9,8 +9,8 @@ confidence: 0.9
 title: Wire module-level options service and TAIFEX client
 sources:
   - path: bawan/derivatives/options/tools.py
-    startLine: 39
-    endLine: 50
+    startLine: 40
+    endLine: 51
     digest: sha256:cc7fa6119b10b5ca2f96dd18ecd5c1ace4445c7996dd201b42fcdc53443488ea
     certainty: static
 edges: []

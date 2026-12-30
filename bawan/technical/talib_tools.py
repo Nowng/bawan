@@ -37,6 +37,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..platform.decorators import handle_api_errors
 from .config import get_technical_settings
 
 if TYPE_CHECKING:
@@ -268,6 +269,7 @@ _FLOAT_PARAMS = {"matype", "nbdevup", "nbdevdn"}
 # ---------------------------------------------------------------------------
 
 
+@handle_api_errors()
 async def technical_indicator_info(group: str | None = None) -> dict[str, Any]:
     """Catalog of TA-Lib functions and bawan's curated compute subset (Phase 1a 指標引擎).
 
@@ -279,43 +281,41 @@ async def technical_indicator_info(group: str | None = None) -> dict[str, Any]:
     Note: BIAS (乖離率, CN-style) has no TA-Lib function and is not curated; MTM is
     covered by TA-Lib's ``MOM``.
     """
-    try:
-        import talib
+    import talib
 
-        groups: dict[str, list[str]] = talib.get_function_groups()
-        if group is not None:
-            matches = [g for g in groups if g.lower() == group.strip().lower()]
-            if not matches:
-                raise ValueError(f"unknown group '{group}'; available: {sorted(groups)}")
-            groups = {matches[0]: groups[matches[0]]}
+    groups: dict[str, list[str]] = talib.get_function_groups()
+    if group is not None:
+        matches = [g for g in groups if g.lower() == group.strip().lower()]
+        if not matches:
+            raise ValueError(f"unknown group '{group}'; available: {sorted(groups)}")
+        groups = {matches[0]: groups[matches[0]]}
 
-        functions: dict[str, Any] = {}
-        for g, fns in sorted(groups.items()):
-            for fn in sorted(fns):
-                spec = _SPECS.get(fn)
-                if spec is None:
-                    functions[fn] = {"group": g, "curated": False}
-                else:
-                    functions[fn] = {
-                        "group": g,
-                        "curated": True,
-                        "inputs": list(spec.inputs),
-                        "outputs": list(spec.outputs),
-                        "defaults": dict(spec.defaults),
-                        "min_bars": spec.warmup(dict(spec.defaults)),
-                    }
-        return {
-            "status": "success",
-            "talib_version": talib.__version__,
-            "ddof_policy": _DDOF_POLICY,
-            "curated_count": len(_SPECS),
-            "groups": {g: sorted(fns) for g, fns in sorted(groups.items())},
-            "functions": functions,
-        }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    functions: dict[str, Any] = {}
+    for g, fns in sorted(groups.items()):
+        for fn in sorted(fns):
+            spec = _SPECS.get(fn)
+            if spec is None:
+                functions[fn] = {"group": g, "curated": False}
+            else:
+                functions[fn] = {
+                    "group": g,
+                    "curated": True,
+                    "inputs": list(spec.inputs),
+                    "outputs": list(spec.outputs),
+                    "defaults": dict(spec.defaults),
+                    "min_bars": spec.warmup(dict(spec.defaults)),
+                }
+    return {
+        "status": "success",
+        "talib_version": talib.__version__,
+        "ddof_policy": _DDOF_POLICY,
+        "curated_count": len(_SPECS),
+        "groups": {g: sorted(fns) for g, fns in sorted(groups.items())},
+        "functions": functions,
+    }
 
 
+@handle_api_errors()
 async def technical_compute_indicator(
     ticker: str,
     indicator: str,
@@ -347,109 +347,106 @@ async def technical_compute_indicator(
     relate by sigma_sample = sigma_population * sqrt(n/(n-1)). See the module docstring
     and tests/technical/fixtures/parity_golden.json for the aligned parity fixtures.
     """
-    try:
-        import talib
+    import talib
 
-        overrides = {
-            "period": period,
-            "fastperiod": fastperiod,
-            "slowperiod": slowperiod,
-            "signalperiod": signalperiod,
-            "matype": matype,
-            "nbdevup": nbdevup,
-            "nbdevdn": nbdevdn,
-        }
-        given = {name: value for name, value in overrides.items() if value is not None}
+    overrides = {
+        "period": period,
+        "fastperiod": fastperiod,
+        "slowperiod": slowperiod,
+        "signalperiod": signalperiod,
+        "matype": matype,
+        "nbdevup": nbdevup,
+        "nbdevdn": nbdevdn,
+    }
+    given = {name: value for name, value in overrides.items() if value is not None}
 
-        key = indicator.strip().upper()
-        spec = _SPECS.get(key)
-        if spec is None:
+    key = indicator.strip().upper()
+    spec = _SPECS.get(key)
+    if spec is None:
+        raise ValueError(
+            f"unknown indicator '{indicator}'; call technical_indicator_info "
+            f"for the curated list ({len(_SPECS)} functions)"
+        )
+    for name in given:
+        if name not in spec.param_map:
             raise ValueError(
-                f"unknown indicator '{indicator}'; call technical_indicator_info "
-                f"for the curated list ({len(_SPECS)} functions)"
+                f"parameter '{name}' is not applicable to indicator '{key}' "
+                f"(applicable: {sorted(spec.param_map) or 'none'})"
             )
-        for name in given:
-            if name not in spec.param_map:
-                raise ValueError(
-                    f"parameter '{name}' is not applicable to indicator '{key}' "
-                    f"(applicable: {sorted(spec.param_map) or 'none'})"
-                )
-        if days is not None and days < 1:
-            raise ValueError("'days' must be >= 1")
-        for name, value in given.items():
-            if name in _FLOAT_PARAMS:
-                continue
-            if int(value) < 1:
-                raise ValueError(f"parameter '{name}' must be >= 1")
-        if given.get("matype") is not None and not 0 <= int(given["matype"]) <= 4:
-            raise ValueError("'matype' must be 0..4")
-        for name in ("nbdevup", "nbdevdn"):
-            if given.get(name) is not None and float(given[name]) <= 0:
-                raise ValueError(f"parameter '{name}' must be > 0")
+    if days is not None and days < 1:
+        raise ValueError("'days' must be >= 1")
+    for name, value in given.items():
+        if name in _FLOAT_PARAMS:
+            continue
+        if int(value) < 1:
+            raise ValueError(f"parameter '{name}' must be >= 1")
+    if given.get("matype") is not None and not 0 <= int(given["matype"]) <= 4:
+        raise ValueError("'matype' must be 0..4")
+    for name in ("nbdevup", "nbdevdn"):
+        if given.get(name) is not None and float(given[name]) <= 0:
+            raise ValueError(f"parameter '{name}' must be > 0")
 
-        effective = dict(spec.defaults)
-        for name, value in given.items():
-            kwarg = spec.param_map[name]
-            effective[kwarg] = float(value) if name in _FLOAT_PARAMS else int(value)
+    effective = dict(spec.defaults)
+    for name, value in given.items():
+        kwarg = spec.param_map[name]
+        effective[kwarg] = float(value) if name in _FLOAT_PARAMS else int(value)
 
-        settings = get_technical_settings()
-        requested = days if days is not None else settings.default_days
-        calendar_days = max(requested, _MIN_HISTORY_CALENDAR_DAYS)
-        end = date.today()
-        start = end - timedelta(days=calendar_days)
-        df = await _require_source().get_price_history(ticker, start, end)
-        if df is None or df.empty:
-            raise ValueError(f"no price history for ticker '{ticker}'")
+    settings = get_technical_settings()
+    requested = days if days is not None else settings.default_days
+    calendar_days = max(requested, _MIN_HISTORY_CALENDAR_DAYS)
+    end = date.today()
+    start = end - timedelta(days=calendar_days)
+    df = await _require_source().get_price_history(ticker, start, end)
+    if df is None or df.empty:
+        raise ValueError(f"no price history for ticker '{ticker}'")
 
-        columns = {"close": "Close", "high": "High", "low": "Low", "volume": "Volume"}
-        arrays: dict[str, np.ndarray] = {}
-        for role in spec.inputs:
-            col = columns[role]
-            if col not in df.columns:
-                if role.lower() in df.columns:
-                    col = role.lower()
-                else:
-                    raise ValueError(f"price frame for '{ticker}' is missing column '{col}'")
-            arr = np.asarray(df[col], dtype=float)
-            if not np.isfinite(arr).all():
-                raise ValueError(f"non-finite values in '{col}' for ticker '{ticker}'")
-            arrays[role] = arr
+    columns = {"close": "Close", "high": "High", "low": "Low", "volume": "Volume"}
+    arrays: dict[str, np.ndarray] = {}
+    for role in spec.inputs:
+        col = columns[role]
+        if col not in df.columns:
+            if role.lower() in df.columns:
+                col = role.lower()
+            else:
+                raise ValueError(f"price frame for '{ticker}' is missing column '{col}'")
+        arr = np.asarray(df[col], dtype=float)
+        if not np.isfinite(arr).all():
+            raise ValueError(f"non-finite values in '{col}' for ticker '{ticker}'")
+        arrays[role] = arr
 
-        need = spec.warmup(effective)
-        if len(df) < need:
-            raise ValueError(
-                f"insufficient history for {key}: needs at least {need} bars, got {len(df)} "
-                f"(requested {requested} days, floor {_MIN_HISTORY_CALENDAR_DAYS} calendar days)"
-            )
+    need = spec.warmup(effective)
+    if len(df) < need:
+        raise ValueError(
+            f"insufficient history for {key}: needs at least {need} bars, got {len(df)} "
+            f"(requested {requested} days, floor {_MIN_HISTORY_CALENDAR_DAYS} calendar days)"
+        )
 
-        fn = getattr(talib, key)
-        raw = fn(*[arrays[role] for role in spec.inputs], **effective)
-        outputs = list(raw) if isinstance(raw, tuple) else [raw]
-        if len(outputs) != len(spec.outputs):
-            raise ValueError(
-                f"TA-Lib {key} returned {len(outputs)} outputs, expected {len(spec.outputs)}"
-            )
+    fn = getattr(talib, key)
+    raw = fn(*[arrays[role] for role in spec.inputs], **effective)
+    outputs = list(raw) if isinstance(raw, tuple) else [raw]
+    if len(outputs) != len(spec.outputs):
+        raise ValueError(
+            f"TA-Lib {key} returned {len(outputs)} outputs, expected {len(spec.outputs)}"
+        )
 
-        dates = [d.date().isoformat() if hasattr(d, "date") else str(d) for d in df.index]
-        series: dict[str, list[float | None]] = {}
-        first_valid: dict[str, str | None] = {}
-        for name, arr in zip(spec.outputs, outputs, strict=True):
-            arr = np.asarray(arr, dtype=float)
-            series[name] = [None if np.isnan(v) else float(v) for v in arr]
-            first = next((i for i, v in enumerate(arr) if not np.isnan(v)), None)
-            first_valid[name] = dates[first] if first is not None else None
-        return {
-            "status": "success",
-            "ticker": ticker,
-            "indicator": key,
-            "params": effective,
-            "bar_count": len(df),
-            "dates": dates,
-            "series": series,
-            "first_valid": first_valid,
-        }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    dates = [d.date().isoformat() if hasattr(d, "date") else str(d) for d in df.index]
+    series: dict[str, list[float | None]] = {}
+    first_valid: dict[str, str | None] = {}
+    for name, arr in zip(spec.outputs, outputs, strict=True):
+        arr = np.asarray(arr, dtype=float)
+        series[name] = [None if np.isnan(v) else float(v) for v in arr]
+        first = next((i for i, v in enumerate(arr) if not np.isnan(v)), None)
+        first_valid[name] = dates[first] if first is not None else None
+    return {
+        "status": "success",
+        "ticker": ticker,
+        "indicator": key,
+        "params": effective,
+        "bar_count": len(df),
+        "dates": dates,
+        "series": series,
+        "first_valid": first_valid,
+    }
 
 
 # Registration tuple (defined after the tool functions above).

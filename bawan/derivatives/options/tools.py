@@ -2,7 +2,7 @@
 ／options_iv_surface_live。
 
 接線慣例比照 bawan/factor/tools.py：module-level `_service` seam＋`configure(service)`＋
-`_require_service()`；工具回 dict、例外轉 `{"status": "error", "error": str(exc)}`。
+`_require_service()`；工具回 dict、例外經 @handle_api_errors 映射為 ToolError。
 前三支唯讀、**純計算**（無 I/O）——吃呼叫端供給的報價列與標的期貨價，做 Black-76
 反解／Greeks／曲面彙總。`options_iv_surface_live` 為 **live-fetch wrapper**（§3C
 follow-up）：自動抓 FinMind TXO 結算價＋TAIFEX 標的期貨價（缺席降級 parity），再委派
@@ -19,6 +19,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Any
 
 from bawan.derivatives.options.service import DEFAULT_RATE, OptionsService
+from bawan.platform.decorators import handle_api_errors
 
 if TYPE_CHECKING:
     from bawan.platform.api_client import TWSEAPIClient
@@ -56,6 +57,7 @@ def _require_service() -> OptionsService:
     return _service
 
 
+@handle_api_errors()
 def options_implied_volatility(
     market_price: float,
     futures_price: float,
@@ -71,23 +73,22 @@ def options_implied_volatility(
     strike: 履約價（正數）。expiry: 到期日 ISO 字串（YYYY-MM-DD）。rate: 年化無風利率
     （預設 0.0175＝1.75%）。option_type: 'call' 或 'put'。as_of: 估價基準日 ISO 字串
     （預設今日）。回傳 implied_volatility（小數，0.22＝22%）、price_at_iv（核對用理論價）
-    與輸入快照。IV 無解（市場價超出可解區間）或欄位非法時回 {"status": "error"}。
+    與輸入快照。IV 無解（市場價超出可解區間）或欄位非法時例外經
+    @handle_api_errors 映射為 ToolError。
     """
-    try:
-        service = _require_service()
-        return service.implied_volatility(
-            market_price=market_price,
-            futures_price=futures_price,
-            strike=strike,
-            expiry=expiry,
-            rate=rate,
-            option_type=option_type,
-            as_of=as_of,
-        )
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return service.implied_volatility(
+        market_price=market_price,
+        futures_price=futures_price,
+        strike=strike,
+        expiry=expiry,
+        rate=rate,
+        option_type=option_type,
+        as_of=as_of,
+    )
 
 
+@handle_api_errors()
 def options_greeks(
     futures_price: float,
     strike: float,
@@ -104,21 +105,19 @@ def options_greeks(
     delta＝∂price/∂F、gamma＝∂²price/∂F²、vega 每 1.00 波動（除以 100 得每 vol point）、
     theta 年化。回傳 {status, delta, gamma, vega, theta, price, ...輸入快照}。
     """
-    try:
-        service = _require_service()
-        return service.greeks(
-            futures_price=futures_price,
-            strike=strike,
-            expiry=expiry,
-            volatility=volatility,
-            rate=rate,
-            option_type=option_type,
-            as_of=as_of,
-        )
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return service.greeks(
+        futures_price=futures_price,
+        strike=strike,
+        expiry=expiry,
+        volatility=volatility,
+        rate=rate,
+        option_type=option_type,
+        as_of=as_of,
+    )
 
 
+@handle_api_errors()
 def options_iv_surface(
     rows: list[dict],
     futures_price: float,
@@ -133,18 +132,16 @@ def options_iv_surface(
     回傳 contracts（逐列 IV）、solved／skipped 計數、summary（atm_call_iv／atm_put_iv／
     mean_iv／oi_weighted_iv／min·max_strike）。
     """
-    try:
-        service = _require_service()
-        return service.iv_surface(
-            rows=rows,
-            futures_price=futures_price,
-            rate=rate,
-            as_of=as_of,
-        )
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    return service.iv_surface(
+        rows=rows,
+        futures_price=futures_price,
+        rate=rate,
+        as_of=as_of,
+    )
 
 
+@handle_api_errors()
 async def options_iv_surface_live(
     trade_date: str,
     contract_month: str | None = None,
@@ -159,26 +156,25 @@ async def options_iv_surface_live(
     月選（第三個週三到期）。rate:
     年化無風利率（預設 1.75%）。futures_price: 显式標的期貨價（覆盖 TAIFEX／parity 自動
     解析）。標的價 F 解析順序：显式 futures_price → TAIFEX 結算價 → put-call parity
-    中位數。需 FINMIND_API_TOKEN 環境變數；FinMind 無列或 F 不可解時回 {"status": "error"}。
+    中位數。需 FINMIND_API_TOKEN 環境變數；FinMind 無列或 F 不可解時例外
+    經 @handle_api_errors 映射為 ToolError。
     回傳 iv_surface 結果（contracts／solved／skipped／summary）再加 provenance（資料源、
     contract、到期日、F 及其來源）。
     """
-    try:
-        service = _require_service()
-        from bawan.derivatives.options.live_source import build_live_surface
+    service = _require_service()
+    from bawan.derivatives.options.live_source import build_live_surface
 
-        return await build_live_surface(
-            service,
-            _client,
-            date.fromisoformat(trade_date),
-            contract_month=contract_month,
-            rate=rate,
-            futures_price=futures_price,
-        )
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    return await build_live_surface(
+        service,
+        _client,
+        date.fromisoformat(trade_date),
+        contract_month=contract_month,
+        rate=rate,
+        futures_price=futures_price,
+    )
 
 
+@handle_api_errors()
 def options_compute_payoffs(
     legs: list[dict[str, Any]],
     underlying_price: float,
@@ -195,12 +191,9 @@ def options_compute_payoffs(
     回傳 {points:[{price,pnl}...], breakevens, max_profit, max_loss, legs_normalized,
     premium_source, underlying_price}；max_profit/max_loss 為 grid 掃描極值。
     """
-    try:
-        from bawan.derivatives.options.payoff import compute_payoffs
+    from bawan.derivatives.options.payoff import compute_payoffs
 
-        return compute_payoffs(legs, underlying_price, price_grid)
-    except Exception as exc:  # noqa: BLE001 — 工具契約：任何失敗都轉 {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    return compute_payoffs(legs, underlying_price, price_grid)
 
 
 _READ_ONLY_TOOLS = [

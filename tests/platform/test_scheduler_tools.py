@@ -1,7 +1,8 @@
 """§3D scheduler tools 測試：payload contract＋availability contract。
 
-Plan §3D 測試清單 4-5：add/list/remove/run_now payload、error payload、
-last_error 記錄、availability（monkeypatch is_available→False 零註冊＋
+Plan §3D 測試清單 4-5：add/list/remove/run_now payload、ToolError 契約
+（失敗路徑不再回 {"status": "error"} dict）、last_error 記錄、
+availability（monkeypatch is_available→False 零註冊＋
 warning；True 四工具在）。Availability 测试模式照
 tests/portfolio/test_tools_availability.py（portfolio-opt 前例）。
 """
@@ -10,6 +11,7 @@ import logging
 
 import pytest
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.platform.registry import ToolRegistrar
 from bawan.platform.scheduler import SchedulerService
@@ -39,18 +41,18 @@ async def test_add_job_success(_service):
     assert job["run_count"] == 0
 
 
-async def test_add_job_error_payloads(_service):
+async def test_add_job_errors_raise_tool_error(_service):
     await tools.scheduler_add_job("j1", "noop", "* * * * *")
-    dup = await tools.scheduler_add_job("j1", "noop", "* * * * *")
-    assert dup["status"] == "error"
-    assert "already exists" in dup["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.scheduler_add_job("j1", "noop", "* * * * *")
+    assert "already exists" in str(exc_info.value)
 
-    ghost = await tools.scheduler_add_job("j2", "ghost", "* * * * *")
-    assert ghost["status"] == "error"
-    assert "unknown task" in ghost["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.scheduler_add_job("j2", "ghost", "* * * * *")
+    assert "unknown task" in str(exc_info.value)
 
-    bad_cron = await tools.scheduler_add_job("j3", "noop", "nope")
-    assert bad_cron["status"] == "error"
+    with pytest.raises(ToolError):
+        await tools.scheduler_add_job("j3", "noop", "nope")
 
 
 async def test_list_jobs_payload(_service):
@@ -71,9 +73,9 @@ async def test_remove_job_payloads(_service):
     assert out["removed"] == "j1"
     assert out["task"] == "noop"
 
-    miss = await tools.scheduler_remove_job("j1")
-    assert miss["status"] == "error"
-    assert "no such job" in miss["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.scheduler_remove_job("j1")
+    assert "no such job" in str(exc_info.value)
 
 
 async def test_run_now_payload(_service):
@@ -81,22 +83,21 @@ async def test_run_now_payload(_service):
     out = await tools.scheduler_run_now("j1")
     assert out == {"status": "success", "job": "j1", "result": "noop"}
 
-    miss = await tools.scheduler_run_now("ghost")
-    assert miss["status"] == "error"
-    assert "no such job" in miss["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.scheduler_run_now("ghost")
+    assert "no such job" in str(exc_info.value)
 
 
-async def test_run_now_task_error_payload_and_last_error(_service):
+async def test_run_now_task_error_raise_tool_error_and_last_error(_service):
     def boom():
         raise RuntimeError("boom")
 
     _service.register_task("boom", boom)
     await tools.scheduler_add_job("b", "boom", "* * * * *")
 
-    out = await tools.scheduler_run_now("b")
-    assert out["status"] == "error"
-    assert out["job"] == "b"
-    assert "boom" in out["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.scheduler_run_now("b")
+    assert "boom" in str(exc_info.value)
 
     listed = await tools.scheduler_list_jobs()
     rec = listed["jobs"][0]
@@ -135,8 +136,8 @@ async def test_register_attaches_tools_when_extra_available(monkeypatch):
     } <= names
 
 
-async def test_not_configured_raises_error_payload():
+async def test_not_configured_raise_tool_error():
     tools.configure(None)
-    out = await tools.scheduler_list_jobs()
-    assert out["status"] == "error"
-    assert "not configured" in out["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.scheduler_list_jobs()
+    assert "not configured" in str(exc_info.value)

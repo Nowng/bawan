@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.research import tools
 from bawan.research.types import (
@@ -205,36 +206,34 @@ async def test_register_marks_every_tool_read_only_and_open_world(stub_service, 
 # ---------------------------------------------------------------------------
 
 
-async def test_research_run_comprehensive_unconfigured_returns_error_payload():
+async def test_research_run_comprehensive_unconfigured_raise_tool_error():
     # Explicit reset: another test's `stub_service` fixture may have already configured the
     # module-level service, and it is not torn down automatically (matches
-    # tests/backtesting/test_tools.py's `test_unconfigured_service_returns_configure_error_payload`).
+    # tests/backtest/test_tools.py's `test_unconfigured_service_raises_tool_error`).
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    payload = await tools.research_run_comprehensive("AAPL outlook")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_run_comprehensive("AAPL outlook")
 
-    assert payload == {
-        "status": "error",
-        "error": "research.tools: configure(service) was not called",
-    }
+    assert "configure(service)" in str(exc_info.value)
 
 
-async def test_research_analyze_company_unconfigured_returns_error_payload():
+async def test_research_analyze_company_unconfigured_raise_tool_error():
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    payload = await tools.research_analyze_company("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_analyze_company("AAPL")
 
-    assert payload["status"] == "error"
-    assert "configure(service)" in payload["error"]
+    assert "configure(service)" in str(exc_info.value)
 
 
-async def test_research_analyze_sentiment_unconfigured_returns_error_payload():
+async def test_research_analyze_sentiment_unconfigured_raise_tool_error():
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    payload = await tools.research_analyze_sentiment("semiconductors")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_analyze_sentiment("semiconductors")
 
-    assert payload["status"] == "error"
-    assert "configure(service)" in payload["error"]
+    assert "configure(service)" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -298,14 +297,15 @@ async def test_research_run_comprehensive_typed_service_error_becomes_error_payl
     assert "not configured" in payload["error"]
 
 
-async def test_research_analyze_company_raised_exception_becomes_error_payload(
+async def test_research_analyze_company_raised_exception_raise_tool_error(
     stub_service,
 ):
     stub_service.raise_on["analyze_company"] = ValueError("boom")
 
-    payload = await tools.research_analyze_company("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_analyze_company("AAPL")
 
-    assert payload == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

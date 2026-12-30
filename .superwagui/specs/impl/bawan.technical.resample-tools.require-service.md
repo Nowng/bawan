@@ -9,8 +9,8 @@ confidence: 0.9
 title: Fetch configured service or raise
 sources:
   - path: bawan/technical/resample_tools.py
-    startLine: 27
-    endLine: 30
+    startLine: 28
+    endLine: 31
     digest: sha256:61188882d3b65f0e399d519ae29f24d58850a4bb25414ddb0cb1d9dde1d5a423
     certainty: static
 edges: []

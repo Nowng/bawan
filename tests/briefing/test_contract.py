@@ -1,8 +1,11 @@
-"""§3d post_market_briefing 工具殼契約：註冊名、read-only annotations、錯誤契約（dict 不 raise）。
+"""§3d post_market_briefing 工具殼契約：註冊名、read-only annotations、錯誤契約（ToolError 不發 dict）。
 
 工具殼為 async（编排层平行抓取），故測試亦 async（pytest asyncio_mode=auto）。
 Happy path 以 stub service 驅動（不碰真實 API）。
 """
+
+import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.briefing import tools
 
@@ -58,22 +61,22 @@ async def test_briefing_tool_happy_path_delegates_to_service():
     assert stub.calls == [{"date": "20261224", "focus": ["news"]}]
 
 
-async def test_briefing_tool_error_contract_returns_dict():
+async def test_briefing_tool_error_contract_raise_tool_error():
     tools.configure(_StubService(raises=RuntimeError("boom")))
-    result = await tools.post_market_briefing()
-    assert result["status"] == "error"
-    assert isinstance(result["error"], str) and "boom" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.post_market_briefing()
+    assert "boom" in str(exc_info.value)
 
 
-async def test_briefing_tool_unknown_focus_is_error_dict_not_raise():
+async def test_briefing_tool_unknown_focus_raises_tool_error():
     tools.configure(_StubService(raises=ValueError("unknown section(s): ['nope']")))
-    result = await tools.post_market_briefing(focus=["nope"])
-    assert result["status"] == "error"
-    assert "nope" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.post_market_briefing(focus=["nope"])
+    assert "nope" in str(exc_info.value)
 
 
 async def test_briefing_tool_requires_configure():
-    tools.configure(None)  # 未 wiring → RuntimeError 轉 error dict，不 raise
-    result = await tools.post_market_briefing()
-    assert result["status"] == "error"
-    assert "configure" in result["error"]
+    tools.configure(None)  # 未 wiring → RuntimeError 映射為 ToolError（T9 契約）
+    with pytest.raises(ToolError) as exc_info:
+        await tools.post_market_briefing()
+    assert "configure" in str(exc_info.value)

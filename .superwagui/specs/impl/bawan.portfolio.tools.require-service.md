@@ -9,8 +9,8 @@ confidence: 0.9
 title: Return configured service or raise RuntimeError
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 75
-    endLine: 78
+    startLine: 77
+    endLine: 80
     digest: sha256:66f484e98980d3592e412b8d688be9f794b83ada817ec70773d55a5bd540f703
     certainty: static
 edges: []

@@ -5,6 +5,7 @@
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any
 
+from ..platform.decorators import handle_api_errors
 from .patterns import detect as detect_patterns
 from .service import TechnicalService
 
@@ -33,6 +34,7 @@ def _require_service() -> TechnicalService:
     return _service
 
 
+@handle_api_errors()
 async def technical_get_rsi_analysis(
     ticker: str, period: int | None = None, days: int | None = None
 ) -> dict[str, Any]:
@@ -40,17 +42,15 @@ async def technical_get_rsi_analysis(
 
     `period`/`days` left `None` fall back to `TechnicalSettings` defaults.
     """
-    try:
-        service = _require_service()
-        result = await service.get_rsi(ticker, days=days, period=period)
-        payload = result.model_dump()
-        payload["ticker"] = ticker.upper()
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_rsi(ticker, days=days, period=period)
+    payload = result.model_dump()
+    payload["ticker"] = ticker.upper()
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def technical_get_macd_analysis(
     ticker: str,
     fast_period: int | None = None,
@@ -62,23 +62,21 @@ async def technical_get_macd_analysis(
 
     Any period left `None` falls back to its `TechnicalSettings` default.
     """
-    try:
-        service = _require_service()
-        result = await service.get_macd(
-            ticker,
-            days=days,
-            fast_period=fast_period,
-            slow_period=slow_period,
-            signal_period=signal_period,
-        )
-        payload = result.model_dump()
-        payload["ticker"] = ticker.upper()
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_macd(
+        ticker,
+        days=days,
+        fast_period=fast_period,
+        slow_period=slow_period,
+        signal_period=signal_period,
+    )
+    payload = result.model_dump()
+    payload["ticker"] = ticker.upper()
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def technical_get_support_resistance(
     ticker: str, days: int | None = None
 ) -> dict[str, Any]:
@@ -87,17 +85,15 @@ async def technical_get_support_resistance(
     `days` selects calendar history; `None` uses `sr_lookback` bars (default 30).
     Returns the method and number of bars used, without synthetic price levels.
     """
-    try:
-        service = _require_service()
-        result = await service.get_support_resistance(ticker, days=days)
-        payload = result.model_dump()
-        payload["ticker"] = ticker.upper()
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_support_resistance(ticker, days=days)
+    payload = result.model_dump()
+    payload["ticker"] = ticker.upper()
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def technical_get_full_technical_analysis(
     ticker: str, days: int | None = None
 ) -> dict[str, Any]:
@@ -106,19 +102,17 @@ async def technical_get_full_technical_analysis(
     Levels use the requested calendar `days`, or 30 trailing bars by default.
     Indicators fetch additional history for warm-up.
     """
-    try:
-        service = _require_service()
-        result = await service.get_full_analysis(ticker, days=days)
-        payload = result.model_dump()
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_full_analysis(ticker, days=days)
+    payload = result.model_dump()
+    payload["status"] = "success"
+    return payload
 
 
 _PATTERN_WINDOW_DAYS = 90
 
 
+@handle_api_errors()
 async def technical_detect_patterns(
     ticker: str,
     start_date: str | None = None,
@@ -138,36 +132,33 @@ async def technical_detect_patterns(
     engulfing and harami, morning/evening star, three white soldiers/black
     crows, gap). Returns `{"status": "success", "ticker", "candles_scanned",
     "detections": [{"date", "pattern", "direction", "note"}, ...]}` sorted by
-    date; errors come back as `{"status": "error", "error": ...}`.
+    date; failures raise fastmcp ToolError（P2 統一契約）.
     """
-    try:
-        service = _require_service()
-        end = date.fromisoformat(end_date) if end_date else date.today()
-        start = (
-            date.fromisoformat(start_date)
-            if start_date
-            else end - timedelta(days=_PATTERN_WINDOW_DAYS)
-        )
-        if start > end:
-            raise ValueError(f"start_date {start} must not be after end_date {end}")
-        # 价格 seam（裁示 3）：TechnicalService 既有的 PriceHistoryAdapter；
-        # 工具壳与 service 同 package，直接走 _market_data seam。
-        market_data = getattr(service, "_market_data", None)
-        if market_data is None:
-            raise RuntimeError("technical service has no market_data price-history seam")
-        raw = await market_data.get_price_history(ticker, start, end)
-        if raw.empty:
-            detections: list[dict] = []
-        else:
-            detections = detect_patterns(raw.rename(columns=str.lower), patterns)
-        return {
-            "status": "success",
-            "ticker": ticker.upper(),
-            "candles_scanned": int(len(raw)),
-            "detections": detections,
-        }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    end = date.fromisoformat(end_date) if end_date else date.today()
+    start = (
+        date.fromisoformat(start_date)
+        if start_date
+        else end - timedelta(days=_PATTERN_WINDOW_DAYS)
+    )
+    if start > end:
+        raise ValueError(f"start_date {start} must not be after end_date {end}")
+    # 价格 seam（裁示 3）：TechnicalService 既有的 PriceHistoryAdapter；
+    # 工具壳与 service 同 package，直接走 _market_data seam。
+    market_data = getattr(service, "_market_data", None)
+    if market_data is None:
+        raise RuntimeError("technical service has no market_data price-history seam")
+    raw = await market_data.get_price_history(ticker, start, end)
+    if raw.empty:
+        detections: list[dict] = []
+    else:
+        detections = detect_patterns(raw.rename(columns=str.lower), patterns)
+    return {
+        "status": "success",
+        "ticker": ticker.upper(),
+        "candles_scanned": int(len(raw)),
+        "detections": detections,
+    }
 
 
 _TOOLS = (

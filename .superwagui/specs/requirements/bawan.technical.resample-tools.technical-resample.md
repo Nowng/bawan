@@ -9,9 +9,9 @@ confidence: 0.9
 title: Resample daily OHLCV to weekly or monthly bars
 sources:
   - path: bawan/technical/resample_tools.py
-    startLine: 33
+    startLine: 35
     endLine: 87
-    digest: sha256:932f852cf5e3716357721d9b3e0091e90546aba6353d1295555ccc790c213bb5
+    digest: sha256:92cb68d6208b6c47dd192d3c6c57d8ce2693124edc381cb9305eb24a84d923f2
     certainty: static
 edges: []
 review:

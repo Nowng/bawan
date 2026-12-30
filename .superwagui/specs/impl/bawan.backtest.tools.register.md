@@ -9,9 +9,9 @@ confidence: 0.9
 title: Register backtesting tools under the extra gate
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 393
-    endLine: 425
-    digest: sha256:2858251561fadf032cf12f009beb9ac45bb1c58fec76b3246a79105630a4e6fa
+    startLine: 375
+    endLine: 404
+    digest: sha256:9455b2679ffc08bb3744df0144c92bbd560144c88f9ee9e0dbdf42a9a305427a
     certainty: static
 edges: []
 review:

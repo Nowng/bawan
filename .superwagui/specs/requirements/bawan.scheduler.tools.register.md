@@ -9,8 +9,8 @@ confidence: 0.9
 title: Register scheduler tools with availability contract
 sources:
   - path: bawan/scheduler/tools.py
-    startLine: 127
-    endLine: 150
+    startLine: 119
+    endLine: 142
     digest: sha256:a1404edcd09e693b1e17e16d8ff413d3464fddb7be0e5d7dc583fb045f7ddc0c
     certainty: static
 edges: []

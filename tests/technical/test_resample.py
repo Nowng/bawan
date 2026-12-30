@@ -4,13 +4,15 @@ Offline only: hand-built OHLCV fixtures + a stub price-history source, no
 network. Covers the pure ``resample_ohlcv`` helper (aggregation semantics,
 freq whitelist, empty-frame/missing-column errors), the
 ``TechnicalService.get_resample`` fetch seam, and the
-``technical_resample`` tool payload (success/error shapes).
+``technical_resample`` tool payload (success dict; since the P2 unification
+failures raise fastmcp ToolError instead of returning {"status": "error"} dicts).
 """
 
 from datetime import date, timedelta
 
 import pandas as pd
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.technical import resample_tools
 from bawan.technical.resample import resample_ohlcv
@@ -278,21 +280,21 @@ async def test_tool_explicit_dates_round_trip(configured_tools):
     assert result["freq"] == "ME"
 
 
-async def test_tool_invalid_freq_returns_error_payload(configured_tools):
-    result = await configured_tools.technical_resample("AAPL", "D")
-    assert result["status"] == "error"
-    assert "W, ME" in result["error"]
+async def test_tool_invalid_freq_raise_tool_error(configured_tools):
+    with pytest.raises(ToolError) as exc_info:
+        await configured_tools.technical_resample("AAPL", "D")
+    assert "W, ME" in str(exc_info.value)
 
 
-async def test_tool_unconfigured_returns_configure_error_payload():
+async def test_tool_unconfigured_raise_tool_error():
     original = resample_tools._service
     resample_tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset
     try:
-        result = await resample_tools.technical_resample("AAPL")
+        with pytest.raises(ToolError) as exc_info:
+            await resample_tools.technical_resample("AAPL")
     finally:
         resample_tools._service = original
-    assert result["status"] == "error"
-    assert "configure(service) was not called" in result["error"]
+    assert "configure(service) was not called" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

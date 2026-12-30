@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.platform.registry import ToolRegistrar
 from bawan.portfolio import tools, tools_risk
@@ -627,15 +628,13 @@ def stub_risk_service(stub_service) -> Any:
 # ---------------------------------------------------------------------------
 
 
-async def test_unconfigured_service_returns_configure_error_payload():
+async def test_unconfigured_service_raise_tool_error():
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    result = await tools.portfolio_get_my_portfolio()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_get_my_portfolio()
 
-    assert result == {
-        "status": "error",
-        "error": "portfolio.tools: configure(service) was not called",
-    }
+    assert "configure(service) was not called" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -664,12 +663,13 @@ async def test_add_position_str_mediated_decimal_ingress(stub_service):
     assert isinstance(call[4], Decimal)
 
 
-async def test_add_position_service_exception_returns_error_payload(stub_service):
+async def test_add_position_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_add = ValueError("Invalid ticker")
 
-    result = await tools.portfolio_add_position(ticker="TOOLONG", shares=1, purchase_price=1)
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_add_position(ticker="TOOLONG", shares=1, purchase_price=1)
 
-    assert result == {"status": "error", "error": "Invalid ticker"}
+    assert "Invalid ticker" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -706,12 +706,13 @@ async def test_remove_position_partial_shares_decimal_ingress(stub_service):
     assert isinstance(call[3], Decimal)
 
 
-async def test_remove_position_service_exception_returns_error_payload(stub_service):
+async def test_remove_position_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_remove = ValueError("not found")
 
-    result = await tools.portfolio_remove_position(ticker="AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_remove_position(ticker="AAPL")
 
-    assert result == {"status": "error", "error": "not found"}
+    assert "not found" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -719,13 +720,13 @@ async def test_remove_position_service_exception_returns_error_payload(stub_serv
 # ---------------------------------------------------------------------------
 
 
-async def test_clear_portfolio_rejects_without_confirm(stub_service):
-    result = await tools.portfolio_clear_portfolio(confirm=False)
+async def test_clear_portfolio_rejects_without_confirm_raise_tool_error(
+    stub_service,
+):
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_clear_portfolio(confirm=False)
 
-    assert result == {
-        "status": "error",
-        "error": "Must set confirm=True to clear portfolio",
-    }
+    assert "Must set confirm=True" in str(exc_info.value)
     assert stub_service.clear_calls == []
 
 
@@ -736,12 +737,13 @@ async def test_clear_portfolio_confirm_true_calls_service(stub_service):
     assert stub_service.clear_calls == [("default", "My Portfolio")]
 
 
-async def test_clear_portfolio_service_exception_returns_error_payload(stub_service):
+async def test_clear_portfolio_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_clear = RuntimeError("boom")
 
-    result = await tools.portfolio_clear_portfolio(confirm=True)
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_clear_portfolio(confirm=True)
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -758,14 +760,15 @@ async def test_risk_adjusted_analysis_returns_model_dump_plus_status(stub_servic
     assert stub_service.risk_calls == [("default", "My Portfolio", "AAPL", 75.0)]
 
 
-async def test_risk_adjusted_analysis_service_exception_returns_error_payload(
+async def test_risk_adjusted_analysis_service_exception_raise_tool_error(
     stub_service,
 ):
     stub_service.raise_on_risk = ValueError("Insufficient data")
 
-    result = await tools.portfolio_risk_adjusted_analysis(ticker="AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_risk_adjusted_analysis(ticker="AAPL")
 
-    assert result == {"status": "error", "error": "Insufficient data"}
+    assert "Insufficient data" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -787,12 +790,13 @@ async def test_compare_tickers_defaults_to_none_tickers_and_days(stub_service):
     assert stub_service.compare_calls == [("default", "My Portfolio", None, None)]
 
 
-async def test_compare_tickers_service_exception_returns_error_payload(stub_service):
+async def test_compare_tickers_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_compare = ValueError("At least two tickers are required")
 
-    result = await tools.portfolio_compare_tickers(tickers=["AAPL"])
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_compare_tickers(tickers=["AAPL"])
 
-    assert result == {"status": "error", "error": "At least two tickers are required"}
+    assert "At least two tickers are required" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -808,14 +812,15 @@ async def test_correlation_analysis_returns_model_dump_plus_status(stub_service)
     assert stub_service.correlation_calls == [("default", "My Portfolio", ["AAPL", "MSFT"], 100)]
 
 
-async def test_correlation_analysis_service_exception_returns_error_payload(
+async def test_correlation_analysis_service_exception_raise_tool_error(
     stub_service,
 ):
     stub_service.raise_on_correlation = ValueError("Insufficient data points")
 
-    result = await tools.portfolio_correlation_analysis(tickers=["AAPL", "MSFT"])
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_correlation_analysis(tickers=["AAPL", "MSFT"])
 
-    assert result == {"status": "error", "error": "Insufficient data points"}
+    assert "Insufficient data points" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -844,14 +849,15 @@ async def test_get_risk_dashboard_empty_positions_returns_empty_status(stub_serv
     }
 
 
-async def test_get_risk_dashboard_service_exception_returns_error_payload(
+async def test_get_risk_dashboard_service_exception_raise_tool_error(
     stub_service,
 ):
     stub_service.raise_on_risk_dashboard = ValueError("boom")
 
-    result = await tools.portfolio_get_risk_dashboard()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_get_risk_dashboard()
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -870,14 +876,15 @@ async def test_check_position_risk_returns_model_dump_plus_status(stub_service):
     ]
 
 
-async def test_check_position_risk_service_exception_returns_error_payload(
+async def test_check_position_risk_service_exception_raise_tool_error(
     stub_service,
 ):
     stub_service.raise_on_check_position_risk = ValueError("Invalid ticker")
 
-    result = await tools.portfolio_check_position_risk(ticker="TOOLONG", shares=1, entry_price=1.0)
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_check_position_risk(ticker="TOOLONG", shares=1, entry_price=1.0)
 
-    assert result == {"status": "error", "error": "Invalid ticker"}
+    assert "Invalid ticker" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -906,16 +913,17 @@ async def test_get_regime_adjusted_sizing_defaults_risk_pct_to_two(stub_service)
     assert stub_service.regime_adjusted_sizing_calls == [(100000, 50, 45, 2.0)]
 
 
-async def test_get_regime_adjusted_sizing_service_exception_returns_error_payload(
+async def test_get_regime_adjusted_sizing_service_exception_raise_tool_error(
     stub_service,
 ):
     stub_service.raise_on_regime_adjusted_sizing = RuntimeError("boom")
 
-    result = await tools.portfolio_get_regime_adjusted_sizing(
-        account_size=100000, entry_price=50, stop_loss=45
-    )
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_get_regime_adjusted_sizing(
+            account_size=100000, entry_price=50, stop_loss=45
+        )
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -946,12 +954,13 @@ async def test_get_risk_alerts_empty_positions_returns_empty_status(stub_service
     }
 
 
-async def test_get_risk_alerts_service_exception_returns_error_payload(stub_service):
+async def test_get_risk_alerts_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_risk_alerts = ValueError("boom")
 
-    result = await tools.portfolio_get_risk_alerts()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_get_risk_alerts()
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -975,12 +984,13 @@ async def test_watchlist_create_defaults_description_to_none(stub_service):
     assert stub_service.create_watchlist_calls == [("Tech Movers", None)]
 
 
-async def test_watchlist_create_service_exception_returns_error_payload(stub_service):
+async def test_watchlist_create_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_create_watchlist = ValueError("Watchlist name already exists")
 
-    result = await tools.portfolio_watchlist_create(name="Dup")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_watchlist_create(name="Dup")
 
-    assert result == {"status": "error", "error": "Watchlist name already exists"}
+    assert "Watchlist name already exists" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1002,12 +1012,13 @@ async def test_watchlist_add_defaults_notes_to_none(stub_service):
     assert stub_service.add_watchlist_item_calls == [(1, "AAPL", None)]
 
 
-async def test_watchlist_add_service_exception_returns_error_payload(stub_service):
+async def test_watchlist_add_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_add_watchlist_item = ValueError("boom")
 
-    result = await tools.portfolio_watchlist_add(watchlist_id=1, symbol="AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_watchlist_add(watchlist_id=1, symbol="AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1034,12 +1045,13 @@ async def test_watchlist_remove_reports_removed_false(stub_service):
     assert result["removed"] is False
 
 
-async def test_watchlist_remove_service_exception_returns_error_payload(stub_service):
+async def test_watchlist_remove_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_remove_watchlist_item = ValueError("boom")
 
-    result = await tools.portfolio_watchlist_remove(watchlist_id=1, symbol="AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_watchlist_remove(watchlist_id=1, symbol="AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1057,12 +1069,13 @@ async def test_watchlist_brief_returns_model_dump_plus_status(stub_service):
     assert stub_service.watchlist_brief_calls == [1]
 
 
-async def test_watchlist_brief_service_exception_returns_error_payload(stub_service):
+async def test_watchlist_brief_service_exception_raise_tool_error(stub_service):
     stub_service.raise_on_watchlist_brief = ValueError("boom")
 
-    result = await tools.portfolio_watchlist_brief(watchlist_id=1)
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_watchlist_brief(watchlist_id=1)
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1070,21 +1083,15 @@ async def test_watchlist_brief_service_exception_returns_error_payload(stub_serv
 # ---------------------------------------------------------------------------
 
 
-async def test_unconfigured_journal_service_returns_configure_error_payload(
-    stub_service,
-):
+async def test_unconfigured_journal_service_raise_tool_error(stub_service):
     """`stub_service` configures the portfolio service but leaves the
-    journal service unset -- journal tools must fail honestly rather than
-    raising `AttributeError`/`TypeError` from a `None` service."""
-    result = await tools.portfolio_journal_list_trades()
+    journal service unset -- journal tools must fail honestly with a
+    `ToolError` rather than raising `AttributeError`/`TypeError` from a
+    `None` service."""
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_list_trades()
 
-    assert result == {
-        "status": "error",
-        "error": (
-            "portfolio.tools: configure(service, journal_service) was not "
-            "called with a journal_service"
-        ),
-    }
+    assert "configure(service, journal_service) was not called" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1133,34 +1140,36 @@ async def test_journal_add_trade_passes_entry_date_through(stub_journal_service,
     assert stub_journal_service.add_trade_calls[0][7] == entry_date
 
 
-async def test_journal_add_trade_malformed_entry_date_returns_clear_error(
+async def test_journal_add_trade_malformed_entry_date_raise_tool_error(
     stub_journal_service,
 ):
-    result = await tools.portfolio_journal_add_trade(
-        symbol="AAPL",
-        side="long",
-        entry_price=150.0,
-        shares=10.0,
-        entry_date="last Tuesday",
-    )
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_add_trade(
+            symbol="AAPL",
+            side="long",
+            entry_price=150.0,
+            shares=10.0,
+            entry_date="last Tuesday",
+        )
 
-    assert result["status"] == "error"
-    assert "entry_date" in result["error"]
-    assert "ISO 8601" in result["error"]
-    assert "'last Tuesday'" in result["error"]
+    message = str(exc_info.value)
+    assert "entry_date" in message
+    assert "ISO 8601" in message
+    assert "'last Tuesday'" in message
     assert stub_journal_service.add_trade_calls == []
 
 
-async def test_journal_add_trade_service_exception_returns_error_payload(
+async def test_journal_add_trade_service_exception_raise_tool_error(
     stub_journal_service,
 ):
     stub_journal_service.raise_on_add_trade = ValueError("boom")
 
-    result = await tools.portfolio_journal_add_trade(
-        symbol="AAPL", side="long", entry_price=150.0, shares=10.0
-    )
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_add_trade(
+            symbol="AAPL", side="long", entry_price=150.0, shares=10.0
+        )
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1183,14 +1192,15 @@ async def test_journal_close_trade_str_mediated_decimal_ingress(stub_journal_ser
     assert call[2] == "closed on target"
 
 
-async def test_journal_close_trade_service_exception_returns_error_payload(
+async def test_journal_close_trade_service_exception_raise_tool_error(
     stub_journal_service,
 ):
     stub_journal_service.raise_on_close_trade = ValueError("already closed")
 
-    result = await tools.portfolio_journal_close_trade(entry_id=1, exit_price=180.0)
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_close_trade(entry_id=1, exit_price=180.0)
 
-    assert result == {"status": "error", "error": "already closed"}
+    assert "already closed" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1207,14 +1217,15 @@ async def test_journal_list_trades_returns_trades_plus_count(stub_journal_servic
     assert stub_journal_service.list_trades_calls == [("AAPL", "open", None, 50)]
 
 
-async def test_journal_list_trades_service_exception_returns_error_payload(
+async def test_journal_list_trades_service_exception_raise_tool_error(
     stub_journal_service,
 ):
     stub_journal_service.raise_on_list_trades = ValueError("boom")
 
-    result = await tools.portfolio_journal_list_trades()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_list_trades()
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1239,14 +1250,15 @@ async def test_journal_review_returns_found_false_for_unknown_id(stub_journal_se
     assert result == {"status": "success", "found": False, "entry_id": 999}
 
 
-async def test_journal_review_service_exception_returns_error_payload(
+async def test_journal_review_service_exception_raise_tool_error(
     stub_journal_service,
 ):
     stub_journal_service.raise_on_review_trade = ValueError("boom")
 
-    result = await tools.portfolio_journal_review(entry_id=1)
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_review(entry_id=1)
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1268,15 +1280,13 @@ async def test_get_strategy_performance_single_mode_returns_model_dump(
     assert stub_journal_service.compare_strategies_calls == 0
 
 
-async def test_get_strategy_performance_single_mode_requires_strategy_tag(
+async def test_get_strategy_performance_single_mode_requires_strategy_tag_raise_tool_error(
     stub_journal_service,
 ):
-    result = await tools.portfolio_get_strategy_performance()
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_get_strategy_performance()
 
-    assert result == {
-        "status": "error",
-        "error": "strategy_tag is required when compare is False",
-    }
+    assert "strategy_tag is required" in str(exc_info.value)
 
 
 async def test_get_strategy_performance_single_mode_not_found(stub_journal_service):
@@ -1315,14 +1325,15 @@ async def test_get_strategy_performance_comparison_mode_ignores_strategy_tag(
     assert stub_journal_service.get_strategy_performance_calls == []
 
 
-async def test_get_strategy_performance_service_exception_returns_error_payload(
+async def test_get_strategy_performance_service_exception_raise_tool_error(
     stub_journal_service,
 ):
     stub_journal_service.raise_on_get_strategy_performance = ValueError("boom")
 
-    result = await tools.portfolio_get_strategy_performance(strategy_tag="momentum")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_get_strategy_performance(strategy_tag="momentum")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1367,11 +1378,12 @@ async def test_risk_alert_acknowledge_tool(stub_risk_service):
 
 
 async def test_risk_alert_acknowledge_invalid_uuid(stub_risk_service):
-    result = await tools_risk.portfolio_risk_alert_acknowledge(
-        alert_id="not-a-uuid", acknowledged_by="rev"
-    )
+    with pytest.raises(ToolError) as exc_info:
+        await tools_risk.portfolio_risk_alert_acknowledge(
+            alert_id="not-a-uuid", acknowledged_by="rev"
+        )
 
-    assert result["status"] == "error"
+    assert "UUID" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -1724,7 +1736,7 @@ async def test_journal_tools_keep_trade_status_next_to_success_flag(
         ("shares", float("inf")),
     ],
 )
-async def test_journal_add_tool_invalid_inputs_return_errors_without_writes(
+async def test_journal_add_tool_invalid_inputs_raise_tool_error_without_writes(
     real_journal_service, field, value
 ):
     inputs: dict[str, Any] = {
@@ -1734,18 +1746,18 @@ async def test_journal_add_tool_invalid_inputs_return_errors_without_writes(
         "shares": 1.0,
     }
     inputs[field] = value
-    result = await tools.portfolio_journal_add_trade(**inputs)
-    assert result["status"] == "error"
-    assert field in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_add_trade(**inputs)
+    assert field in str(exc_info.value)
     assert await real_journal_service.list_trades() == []
 
 
 @pytest.mark.parametrize("exit_price", [0.0, -1.0, float("nan"), float("inf")])
 async def test_journal_close_tool_invalid_prices_leave_trade_open(real_journal_service, exit_price):
     entry = await real_journal_service.add_trade("AAPL", "long", Decimal("100"), Decimal("1"))
-    result = await tools.portfolio_journal_close_trade(entry.id, exit_price)
-    assert result["status"] == "error"
-    assert "exit_price" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_journal_close_trade(entry.id, exit_price)
+    assert "exit_price" in str(exc_info.value)
     assert await real_journal_service.get_trade(entry.id) == entry
 
 
@@ -1789,6 +1801,7 @@ async def test_watchlist_brief_unknown_id_errors_before_market_calls(tmp_path):
     mcp = FastMCP("watchlists")
     tools.register(ToolRegistrar(mcp))
     async with Client(mcp) as client:
-        response = await client.call_tool("portfolio_watchlist_brief", {"watchlist_id": 99999})
-    assert response.data == {"status": "error", "error": "Watchlist 99999 not found"}
+        with pytest.raises(ToolError) as exc_info:
+            await client.call_tool("portfolio_watchlist_brief", {"watchlist_id": 99999})
+    assert "Watchlist 99999 not found" in str(exc_info.value)
     assert market_data.quote_calls == []

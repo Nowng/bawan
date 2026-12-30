@@ -14,9 +14,9 @@ sources:
     digest: sha256:86d561d6bc8cf22bd673aef5422a92ed6162db604de0bfb9e655dff58f74caf5
     certainty: static
   - path: bawan/market_data/history/price_history.py
-    startLine: 81
-    endLine: 125
-    digest: sha256:998d91e3f278025062447d18048ac9ee570eecc4e440c3a1c2f8179eb278326f
+    startLine: 83
+    endLine: 123
+    digest: sha256:b8aca73e4093da2be06fba5eb3a2da996240811c5bbdfbfad5323be102f3c3b9
     certainty: static
   - path: bawan/market_data/services/price_history.py
     startLine: 61
@@ -34,8 +34,8 @@ sources:
     digest: sha256:83e888f8e41b7cb7977f00d1059bf792fd43e07088ccbb5b18e7d0c3965e135e
     certainty: static
   - path: bawan/screening/tools.py
-    startLine: 22
-    endLine: 32
+    startLine: 24
+    endLine: 34
     digest: sha256:15d6469090f32331202db2d48c34c0b5386874a0a0f145027d4fa2a3d5c709d2
     certainty: static
   - path: bawan/portfolio/market_adapter.py

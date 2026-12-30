@@ -1,11 +1,14 @@
-"""§3c options tools 測試：註冊、configure seam、error payload、三支工具 happy path。
+"""§3c options tools 測試：註冊、configure seam、ToolError 契約、三支工具 happy path。
 
 工具為同步（純計算、無 I/O），故測試亦同步；對照 factor tools 的 async 版本。
+P2（tech-debt）後錯誤通道統一為 fastmcp ToolError——失敗路徑不再回
+{"status": "error"} dict，改 pytest.raises(ToolError)。
 """
 
 from datetime import date, timedelta
 
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.derivatives.options import tools
 from bawan.derivatives.options.pricer import black76_price
@@ -62,11 +65,11 @@ def test_register_registers_five_readonly_tools():
 # --- configure seam -----------------------------------------------------------
 
 
-def test_tools_without_configure_return_error():
+def test_tools_without_configure_raise_tool_error():
     tools._service = None
-    result = tools.options_implied_volatility(5.0, 100.0, 100.0, _expiry())
-    assert result["status"] == "error"
-    assert "configure" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        tools.options_implied_volatility(5.0, 100.0, 100.0, _expiry())
+    assert "configure" in str(exc_info.value)
 
 
 # --- happy paths --------------------------------------------------------------
@@ -112,21 +115,22 @@ def test_options_iv_surface_success():
 # --- error paths --------------------------------------------------------------
 
 
-def test_options_implied_volatility_bad_input_returns_error():
+def test_options_implied_volatility_bad_input_raise_tool_error():
     tools.configure(OptionsService())
-    result = tools.options_implied_volatility(-1.0, 100.0, 100.0, _expiry())
-    assert result["status"] == "error"
-    assert "market_price" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        tools.options_implied_volatility(-1.0, 100.0, 100.0, _expiry())
+    assert "market_price" in str(exc_info.value)
 
 
-def test_options_iv_surface_all_bad_returns_error():
+def test_options_iv_surface_all_bad_raise_tool_error():
     tools.configure(OptionsService())
-    result = tools.options_iv_surface([{"strike": 0.0}], 100.0)
-    assert result["status"] == "error"
+    with pytest.raises(ToolError) as exc_info:
+        tools.options_iv_surface([{"strike": 0.0}], 100.0)
+    assert "no contract yielded a valid IV" in str(exc_info.value)
 
 
-def test_options_greeks_bad_option_type_returns_error():
+def test_options_greeks_bad_option_type_raise_tool_error():
     tools.configure(OptionsService())
-    result = tools.options_greeks(100.0, 100.0, _expiry(), 0.25, option_type="future")
-    assert result["status"] == "error"
-    assert "option_type" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        tools.options_greeks(100.0, 100.0, _expiry(), 0.25, option_type="future")
+    assert "option_type" in str(exc_info.value)

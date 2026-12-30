@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compare tickers or portfolio holdings side by side
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 181
-    endLine: 196
-    digest: sha256:3a60538948bebab46da538f10424b9068a3a81ccea4c872405478317f65aef73
+    startLine: 171
+    endLine: 183
+    digest: sha256:1a13457d5034411d672a93541aac0f7474a92a923a0c7e8894fe518b6eaa435d
     certainty: static
 edges: []
 review:

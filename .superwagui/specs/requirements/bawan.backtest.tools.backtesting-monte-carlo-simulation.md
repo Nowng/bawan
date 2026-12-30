@@ -9,9 +9,9 @@ confidence: 0.9
 title: Run a Monte Carlo trade simulation
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 264
-    endLine: 289
-    digest: sha256:87c4d866a3cadfdc98f7b88bcbd7cf0448c6e07b36056c82bb909f5149a1ba88
+    startLine: 256
+    endLine: 278
+    digest: sha256:ea316cb1eba4afafcd2fb8113379f6ea77493aa1464782f64fd04a18d16f21ed
     certainty: static
 edges: []
 review:

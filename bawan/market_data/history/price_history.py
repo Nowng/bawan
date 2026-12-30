@@ -10,8 +10,9 @@ adapted to bawan conventions:
   and the server-wide ``READ_ONLY`` annotation default, matching the
   screening/portfolio registrar pattern instead of maverick's direct
   ``FastMCP.tool`` registration.
-* Errors come back as ``{"status": "error", "error": ...}`` dicts (the
-  maverick tool contract), not raised.
+* Errors surface as fastmcp ``ToolError`` via ``@handle_api_errors`` (the
+  unified T9 tool contract); per-ticker batch failures stay isolated as
+  data inside the batch result.
 * The batch limit is the module constant ``_HISTORY_BATCH_MAX`` (maverick reads
   ``settings.history_batch_max``; bawan's platform settings have no market-data
   history section — deviation recorded in the Phase 1b report).
@@ -24,6 +25,8 @@ from typing import Any
 import pandas as pd
 
 from bawan.market_data.services.price_history import PriceHistoryService
+from bawan.platform.decorators import handle_api_errors
+from bawan.platform.errors import InvalidArgument
 from bawan.platform.registry import ToolRegistrar
 
 _READ_ONLY_ANNOTATIONS = {"read_only_hint": True}
@@ -64,20 +67,19 @@ def _price_history_payload(ticker: str, frame: pd.DataFrame) -> dict[str, Any]:
     return payload
 
 
+@handle_api_errors()
 async def get_price_history(
     ticker: str, start_date: str | None = None, end_date: str | None = None
 ) -> dict[str, Any]:
     """Fetch OHLCV price history for `ticker`, smart-cached via the service."""
-    try:
-        service = _require_service()
-        start = _parse_date(start_date)
-        end = _parse_date(end_date)
-        frame = await service.get_price_history(ticker, start, end)
-        return _price_history_payload(ticker, frame)
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    start = _parse_date(start_date)
+    end = _parse_date(end_date)
+    frame = await service.get_price_history(ticker, start, end)
+    return _price_history_payload(ticker, frame)
 
 
+@handle_api_errors()
 async def get_price_history_batch(
     tickers: list[str],
     start_date: str | None = None,
@@ -93,19 +95,15 @@ async def get_price_history_batch(
     per-ticker failures) always carries a top-level ``"status": "success"`` so
     callers can branch on it uniformly before looking at `results`.
     """
-    try:
-        service = _require_service()
-        start = _parse_date(start_date)
-        end = _parse_date(end_date)
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    start = _parse_date(start_date)
+    end = _parse_date(end_date)
 
     max_tickers = _HISTORY_BATCH_MAX
     if len(tickers) > max_tickers:
-        return {
-            "status": "error",
-            "error": (f"Too many tickers: {len(tickers)} exceeds the batch limit of {max_tickers}"),
-        }
+        raise InvalidArgument(
+            f"Too many tickers: {len(tickers)} exceeds the batch limit of {max_tickers}"
+        )
 
     results: dict[str, Any] = {}
     for ticker in tickers:

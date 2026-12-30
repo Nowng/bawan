@@ -9,9 +9,9 @@ confidence: 0.9
 title: Add a symbol to a watchlist
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 401
-    endLine: 413
-    digest: sha256:0d094d13a9e8fa89aac61043302e2d714575c21132bd3df7928dd550cbab50f4
+    startLine: 371
+    endLine: 380
+    digest: sha256:f4997602e687c8b9d0f0828492a33900d26ff4a2acb88d39070fc47e66315061
     certainty: static
 edges: []
 review:

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Run a scheduled job's task immediately
 sources:
   - path: bawan/scheduler/tools.py
-    startLine: 108
-    endLine: 124
-    digest: sha256:3af19e68f6ec15fc570dfe24b32c0d2bc930300f66dd7ab60757896c7e4afb31
+    startLine: 103
+    endLine: 116
+    digest: sha256:361a8c4bff737c514ab8be5bad5c03280edff97b5c34f20342d6b4023f5647af
     certainty: static
 edges: []
 review:

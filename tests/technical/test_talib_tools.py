@@ -1,8 +1,10 @@
 """Unit tests for the Phase 1a TA-Lib indicator engine tools (bawan/technical/talib_tools.py).
 
 Offline only: a stub price-history source + synthetic OHLCV frames, no network. Covers
-catalog content, compute happy paths, validation errors, and the absence contract
-(TA-Lib missing → zero new tools + one warning, existing tools still registered).
+catalog content, compute happy paths, validation errors (since the P2 unification
+failures raise fastmcp ToolError instead of returning {"status": "error"} dicts), and
+the absence contract (TA-Lib missing → zero new tools + one warning, existing tools
+still registered).
 """
 
 import asyncio
@@ -13,6 +15,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.platform.registry import ToolRegistrar
 from bawan.technical import talib_tools
@@ -100,9 +103,9 @@ def test_catalog_group_filter_and_unknown_group(source):
     assert set(payload["groups"]) == {"Momentum Indicators"}
     assert all(e["group"] == "Momentum Indicators" for e in payload["functions"].values())
 
-    bad = asyncio.run(talib_tools.technical_indicator_info(group="NoSuchGroup"))
-    assert bad["status"] == "error"
-    assert "unknown group" in bad["error"]
+    with pytest.raises(ToolError) as exc_info:
+        asyncio.run(talib_tools.technical_indicator_info(group="NoSuchGroup"))
+    assert "unknown group" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -172,43 +175,43 @@ def test_compute_fetch_window_floors_at_400_calendar_days(source):
 
 
 def test_compute_error_unknown_indicator(source):
-    payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "NOPE"))
-    assert payload["status"] == "error"
-    assert "unknown indicator" in payload["error"]
+    with pytest.raises(ToolError) as exc_info:
+        asyncio.run(talib_tools.technical_compute_indicator("2330", "NOPE"))
+    assert "unknown indicator" in str(exc_info.value)
 
 
 def test_compute_error_parameter_not_applicable(source):
-    payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "OBV", period=5))
-    assert payload["status"] == "error"
-    assert "not applicable" in payload["error"]
+    with pytest.raises(ToolError) as exc_info:
+        asyncio.run(talib_tools.technical_compute_indicator("2330", "OBV", period=5))
+    assert "not applicable" in str(exc_info.value)
 
 
 def test_compute_error_invalid_period(source):
-    payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI", period=0))
-    assert payload["status"] == "error"
-    assert "must be >= 1" in payload["error"]
+    with pytest.raises(ToolError) as exc_info:
+        asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI", period=0))
+    assert "must be >= 1" in str(exc_info.value)
 
 
 def test_compute_error_empty_frame():
     original = talib_tools._source
     talib_tools.configure(_StubSource(pd.DataFrame()))
     try:
-        payload = asyncio.run(talib_tools.technical_compute_indicator("9999", "RSI"))
+        with pytest.raises(ToolError) as exc_info:
+            asyncio.run(talib_tools.technical_compute_indicator("9999", "RSI"))
     finally:
         talib_tools._source = original
-    assert payload["status"] == "error"
-    assert "no price history" in payload["error"]
+    assert "no price history" in str(exc_info.value)
 
 
 def test_compute_error_insufficient_warmup():
     original = talib_tools._source
     talib_tools.configure(_StubSource(_frame(5)))
     try:
-        payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI"))
+        with pytest.raises(ToolError) as exc_info:
+            asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI"))
     finally:
         talib_tools._source = original
-    assert payload["status"] == "error"
-    assert "insufficient history" in payload["error"]
+    assert "insufficient history" in str(exc_info.value)
 
 
 def test_compute_error_non_finite_price():
@@ -217,11 +220,11 @@ def test_compute_error_non_finite_price():
     original = talib_tools._source
     talib_tools.configure(_StubSource(df))
     try:
-        payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI"))
+        with pytest.raises(ToolError) as exc_info:
+            asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI"))
     finally:
         talib_tools._source = original
-    assert payload["status"] == "error"
-    assert "non-finite" in payload["error"]
+    assert "non-finite" in str(exc_info.value)
 
 
 def test_compute_error_missing_column():
@@ -229,22 +232,22 @@ def test_compute_error_missing_column():
     original = talib_tools._source
     talib_tools.configure(_StubSource(df))
     try:
-        payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "OBV"))
+        with pytest.raises(ToolError) as exc_info:
+            asyncio.run(talib_tools.technical_compute_indicator("2330", "OBV"))
     finally:
         talib_tools._source = original
-    assert payload["status"] == "error"
-    assert "missing column" in payload["error"]
+    assert "missing column" in str(exc_info.value)
 
 
 def test_compute_requires_configure():
     original = talib_tools._source
     talib_tools._source = None
     try:
-        payload = asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI"))
+        with pytest.raises(ToolError) as exc_info:
+            asyncio.run(talib_tools.technical_compute_indicator("2330", "RSI"))
     finally:
         talib_tools._source = original
-    assert payload["status"] == "error"
-    assert "configure" in payload["error"]
+    assert "configure" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

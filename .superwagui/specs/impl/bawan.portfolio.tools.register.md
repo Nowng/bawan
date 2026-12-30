@@ -9,9 +9,9 @@ confidence: 0.9
 title: Register portfolio tools with honest annotations
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 448
-    endLine: 481
-    digest: sha256:eaaf50e79b85deff37161e33b4746c4a347a968c1c6f7933a5fb4163fdedc0ef
+    startLine: 412
+    endLine: 442
+    digest: sha256:968bf3733a50740fed45cbf4b360fe04a1e371cff9780b147040fe785e5a1b14
     certainty: static
 edges: []
 review:

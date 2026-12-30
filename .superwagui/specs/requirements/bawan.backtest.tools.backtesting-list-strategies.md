@@ -9,9 +9,9 @@ confidence: 0.9
 title: List available strategy templates
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 309
-    endLine: 321
-    digest: sha256:86e6284be1209effd0df055e3608a567be781665c833ca894197b301defd3c4e
+    startLine: 297
+    endLine: 306
+    digest: sha256:49b93b32406c0e9bc6c982382b35c573f65f9f5dcbc9d23a558b60a7450adaa9
     certainty: static
 edges: []
 review:

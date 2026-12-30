@@ -9,9 +9,9 @@ confidence: 0.9
 title: Fetch live TXO IV surface with provenance
 sources:
   - path: bawan/derivatives/options/tools.py
-    startLine: 148
-    endLine: 179
-    digest: sha256:d9c2064c37da111b9a5d3f9d7b9302e5ad37f92a82d0764218c65045124b867b
+    startLine: 145
+    endLine: 174
+    digest: sha256:77d6fa3029f868820723c95a23e887c1db3b2aa7c66182cf942490347e8e8cc7
     certainty: static
 edges: []
 review:

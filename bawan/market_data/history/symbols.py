@@ -5,14 +5,15 @@ Ports ``parallel-rtk/src/parallel_rtk/data.py`` ``list_symbols`` (the md_stocks
 
 * Module-global engine seam (``configure`` / ``_require_engine``) matching the
   Phase 1b ``price_history`` tool pattern.
-* Errors come back as ``{"status": "error", "error": ...}`` dicts (the
-  maverick tool contract), not raised.
+* Errors surface as fastmcp ``ToolError`` via ``@handle_api_errors`` (the
+  unified T9 tool contract).
 * Dates serialize to ``YYYY-MM-DD`` strings (raw ``text()`` rows may carry
   ``date`` objects or driver strings; ``_iso`` normalizes both).
 """
 
 from typing import Any
 
+from bawan.platform.decorators import handle_api_errors
 from bawan.platform.registry import ToolRegistrar
 
 _READ_ONLY_ANNOTATIONS = {"read_only_hint": True}
@@ -59,33 +60,31 @@ def _iso(value: Any) -> Any:
     return value.isoformat() if hasattr(value, "isoformat") else str(value)
 
 
+@handle_api_errors()
 async def list_symbols() -> dict[str, Any]:
     """List every symbol with price bars: symbol, company, first/last date, bar count."""
-    try:
-        engine = _require_engine()
+    engine = _require_engine()
 
-        from sqlalchemy import text
-        from sqlalchemy.orm import sessionmaker
+    from sqlalchemy import text
+    from sqlalchemy.orm import sessionmaker
 
-        from bawan.platform.db import read_only_session_scope
+    from bawan.platform.db import read_only_session_scope
 
-        session_factory = sessionmaker(engine)
-        with read_only_session_scope(session_factory) as session:
-            rows = session.execute(text(_LIST_SYMBOLS_SQL)).mappings().all()
+    session_factory = sessionmaker(engine)
+    with read_only_session_scope(session_factory) as session:
+        rows = session.execute(text(_LIST_SYMBOLS_SQL)).mappings().all()
 
-        symbols = [
-            {
-                "symbol": row["symbol"],
-                "company_name": row["company_name"],
-                "first_date": _iso(row["first_date"]),
-                "last_date": _iso(row["last_date"]),
-                "bar_count": int(row["bar_count"]),
-            }
-            for row in rows
-        ]
-        return {"symbols": symbols, "record_count": len(symbols)}
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    symbols = [
+        {
+            "symbol": row["symbol"],
+            "company_name": row["company_name"],
+            "first_date": _iso(row["first_date"]),
+            "last_date": _iso(row["last_date"]),
+            "bar_count": int(row["bar_count"]),
+        }
+        for row in rows
+    ]
+    return {"symbols": symbols, "record_count": len(symbols)}
 
 
 def register_tools(registrar: ToolRegistrar) -> None:

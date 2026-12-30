@@ -9,9 +9,9 @@ confidence: 0.9
 title: Get current portfolio risk alerts
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 283
-    endLine: 306
-    digest: sha256:e8b672a515a5c744360215f50f4bbf1fb1063378a24f5e5be3b4aa7d7849f098
+    startLine: 263
+    endLine: 283
+    digest: sha256:a7c212377f6d61fb7e1de6cf7800e1cb12bafb379cbe28a8da5dca1f3b1fa7d6
     certainty: static
 edges: []
 review:

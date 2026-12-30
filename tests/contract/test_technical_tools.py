@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 from fastmcp import Client, FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.platform.registry import ToolRegistrar
 from bawan.technical import ta_tools as tools
@@ -150,15 +151,13 @@ def stub_service() -> Any:
 # ---------------------------------------------------------------------------
 
 
-async def test_unconfigured_service_returns_configure_error_payload():
+async def test_unconfigured_service_raises_tool_error():
     tools.configure(None)  # ty: ignore[invalid-argument-type]  # reset to unconfigured
 
-    result = await tools.technical_get_rsi_analysis("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.technical_get_rsi_analysis("AAPL")
 
-    assert result == {
-        "status": "error",
-        "error": "technical.tools: configure(service) was not called",
-    }
+    assert "configure(service) was not called" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -184,15 +183,13 @@ async def test_get_rsi_analysis_defaults_pass_none_through_to_service(stub_servi
     assert stub_service.rsi_calls == [("AAPL", None, None)]
 
 
-async def test_get_rsi_analysis_service_exception_returns_error_payload(stub_service):
+async def test_get_rsi_analysis_service_exception_raises_tool_error(stub_service):
     stub_service.raise_on_rsi = ValueError("insufficient history for 'AAPL'")
 
-    result = await tools.technical_get_rsi_analysis("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.technical_get_rsi_analysis("AAPL")
 
-    assert result == {
-        "status": "error",
-        "error": "insufficient history for 'AAPL'",
-    }
+    assert "insufficient history" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -220,14 +217,15 @@ async def test_get_macd_analysis_defaults_pass_none_through_to_service(stub_serv
     assert stub_service.macd_calls == [("AAPL", None, None, None, None)]
 
 
-async def test_get_macd_analysis_service_exception_returns_error_payload(
+async def test_get_macd_analysis_service_exception_raises_tool_error(
     stub_service,
 ):
     stub_service.raise_on_macd = ValueError("boom")
 
-    result = await tools.technical_get_macd_analysis("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.technical_get_macd_analysis("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -249,14 +247,15 @@ async def test_get_support_resistance_returns_model_dump_plus_ticker_and_status(
     assert stub_service.support_resistance_calls == [("aapl", 100)]
 
 
-async def test_get_support_resistance_service_exception_returns_error_payload(
+async def test_get_support_resistance_service_exception_raises_tool_error(
     stub_service,
 ):
     stub_service.raise_on_support_resistance = ValueError("boom")
 
-    result = await tools.technical_get_support_resistance("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.technical_get_support_resistance("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------
@@ -278,14 +277,15 @@ async def test_get_full_technical_analysis_returns_model_dump_plus_status(
     assert stub_service.full_analysis_calls == [("AAPL", 300)]
 
 
-async def test_get_full_technical_analysis_service_exception_returns_error_payload(
+async def test_get_full_technical_analysis_service_exception_raises_tool_error(
     stub_service,
 ):
     stub_service.raise_on_full_analysis = ValueError("boom")
 
-    result = await tools.technical_get_full_technical_analysis("AAPL")
+    with pytest.raises(ToolError) as exc_info:
+        await tools.technical_get_full_technical_analysis("AAPL")
 
-    assert result == {"status": "error", "error": "boom"}
+    assert "boom" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

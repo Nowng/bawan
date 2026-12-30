@@ -3,12 +3,13 @@
 Offline only: tmp SQLite built from ``METADATA`` (md_stocks + md_price_bars),
 no live API. Covers the maverick/rtk ``data.py`` list_symbols SQL contract —
 symbol ordering, bar counts, ``YYYY-MM-DD`` date strings, record_count, the
-error-dict contract on a broken engine, and the empty-universe path.
+ToolError contract on a broken engine, and the empty-universe path.
 """
 
 from datetime import date
 
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.market_data.history import symbols as tools
 from bawan.market_data.history.symbols import list_symbols, register_tools
@@ -102,20 +103,20 @@ async def test_list_symbols_empty_universe(tmp_engine):
     assert payload["record_count"] == 0
 
 
-async def test_list_symbols_broken_engine_returns_error_dict(tmp_engine):
-    # Engine without schema: read fails → error dict, never raises.
+async def test_list_symbols_broken_engine_raise_tool_error(tmp_engine):
+    # Engine without schema: read fails → ToolError (T9 unified contract).
     tools.configure(tmp_engine)
 
-    payload = await list_symbols()
+    with pytest.raises(ToolError) as exc_info:
+        await list_symbols()
 
-    assert payload["status"] == "error"
-    assert isinstance(payload["error"], str) and payload["error"]
+    assert str(exc_info.value)
 
 
-async def test_list_symbols_not_configured_returns_error_dict():
-    payload = await list_symbols()
-    assert payload["status"] == "error"
-    assert "configure(engine) was not called" in payload["error"]
+async def test_list_symbols_not_configured_raise_tool_error():
+    with pytest.raises(ToolError) as exc_info:
+        await list_symbols()
+    assert "configure(engine) was not called" in str(exc_info.value)
 
 
 def test_register_tools_explicit_name_and_read_only():

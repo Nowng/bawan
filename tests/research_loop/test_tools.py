@@ -1,10 +1,12 @@
 """Tool-call contracts for the four `research_loop_*` tools (design §B1).
 
-Same error contract as the rest of the repo: every tool catches its own
-exceptions and returns ``{"status": "error", "error": str(exc)}``.
+P2 (tech-debt) unified the error channel on fastmcp ToolError: tools no longer
+catch their own exceptions — ``@handle_api_errors`` maps them to ``ToolError``,
+asserted with ``pytest.raises(ToolError)``.
 """
 
 import pytest
+from fastmcp.exceptions import ToolError
 from sqlalchemy import create_engine
 
 from bawan.research_loop import tools
@@ -61,8 +63,9 @@ async def test_update_experiment_tool(configured):
     assert result["status"] == "success"
     assert result["experiment"]["status"] == "running"
 
-    missing = await tools.research_loop_update_experiment(999, status="running")
-    assert missing["status"] == "error"
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_loop_update_experiment(999, status="running")
+    assert "not found" in str(exc_info.value)
 
 
 async def test_record_finding_tool(configured):
@@ -76,16 +79,17 @@ async def test_record_finding_tool(configured):
     assert result["status"] == "success"
     assert result["finding"]["kind"] == "factor_evaluation"
 
-    missing = await tools.research_loop_record_finding(
-        999, kind="other", content="x",
-    )
-    assert missing["status"] == "error"
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_loop_record_finding(
+            999, kind="other", content="x",
+        )
+    assert "not found" in str(exc_info.value)
 
 
-async def test_error_contract_when_unconfigured():
+async def test_create_experiment_unconfigured_raise_tool_error():
     tools.configure(None)
-    result = await tools.research_loop_create_experiment(
-        hypothesis="h", strategy="s", symbol="2330",
-    )
-    assert result["status"] == "error"
-    assert "configure" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.research_loop_create_experiment(
+            hypothesis="h", strategy="s", symbol="2330",
+        )
+    assert "configure" in str(exc_info.value)

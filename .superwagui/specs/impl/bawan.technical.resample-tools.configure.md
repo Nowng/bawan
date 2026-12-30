@@ -9,8 +9,8 @@ confidence: 0.9
 title: Wire the module-level technical service
 sources:
   - path: bawan/technical/resample_tools.py
-    startLine: 21
-    endLine: 24
+    startLine: 22
+    endLine: 25
     digest: sha256:723d9fd75999f3989701063c10beb279f594e63cfb59dac2d384529131cbe8aa
     certainty: static
 edges: []

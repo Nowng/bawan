@@ -1,9 +1,11 @@
 """§2B portfolio_optimize — tool 層測試（fake service，照 test_talib_tools.py 模式）。
 
-契約：payload {"status": "success", ...}；service raise → {"status": "error", "error": str}。
+契約：payload {"status": "success", ...}；service raise → 例外經 @handle_api_errors
+映射為 fastmcp ToolError（P2 tech-debt 後錯誤通道統一，失敗路徑不再回 error dict）。
 """
 
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.portfolio import tools
 
@@ -46,11 +48,12 @@ async def test_portfolio_optimize_success_payload():
     assert payload["weights"] == {"AAAA": 0.5, "BBBB": 0.5}
 
 
-async def test_portfolio_optimize_error_payload():
+async def test_portfolio_optimize_raise_tool_error():
     stub = _StubOptimizerService(raise_on=ValueError("boom"))
     tools.configure(stub)
-    payload = await tools.portfolio_optimize(tickers=["AAAA", "BBBB"])
-    assert payload == {"status": "error", "error": "boom"}
+    with pytest.raises(ToolError) as exc_info:
+        await tools.portfolio_optimize(tickers=["AAAA", "BBBB"])
+    assert "boom" in str(exc_info.value)
 
 
 async def test_portfolio_optimize_passes_kwargs_to_service():

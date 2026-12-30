@@ -9,9 +9,9 @@ confidence: 0.9
 title: List symbols with price history
 sources:
   - path: bawan/market_data/history/symbols.py
-    startLine: 62
-    endLine: 88
-    digest: sha256:6ff050663747567a93208bc6177ccbd2464bf29eda6e4b33b9d0285d11df7c8f
+    startLine: 64
+    endLine: 87
+    digest: sha256:045e0f709e9cfdc59d9bbb6c8d4832931f391a3b46e564439429d7fd95687aee
     certainty: static
 edges: []
 review:

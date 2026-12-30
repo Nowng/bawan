@@ -1,10 +1,13 @@
-"""§P1-Task4 backtesting_from_screener 工具殼契約：註冊名、read-only annotation、錯誤契約（dict 不 raise）。
+"""§P1-Task4 backtesting_from_screener 工具殼契約：註冊名、read-only annotation、錯誤契約（ToolError raise）。
 
 工具殼為 async（编排层），故測試亦 async（pytest asyncio_mode=auto）。
 Happy path 以 stub services 驅動（不碰真實 DB/API）。
 """
 
 from types import SimpleNamespace
+
+import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.backtest import tools
 from bawan.backtest.service_screener_bridge import configure_screening
@@ -78,9 +81,9 @@ async def test_bridge_tool_happy_path_delegates_to_services():
     assert stub.calls == [{"symbol": "2330", "strategy": "sma_cross", "start_date": None}]
 
 
-async def test_bridge_tool_error_contract_returns_dict_not_raise():
+async def test_bridge_tool_unconfigured_raises_tool_error():
     configure_screening(None)  # seam unconfigured -> require_screening_service raises
     tools.configure(_StubBacktestService())
-    result = await tools.backtesting_from_screener()
-    assert result["status"] == "error"
-    assert "configure_screening" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_from_screener()
+    assert "configure_screening" in str(exc_info.value)

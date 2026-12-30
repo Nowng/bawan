@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compute factor turnover from rank autocorrelation
 sources:
   - path: bawan/factor/tools.py
-    startLine: 75
-    endLine: 84
-    digest: sha256:0a42e354780e862e0559b3c3a8f6711582c9533c775d741af8d237953e1c74a6
+    startLine: 74
+    endLine: 80
+    digest: sha256:2f8c194a9ac5f18ce14cf17c81f5c957c4e7de6928e60efb6e611c827734e7d9
     certainty: static
 edges: []
 review:

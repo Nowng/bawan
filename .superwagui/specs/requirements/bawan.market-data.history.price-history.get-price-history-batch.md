@@ -9,9 +9,9 @@ confidence: 0.9
 title: Batch-fetch OHLCV history with per-ticker isolation
 sources:
   - path: bawan/market_data/history/price_history.py
-    startLine: 81
-    endLine: 125
-    digest: sha256:998d91e3f278025062447d18048ac9ee570eecc4e440c3a1c2f8179eb278326f
+    startLine: 83
+    endLine: 123
+    digest: sha256:b8aca73e4093da2be06fba5eb3a2da996240811c5bbdfbfad5323be102f3c3b9
     certainty: static
 edges: []
 review:

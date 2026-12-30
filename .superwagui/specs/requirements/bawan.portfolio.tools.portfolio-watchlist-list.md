@@ -9,9 +9,9 @@ confidence: 0.9
 title: List saved watchlists
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 375
-    endLine: 385
-    digest: sha256:b814dae2e915cdc8478344f1d3b672a4ff3c2c624a42b4f0d055eaa4331a3c6f
+    startLine: 349
+    endLine: 356
+    digest: sha256:32351bb10091336969af7fbd92bb2dd25931c630208742ad1739f21b882f404f
     certainty: static
 edges: []
 review:

@@ -10,8 +10,8 @@ title: Generate an HTML backtest report
 sources:
   - path: bawan/backtest/tools.py
     startLine: 118
-    endLine: 167
-    digest: sha256:faa919ff28d78044630e6f75947d1972b0a41d68873401c164d544325594f00e
+    endLine: 164
+    digest: sha256:a7d991f24500c734290e4d521a05a6e1e8fe4258d67a18f499fba72109abb3bf
     certainty: static
 edges: []
 review:

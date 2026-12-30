@@ -9,9 +9,9 @@ confidence: 0.9
 title: Remove a symbol from a watchlist
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 416
-    endLine: 425
-    digest: sha256:ac22b12d5c33c3ead1d00a452dec42b2cb42d71cb47df08f595d5424123a5aea
+    startLine: 384
+    endLine: 390
+    digest: sha256:8a84992e69ace4620567e899a83802762e25330f56cb7f4664d9dec28943c911
     certainty: static
 edges: []
 review:

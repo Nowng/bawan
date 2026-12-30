@@ -9,6 +9,7 @@ from decimal import Decimal
 
 import pytest
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.market_data.mops import health_check
 from bawan.platform.registry import RegisteredTools, ToolRegistrar
@@ -158,28 +159,28 @@ async def test_registered_on_fastmcp_with_read_only_annotations():
     assert tool.annotations.idempotent_hint is True
 
 
-# --- error contract（P1 慣例：回 dict、例外不 raise）---
+# --- error contract（T9 統一契約：例外轉 ToolError、不回 dict）---
 
 
-def test_no_statement_returns_error_dict(monkeypatch):
+def test_no_statement_raises_tool_error(monkeypatch):
     monkeypatch.setattr(health_check, "financial_statement", lambda *a, **kw: None)
     cap = _CaptureRegistrar()
     health_check.register_tools(cap, client=object())
-    result = cap.tools[TOOL_NAME]("2330")
-    assert result["status"] == "error"
-    assert "查無" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        cap.tools[TOOL_NAME]("2330")
+    assert "查無" in str(exc_info.value)
 
 
-def test_upstream_exception_returns_error_dict(monkeypatch):
+def test_upstream_exception_raises_tool_error(monkeypatch):
     def _boom(*args, **kwargs):
         raise RuntimeError("boom")
 
     monkeypatch.setattr(health_check, "financial_statement", _boom)
     cap = _CaptureRegistrar()
     health_check.register_tools(cap, client=object())
-    result = cap.tools[TOOL_NAME]("2330")
-    assert result["status"] == "error"
-    assert "boom" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        cap.tools[TOOL_NAME]("2330")
+    assert "boom" in str(exc_info.value)
 
 
 # --- happy path ---

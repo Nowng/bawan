@@ -5,8 +5,8 @@
 百分位帶（河流圖），並把當前本益比定位到帶上、給出偏低/合理/偏高判定。
 
 純計算在 ``bawan/market_data/services/valuation_history.py``（無 I/O、可單測）；
-本模組只做编排：adapter 抓價格、``valuation_ratios`` 抓估值、錯誤一律轉回
-P1 慣例的 ``{"status": "error", "error": ...}`` dict。
+本模組只做编排：adapter 抓價格、``valuation_ratios`` 抓估值、錯誤經
+``@handle_api_errors`` 統一轉 fastmcp ``ToolError``。
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from ...platform.api_client import TWSEAPIClient
+from ...platform.decorators import handle_api_errors
 from ...platform.registry import ToolRegistrar
 from ...sources.twse.bwibbu_d import valuation_ratios
 from ...technical.price_adapter import PriceHistoryAdapter
@@ -30,11 +31,12 @@ _MAX_YEARS = 10
 
 
 def register_tools(registrar: ToolRegistrar, client: TWSEAPIClient | None = None) -> None:
-    """Register the river-chart tool (dict contract, P1 慣例)."""
+    """Register the river-chart tool (unified ToolError contract)."""
     global _client
     _client = client or TWSEAPIClient.get_instance()
 
     @registrar.tool
+    @handle_api_errors()
     async def get_pe_river_chart(symbol: str, years: int = 3) -> dict[str, Any]:
         """查詢個股本益比河流圖：近 N 年歷史 PER 的百分位帶與當前估值定位。
 
@@ -45,10 +47,7 @@ def register_tools(registrar: ToolRegistrar, client: TWSEAPIClient | None = None
             symbol: 四位數字股票代號（例：2330）。
             years: 回溯年數（1–10，預設 3）。
         """
-        try:
-            return await _build_river_chart(symbol, years, _client)
-        except Exception as exc:  # noqa: BLE001 - P1 dict contract: 例外轉 error dict
-            return {"status": "error", "error": str(exc)}
+        return await _build_river_chart(symbol, years, _client)
 
 
 async def _build_river_chart(symbol: str, years: int, client: Any) -> dict[str, Any]:

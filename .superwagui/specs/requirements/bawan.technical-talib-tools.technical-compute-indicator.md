@@ -10,8 +10,8 @@ title: Compute a curated TA-Lib indicator over history
 sources:
   - path: bawan/technical/talib_tools.py
     startLine: 319
-    endLine: 452
-    digest: sha256:7f9483e46cea797972c2bbacd1dd5c48474fea4cc21ea3511c1d9ee209d41c54
+    endLine: 449
+    digest: sha256:217b3fb608bd9d6c5e1f39e9074b82290f608ab6ca882ddfc072989b1384083c
     certainty: static
 edges: []
 review:

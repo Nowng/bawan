@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock
 
 import pandas as pd
 import pytest
+from fastmcp.exceptions import ToolError
 
 from bawan.market_data.history import price_history as tools
 from bawan.market_data.history.price_history import (
@@ -50,14 +51,16 @@ def tmp_engine(tmp_path):
     engine.dispose()
 
 
-async def test_not_configured_returns_error_dict():
-    # conftest resets _service before every test; both tools must degrade to
-    # error dicts rather than raising.
-    single = await get_price_history("2330")
-    batch = await get_price_history_batch(["2330"])
-    for payload in (single, batch):
-        assert payload["status"] == "error"
-        assert "configure(service) was not called" in payload["error"]
+async def test_not_configured_raise_tool_error():
+    # conftest resets _service before every test; both tools must surface
+    # configuration failures as ToolError (T9 unified contract), not dicts.
+    with pytest.raises(ToolError) as exc_info:
+        await get_price_history("2330")
+    assert "configure(service) was not called" in str(exc_info.value)
+
+    with pytest.raises(ToolError) as exc_info:
+        await get_price_history_batch(["2330"])
+    assert "configure(service) was not called" in str(exc_info.value)
 
 
 async def test_success_payload_shape_and_d3_call_args():
@@ -74,33 +77,32 @@ async def test_success_payload_shape_and_d3_call_args():
     assert fake.calls == [("2330", date(2026, 7, 13), date(2026, 7, 17))]
 
 
-async def test_service_exception_becomes_error_dict():
+async def test_service_exception_raise_tool_error():
     tools.configure(FakeService(fail_for={"2330"}))
-    result = await get_price_history("2330")
-    assert result == {"status": "error", "error": "no history for 2330"}
+    with pytest.raises(ToolError) as exc_info:
+        await get_price_history("2330")
+    assert "no history for 2330" in str(exc_info.value)
 
 
-async def test_batch_invalid_date_fails_whole_batch():
+async def test_batch_invalid_date_raise_tool_error():
     fake = FakeService()
     tools.configure(fake)
-    result = await get_price_history_batch(
-        ["2330", "2317"], start_date="not-a-date", end_date="2026-07-17"
-    )
-    assert result["status"] == "error"
-    assert "not-a-date" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await get_price_history_batch(
+            ["2330", "2317"], start_date="not-a-date", end_date="2026-07-17"
+        )
+    assert "not-a-date" in str(exc_info.value)
     assert fake.calls == []
 
 
-async def test_batch_over_limit_fails_whole_batch():
+async def test_batch_over_limit_raise_tool_error():
     fake = FakeService()
     tools.configure(fake)
     tickers = [f"{600000 + i}" for i in range(tools._HISTORY_BATCH_MAX + 1)]
-    result = await get_price_history_batch(tickers)
-    assert result["status"] == "error"
-    assert result["error"] == (
-        f"Too many tickers: {tools._HISTORY_BATCH_MAX + 1} "
-        f"exceeds the batch limit of {tools._HISTORY_BATCH_MAX}"
-    )
+    with pytest.raises(ToolError) as exc_info:
+        await get_price_history_batch(tickers)
+    assert "Too many tickers" in str(exc_info.value)
+    assert f"exceeds the batch limit of {tools._HISTORY_BATCH_MAX}" in str(exc_info.value)
     assert fake.calls == []
 
 

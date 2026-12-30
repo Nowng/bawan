@@ -14,8 +14,8 @@ sources:
     digest: sha256:6474c1d4b5a09f66b994e95badc91a4e3b719f842481fdcbf884fc80af518431
     certainty: static
   - path: bawan/portfolio/tools_alerts.py
-    startLine: 183
-    endLine: 196
+    startLine: 177
+    endLine: 190
     digest: sha256:31f3320b55339597da306794d2a5fb57bb2f2cf1452eb77a3e2d48e69d3b40bd
     certainty: static
 edges:

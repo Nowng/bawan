@@ -9,9 +9,9 @@ confidence: 0.9
 title: Get full portfolio snapshot with live prices
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 107
-    endLine: 119
-    digest: sha256:327202684d2e02e297bb79a778661587d9a0b561093d7673fbbc8d733008c9a1
+    startLine: 108
+    endLine: 117
+    digest: sha256:8a8721fde1664103672dfe30d49c26c6398bfab38c8152f61b6a0518f9793ef5
     certainty: static
 edges: []
 review:

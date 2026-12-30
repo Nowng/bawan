@@ -9,6 +9,7 @@ against a monkeypatched ``PriceHistoryAdapter`` and ``valuation_ratios`` fetcher
 import pandas as pd
 import pytest
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 from bawan.market_data.market import valuation_river
 from bawan.platform.registry import RegisteredTools, ToolRegistrar
@@ -86,38 +87,38 @@ def test_capture_registrar_receives_tool():
     assert TOOL_NAME in cap.tools
 
 
-# --- error contract (P1 慣例：回 dict、例外不 raise) ---
+# --- error contract（T9 統一契約：例外轉 ToolError、不回 dict）---
 
 
 @pytest.mark.asyncio
-async def test_invalid_symbol_returns_error_dict(monkeypatch):
+async def test_invalid_symbol_raise_tool_error(monkeypatch):
     _patch_sources(monkeypatch)
     cap = _CaptureRegistrar()
     valuation_river.register_tools(cap, client=object())
-    result = await cap.tools[TOOL_NAME]("abc")
-    assert result["status"] == "error"
-    assert "四位數字" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await cap.tools[TOOL_NAME]("abc")
+    assert "四位數字" in str(exc_info.value)
 
 
 @pytest.mark.asyncio
-async def test_no_price_history_returns_error_dict(monkeypatch):
+async def test_no_price_history_raise_tool_error(monkeypatch):
     _patch_sources(monkeypatch, days=0)
     cap = _CaptureRegistrar()
     valuation_river.register_tools(cap, client=object())
-    result = await cap.tools[TOOL_NAME]("2330")
-    assert result["status"] == "error"
-    assert "價格歷史" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await cap.tools[TOOL_NAME]("2330")
+    assert "價格歷史" in str(exc_info.value)
 
 
 @pytest.mark.asyncio
-async def test_too_few_samples_returns_error_dict(monkeypatch):
+async def test_too_few_samples_raise_tool_error(monkeypatch):
     # 30 個交易日 → 抽樣 6 點 < 20 門檻
     _patch_sources(monkeypatch, days=30)
     cap = _CaptureRegistrar()
     valuation_river.register_tools(cap, client=object())
-    result = await cap.tools[TOOL_NAME]("2330")
-    assert result["status"] == "error"
-    assert "samples too few" in result["error"]
+    with pytest.raises(ToolError) as exc_info:
+        await cap.tools[TOOL_NAME]("2330")
+    assert "samples too few" in str(exc_info.value)
 
 
 # --- happy path ---

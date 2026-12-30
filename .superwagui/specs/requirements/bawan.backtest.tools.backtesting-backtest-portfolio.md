@@ -9,9 +9,9 @@ confidence: 0.9
 title: Backtest one strategy across a portfolio
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 324
-    endLine: 365
-    digest: sha256:4d8f3f2a4398c40ad0aadbf83c009e50c9715b9de71793e3d887a69d13a0e2c7
+    startLine: 310
+    endLine: 348
+    digest: sha256:e068888057a1136748a50fe656ba850dff8216b124b3a54f611e07117ee986b4
     certainty: static
 edges: []
 review:

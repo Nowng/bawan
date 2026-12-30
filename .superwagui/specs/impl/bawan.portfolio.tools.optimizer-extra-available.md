@@ -9,8 +9,8 @@ confidence: 0.9
 title: Probe portfolio-opt extra availability
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 441
-    endLine: 445
+    startLine: 404
+    endLine: 408
     digest: sha256:25c74d4ae484c50d613bc399b95cfc933bc2950901f5658004120b211ed4e49c
     certainty: static
 edges: []

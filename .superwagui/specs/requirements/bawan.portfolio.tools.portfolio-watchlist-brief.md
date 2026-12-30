@@ -9,9 +9,9 @@ confidence: 0.9
 title: Get intelligence brief for a watchlist
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 428
-    endLine: 438
-    digest: sha256:1441b373c104f4f6f557742c461cad4335a891e24b7f9af0b4f21034715fa77e
+    startLine: 394
+    endLine: 401
+    digest: sha256:51a5cbc70bc26fd77af4ca8137a2436d6307612d3ec57f8d65434f9eee7ff798
     certainty: static
 edges: []
 review:

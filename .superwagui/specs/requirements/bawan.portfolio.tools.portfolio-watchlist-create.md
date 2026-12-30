@@ -9,9 +9,9 @@ confidence: 0.9
 title: Create a uniquely named watchlist
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 388
-    endLine: 398
-    digest: sha256:74711195f3b6cb50d307291c5774bcb0aade1ba31f84f787bac00d1da2e27a40
+    startLine: 360
+    endLine: 367
+    digest: sha256:5192a036f8c6c3ab525d23a1a0934685f2409b9d0605f12d80217052e648e96c
     certainty: static
 edges: []
 review:

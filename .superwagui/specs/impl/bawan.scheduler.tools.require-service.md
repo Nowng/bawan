@@ -9,8 +9,8 @@ confidence: 0.9
 title: Require a configured scheduler service
 sources:
   - path: bawan/scheduler/tools.py
-    startLine: 48
-    endLine: 51
+    startLine: 49
+    endLine: 52
     digest: sha256:5bc44b6bdd145bd83e63e8a1e08ed8c882cedc162360c4b60ebf9c61cf26e9f2
     certainty: static
 edges: []

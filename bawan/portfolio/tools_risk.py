@@ -12,6 +12,8 @@ methods on `PortfolioService` (`save_risk_snapshot`, `get_alert_history`,
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
+from bawan.platform.decorators import handle_api_errors
+from bawan.platform.errors import InvalidArgument
 from bawan.portfolio.service import PortfolioService
 
 if TYPE_CHECKING:
@@ -39,17 +41,16 @@ _WRITE_ANNOTATIONS = {
 }
 
 
+@handle_api_errors()
 async def portfolio_risk_snapshot_save(portfolio_name: str = "default") -> dict[str, Any]:
     """Capture the current risk state as a persistent snapshot and upsert
     today's risk alerts (daily dedup applies)."""
-    try:
-        service = _require_service()
-        result = await service.save_risk_snapshot("default", portfolio_name)
-        return {"status": "success", **result.model_dump(mode="json")}
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.save_risk_snapshot("default", portfolio_name)
+    return {"status": "success", **result.model_dump(mode="json")}
 
 
+@handle_api_errors()
 async def portfolio_risk_alerts_list(
     unacked_only: bool = False,
     date_from: str | None = None,
@@ -61,42 +62,37 @@ async def portfolio_risk_alerts_list(
 ) -> dict[str, Any]:
     """Query persisted risk alert history (newest first). `date_from` and
     `date_to` are ISO dates (YYYY-MM-DD)."""
-    try:
-        service = _require_service()
-        result = await service.get_alert_history(
-            "default",
-            portfolio_name,
-            alert_type=alert_type,
-            severity=severity,
-            date_from=date.fromisoformat(date_from) if date_from else None,
-            date_to=date.fromisoformat(date_to) if date_to else None,
-            unacked_only=unacked_only,
-            limit=limit,
-        )
-        return {
-            "status": "success",
-            "alert_count": result.alert_count,
-            "alerts": [record.model_dump(mode="json") for record in result.alerts],
-        }
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    result = await service.get_alert_history(
+        "default",
+        portfolio_name,
+        alert_type=alert_type,
+        severity=severity,
+        date_from=date.fromisoformat(date_from) if date_from else None,
+        date_to=date.fromisoformat(date_to) if date_to else None,
+        unacked_only=unacked_only,
+        limit=limit,
+    )
+    return {
+        "status": "success",
+        "alert_count": result.alert_count,
+        "alerts": [record.model_dump(mode="json") for record in result.alerts],
+    }
 
 
+@handle_api_errors()
 async def portfolio_risk_alert_acknowledge(
     alert_id: str, acknowledged_by: str = "agent", portfolio_name: str = "default"
 ) -> dict[str, Any]:
     """Acknowledge one persisted risk alert row. A malformed `alert_id`
-    surfaces as an error payload (the service layer lets `uuid.UUID` raise)."""
-    try:
-        service = _require_service()
-        record = await service.acknowledge_risk_alert(
-            "default", portfolio_name, alert_id, acknowledged_by
-        )
-        if record is None:
-            return {"status": "error", "error": f"alert {alert_id} not found"}
-        return {"status": "success", **record.model_dump(mode="json")}
-    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
-        return {"status": "error", "error": str(exc)}
+    surfaces as a ToolError via `@handle_api_errors` (the service layer lets `uuid.UUID` raise)."""
+    service = _require_service()
+    record = await service.acknowledge_risk_alert(
+        "default", portfolio_name, alert_id, acknowledged_by
+    )
+    if record is None:
+        raise InvalidArgument(f"alert {alert_id} not found")
+    return {"status": "success", **record.model_dump(mode="json")}
 
 
 def register(registrar: "ToolRegistrar") -> None:

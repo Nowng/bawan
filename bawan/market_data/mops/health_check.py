@@ -15,6 +15,8 @@ import re
 from fastmcp import FastMCP
 
 from ...platform.api_client import TWSEAPIClient
+from ...platform.decorators import handle_api_errors
+from ...platform.errors import InvalidArgument
 from ...sources.mops.client import leaf_titles, mops_post
 from ...sources.mops.financial_statements import FinancialStatement, financial_statement
 from ...sources.mops.insiders import board_holdings
@@ -165,7 +167,9 @@ def build_health_check(client: TWSEAPIClient, code: str, today: dt.date | None =
 
     latest_income = financial_statement(client, "income", code)
     if latest_income is None:
-        return {"status": "error", "error": f"查無 {code} 的最近一期綜合損益表（可能尚未公告，或代號有誤）"}
+        raise InvalidArgument(
+            f"查無 {code} 的最近一期綜合損益表（可能尚未公告，或代號有誤）"
+        )
     company_name = latest_income.name or code
 
     balance = financial_statement(client, "balance", code)
@@ -261,6 +265,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
     _client = client or TWSEAPIClient.get_instance()
 
     @mcp.tool
+    @handle_api_errors()
     def get_company_health_check(symbol: str) -> dict:
         """公司財報健檢（公開資訊觀測站）：五維度 13 準則評分，输出總分（0–100）、A–D 等級與逐準則明細。
 
@@ -271,7 +276,4 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
         Args:
             symbol: 股票代號，例如 "2330"
         """
-        try:
-            return build_health_check(_client, symbol)
-        except Exception as exc:  # noqa: BLE001 - 工具契約：任何失敗都轉 {"status":"error"}
-            return {"status": "error", "error": str(exc)}
+        return build_health_check(_client, symbol)

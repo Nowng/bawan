@@ -6,6 +6,8 @@
 import json
 from typing import TYPE_CHECKING, Any, cast
 
+from bawan.platform.decorators import handle_api_errors
+from bawan.platform.errors import InvalidArgument
 from bawan.screening import custom_service
 from bawan.screening.service import ScreeningService
 from bawan.screening.types import ScreeningCriteria, ScreeningResult, ScreenName
@@ -57,54 +59,47 @@ def _results_payload(results: list[ScreeningResult]) -> dict[str, Any]:
     }
 
 
+@handle_api_errors()
 async def screening_get_bullish(
     limit: int = 20, min_score: int | None = None
 ) -> dict[str, Any]:
     """Top bullish-momentum screen results, newest snapshot only."""
-    try:
-        service = _require_service()
-        results = await service.get_bullish(limit, min_score)
-        return _results_payload(results)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    results = await service.get_bullish(limit, min_score)
+    return _results_payload(results)
 
 
+@handle_api_errors()
 async def screening_get_bearish(
     limit: int = 20, min_score: int | None = None
 ) -> dict[str, Any]:
     """Top bearish screen results, newest snapshot only."""
-    try:
-        service = _require_service()
-        results = await service.get_bearish(limit, min_score)
-        return _results_payload(results)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    results = await service.get_bearish(limit, min_score)
+    return _results_payload(results)
 
 
+@handle_api_errors()
 async def screening_get_supply_demand(
     limit: int = 20, min_momentum_score: float | None = None
 ) -> dict[str, Any]:
     """Top supply/demand breakout screen results, newest snapshot only."""
-    try:
-        service = _require_service()
-        results = await service.get_supply_demand(limit, min_momentum_score)
-        return _results_payload(results)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    results = await service.get_supply_demand(limit, min_momentum_score)
+    return _results_payload(results)
 
 
+@handle_api_errors()
 async def screening_get_all() -> dict[str, Any]:
     """Latest snapshot across all three screens (each independently dated)."""
-    try:
-        service = _require_service()
-        all_results = await service.get_all()
-        payload = all_results.model_dump()
-        payload["status"] = "success"
-        return payload
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    all_results = await service.get_all()
+    payload = all_results.model_dump()
+    payload["status"] = "success"
+    return payload
 
 
+@handle_api_errors()
 async def screening_get_by_criteria(
     min_momentum_score: float | None = None,
     min_volume: int | None = None,
@@ -113,20 +108,18 @@ async def screening_get_by_criteria(
     limit: int = 20,
 ) -> dict[str, Any]:
     """Latest bullish screen results filtered by arbitrary criteria (AND-ed)."""
-    try:
-        service = _require_service()
-        criteria = ScreeningCriteria(
-            min_momentum_score=min_momentum_score,
-            min_volume=min_volume,
-            max_price=max_price,
-            min_combined_score=min_combined_score,
-        )
-        results = await service.get_by_criteria(criteria, limit)
-        return _results_payload(results)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    criteria = ScreeningCriteria(
+        min_momentum_score=min_momentum_score,
+        min_volume=min_volume,
+        max_price=max_price,
+        min_combined_score=min_combined_score,
+    )
+    results = await service.get_by_criteria(criteria, limit)
+    return _results_payload(results)
 
 
+@handle_api_errors()
 async def screening_run_screens(screen: str | None = None) -> dict[str, Any]:
     """Recompute one screen (or all three when `screen` is omitted) and persist it.
 
@@ -135,27 +128,25 @@ async def screening_run_screens(screen: str | None = None) -> dict[str, Any]:
     Screens only symbols already known locally; with none, returns an error
     that says how to add them.
     """
-    try:
-        service = _require_service()
-        if screen is None:
-            runs = await service.run_all_screens()
-        else:
-            # `run_screen` itself validates `screen` at runtime (raising
-            # ValueError for anything outside ScreenName, caught below as an
-            # honest error payload); this cast only satisfies the type
-            # checker for a value whose validity isn't known until then.
-            runs = {screen: await service.run_screen(cast(ScreenName, screen))}
-        if all(run.symbols_screened == 0 for run in runs.values()):
-            return {"status": "error", "error": _EMPTY_UNIVERSE_ERROR}
-        return {
-            "status": "success",
-            "results": {name: run.model_dump() for name, run in runs.items()},
-            "count": len(runs),
-        }
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    service = _require_service()
+    if screen is None:
+        runs = await service.run_all_screens()
+    else:
+        # `run_screen` itself validates `screen` at runtime (raising
+        # ValueError for anything outside ScreenName, which
+        # `@handle_api_errors` maps to ToolError); this cast only satisfies
+        # the type checker for a value whose validity isn't known until then.
+        runs = {screen: await service.run_screen(cast(ScreenName, screen))}
+    if all(run.symbols_screened == 0 for run in runs.values()):
+        raise InvalidArgument(_EMPTY_UNIVERSE_ERROR)
+    return {
+        "status": "success",
+        "results": {name: run.model_dump() for name, run in runs.items()},
+        "count": len(runs),
+    }
 
 
+@handle_api_errors()
 async def screening_run_custom(
     filter: str, symbols: list[str] | None = None
 ) -> dict[str, Any]:
@@ -172,16 +163,12 @@ async def screening_run_custom(
     otherwise the whole local universe is screened (capped at
     `universe_max`, reported via `truncated` + `data_notes`).
     """
-    try:
-        filter_json = json.loads(filter)
-        if not isinstance(filter_json, dict):
-            return {
-                "status": "error",
-                "error": "filter 必須是 JSON 物件，例如 {\"all\": [{\"field\": \"close\", \"op\": \">\", \"threshold\": 100}]}",
-            }
-        return await custom_service.run_custom_screen(filter_json, symbols)
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    filter_json = json.loads(filter)
+    if not isinstance(filter_json, dict):
+        raise InvalidArgument(
+            "filter 必須是 JSON 物件，例如 {\"all\": [{\"field\": \"close\", \"op\": \">\", \"threshold\": 100}]}"
+        )
+    return await custom_service.run_custom_screen(filter_json, symbols)
 
 
 _READ_ONLY_TOOLS = (

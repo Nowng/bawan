@@ -9,9 +9,9 @@ confidence: 0.9
 title: Run ATR-based risk-adjusted position analysis
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 163
-    endLine: 178
-    digest: sha256:5b2bee741f39e7f9b06a9ba08c0e5dde692703176656dadd4fd005f993daab6e
+    startLine: 155
+    endLine: 167
+    digest: sha256:0da926c209cfccb680e1261e6c0408c631c3f2425232b018a0aabe48f2de92fa
     certainty: static
 edges: []
 review:

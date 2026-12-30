@@ -9,9 +9,9 @@ confidence: 0.9
 title: Get portfolio risk dashboard
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 218
-    endLine: 238
-    digest: sha256:7f048cebb46e87a9a7ee289bb6f73c248953a312b872fb4f3412533b2385e2a5
+    startLine: 204
+    endLine: 221
+    digest: sha256:d17594ead5a0f568383a2116cdb253fdabfa38806b03eb56f7045f3ba70ddf3c
     certainty: static
 edges: []
 review:

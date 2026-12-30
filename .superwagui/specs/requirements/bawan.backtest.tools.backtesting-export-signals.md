@@ -9,9 +9,9 @@ confidence: 0.9
 title: Export strategy signals as factor records
 sources:
   - path: bawan/backtest/tools.py
-    startLine: 170
-    endLine: 211
-    digest: sha256:d3c9f99b4975a8bcf302dde6055d4911631976463f4700818beca1d5631b2d94
+    startLine: 168
+    endLine: 206
+    digest: sha256:8145930882137624200aaf7cc26bd48f3eac58c970a90269e8cd352dc00c4879
     certainty: static
 edges: []
 review:

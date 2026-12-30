@@ -9,9 +9,9 @@ confidence: 0.9
 title: Add or average into a portfolio position
 sources:
   - path: bawan/portfolio/tools.py
-    startLine: 81
+    startLine: 84
     endLine: 104
-    digest: sha256:066b7a7949a42ac15f6e3a93b45823f843c1d03ef5274930f435dd0fbc6c57aa
+    digest: sha256:f40011e5b2c092fac90f7167e43c321da0e506d3d9e97b1f42a004079bc469fa
     certainty: static
 edges: []
 review:
