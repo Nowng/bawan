@@ -15,8 +15,8 @@ sources:
     certainty: static
   - path: bawan/backtest/strategies/ml/adaptive.py
     startLine: 144
-    endLine: 164
-    digest: sha256:ad9435d19bfc82040090eca1efc0f366558ae9003237750043473c414f959ad1
+    endLine: 167
+    digest: sha256:5034a7fbe123627f5621cdb876b8d515f135ab1cf1e9b15b33f0c0bd99b25830
     certainty: static
   - path: bawan/backtest/strategies/ml/adaptive.py
     startLine: 183

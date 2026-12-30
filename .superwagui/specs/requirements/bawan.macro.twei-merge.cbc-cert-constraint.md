@@ -14,9 +14,9 @@ sources:
     digest: sha256:2575321fed4d77034533d03025ba082f36f36f9afcfc4af7629f1d0b44dcc55a
     certainty: static
   - path: bawan/macro/sync.py
-    startLine: 188
-    endLine: 191
-    digest: sha256:60b6e51b4b69d238d15803a46701e5e6cea66f10ae75dae2023423efaa223abe
+    startLine: 181
+    endLine: 208
+    digest: sha256:4cbc8f4e4c0af1a441aedd07ee9c18169dbd9851f71ab37fcfe722d9878f32b6
     certainty: static
 edges: []
 review:

@@ -16,8 +16,8 @@ sources:
     certainty: static
   - path: bawan/macro/analytics.py
     startLine: 24
-    endLine: 28
-    digest: sha256:d0a8bec3c3e9ad3e2728da676acf7d6ea8366c8f69889224f0c2aa2ec43e61c8
+    endLine: 35
+    digest: sha256:0c09719180b2a0c62f9b50178dac038b7eb7e39b05ef51408989a609bf5df0e4
     certainty: static
 edges: []
 review:

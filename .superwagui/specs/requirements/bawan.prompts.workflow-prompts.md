@@ -9,24 +9,24 @@ confidence: 0.85
 title: Workflow Prompts
 sources:
   - path: bawan/platform/prompts.py
-    startLine: 1
-    endLine: 135
-    digest: sha256:4c1d43d5d51502515a9ac718237f2b9b3a5b4543284a763333112426ecc6f33b
+    startLine: 14
+    endLine: 37
+    digest: sha256:9683a2d7ec0c2b044f3443f818f64dcb43714d52064d3350ea16afaeedc40104
     certainty: static
   - path: bawan/platform/prompts.py
-    startLine: 1
+    startLine: 128
     endLine: 135
-    digest: sha256:4c1d43d5d51502515a9ac718237f2b9b3a5b4543284a763333112426ecc6f33b
+    digest: sha256:847cc22e47e585cf530005f7ed517e333fee4232fb360b23597dac0957ae06a1
     certainty: static
   - path: bawan/platform/prompts.py
-    startLine: 1
-    endLine: 135
-    digest: sha256:4c1d43d5d51502515a9ac718237f2b9b3a5b4543284a763333112426ecc6f33b
+    startLine: 40
+    endLine: 61
+    digest: sha256:2f847370df376101c9129dc03a186d373f2edb115d2b126d10bac40474c9f868
     certainty: static
   - path: bawan/platform/prompts.py
-    startLine: 1
-    endLine: 135
-    digest: sha256:4c1d43d5d51502515a9ac718237f2b9b3a5b4543284a763333112426ecc6f33b
+    startLine: 64
+    endLine: 89
+    digest: sha256:64e3bad63d56792a6fa0c5240c8e9ade79c454b62da56fa94310b1a1996de7de
     certainty: static
 edges: []
 review:

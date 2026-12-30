@@ -9,9 +9,9 @@ confidence: 0.9
 title: get_analyst_consensus 工具實作（yahoo_analyst client＋MCP tools）
 sources:
   - path: bawan/sources/yahoo_analyst/client.py
-    startLine: 56
+    startLine: 78
     endLine: 92
-    digest: sha256:19c672c12d0493c025f1daa1dc63d7daa986521f511bbed089f4f42a61b6d60b
+    digest: sha256:1013699301e5c567c70401dcc42e95bae2ed22374f0e4b494f0768eec9d9ea46
     certainty: static
   - path: bawan/sources/yahoo_analyst/client.py
     startLine: 116

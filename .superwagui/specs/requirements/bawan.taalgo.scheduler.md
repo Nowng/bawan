@@ -14,9 +14,9 @@ sources:
     digest: sha256:86d561d6bc8cf22bd673aef5422a92ed6162db604de0bfb9e655dff58f74caf5
     certainty: static
   - path: bawan/market_data/universe.py
-    startLine: 1
+    startLine: 28
     endLine: 38
-    digest: sha256:f439d380c35607205dca7f56d990f92ba9ea39ca4c2cc6eabc6965cd946af264
+    digest: sha256:83e888f8e41b7cb7977f00d1059bf792fd43e07088ccbb5b18e7d0c3965e135e
     certainty: static
 edges: []
 review:

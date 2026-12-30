@@ -9,14 +9,14 @@ confidence: 0.85
 title: Backtest Signal Generation
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 169
-    endLine: 183
-    digest: sha256:034e7044b6cfe6f1bcffe3192f704e8c09da4a8f95dc5d1b0973e75a556c83dd
+    startLine: 173
+    endLine: 187
+    digest: sha256:30e4d106c64acab18f13e6c1fef7a151b5eb25cfc10f5959051c723903481930
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 243
-    endLine: 256
-    digest: sha256:36dbe9f1468e641e35529489ce64ab4dd3c84567604cfd4338ddbb566a00170d
+    startLine: 247
+    endLine: 260
+    digest: sha256:0f30c356685e573d63590aad710a7d75fb29dbbadf4314059ddc1cd8e2624fd1
     certainty: static
   - path: bawan/backtest/strategies/signals.py
     startLine: 190
@@ -34,9 +34,9 @@ sources:
     digest: sha256:7d4ce53fcbfb7c6eac24948b6418dbbca2bedadf67e917c012c6d4887ee310f0
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 145
-    endLine: 166
-    digest: sha256:ff164621ff14373d9a590a24d4a32e01f58321e56f2f86db05876961300a6fcd
+    startLine: 149
+    endLine: 170
+    digest: sha256:a52589235ffb50e7ad1607c8c121d6c1ed23114e2d0de4e7690d0279175385fd
     certainty: static
   - path: bawan/backtest/strategies/signals.py
     startLine: 205
@@ -64,14 +64,14 @@ sources:
     digest: sha256:966dfa34fa898fc97316f0cc18bfdb2078bb9d4f6ebc31677695d81c78fd2b56
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 110
-    endLine: 125
-    digest: sha256:7079876989144bb60dd4453aedf026f6028b202a11b4dd9fd2d03f11d7e29f8e
+    startLine: 114
+    endLine: 129
+    digest: sha256:966dfa34fa898fc97316f0cc18bfdb2078bb9d4f6ebc31677695d81c78fd2b56
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 259
-    endLine: 284
-    digest: sha256:cb7b2a621d62161d3ac02e5cd89ca1cce286849f8879f7ec0f82f4706d371981
+    startLine: 263
+    endLine: 288
+    digest: sha256:8ed684eee4acf46df12811353d527a6d0bdfec8a2dfb3e1ffcc3c11f286b9a66
     certainty: static
 edges: []
 review:

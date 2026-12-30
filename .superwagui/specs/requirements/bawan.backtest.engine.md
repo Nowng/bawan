@@ -24,9 +24,9 @@ sources:
     digest: sha256:0a4e6c8170414f8606971b93b28766cb7865f80fc0df7d6266f5a26b94450eaf
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 371
-    endLine: 487
-    digest: sha256:e947fdfb8c68956690e07f8dc5e9a82e9fd207387d866e928bf019d9dd87901b
+    startLine: 454
+    endLine: 574
+    digest: sha256:1c4122483de5fdce10d07cb3c99cb81e510a5bf7612f0098491af598ecbc6459
     certainty: static
   - path: bawan/backtest/engine.py
     startLine: 214

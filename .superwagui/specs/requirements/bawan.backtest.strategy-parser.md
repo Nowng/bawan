@@ -9,34 +9,34 @@ confidence: 0.85
 title: Strategy Parser
 sources:
   - path: bawan/backtest/strategies/parser.py
-    startLine: 214
-    endLine: 232
-    digest: sha256:7b7c386411dc326ccc954f9df20c142db55382874f7c0f1ac7465c20b4f1c446
+    startLine: 222
+    endLine: 236
+    digest: sha256:77723c1c80d8fde3eff94b0787d40fb043810621d3d8ae59b5f1b51c1489d3e2
     certainty: static
   - path: bawan/backtest/strategies/parser.py
-    startLine: 160
-    endLine: 180
-    digest: sha256:ef0d61b15287cabdbc2b72ca2f09e158c4e75c910932e989406ec60f0d377106
+    startLine: 165
+    endLine: 179
+    digest: sha256:c5e5e011bea4c5900603869202927a6cbd66cc3eb94674404fef354849772be9
     certainty: static
   - path: bawan/backtest/strategies/parser.py
-    startLine: 102
-    endLine: 124
-    digest: sha256:67b56c1d530b7c94f0564e02597bdf7df01eab15b2ff833a15e03823c3511387
+    startLine: 107
+    endLine: 129
+    digest: sha256:f845da9f0c62e9772f5943af6e83eb5ff460962e891dc8ef07ad72e2501e5b3c
     certainty: static
   - path: bawan/backtest/strategies/parser.py
     startLine: 50
-    endLine: 83
-    digest: sha256:1bc38a3e7494e077a39b69af1be046b4aa47d98a8352e0319ada721f98164205
+    endLine: 88
+    digest: sha256:a72ecea1b2a03259ec33e1cabc27347e875727e2204e2e5bc715999a6e19073e
     certainty: static
   - path: bawan/backtest/strategies/parser.py
-    startLine: 234
-    endLine: 319
-    digest: sha256:9e1d53bf76dd3f891a3541ea2db9dcbfefb00ea7b0a7fcdfb45e7e341c642958
+    startLine: 274
+    endLine: 359
+    digest: sha256:4501be7079697c00df842525b7455a5b5b8a87da126d37dee4c87fca71fea45b
     certainty: static
   - path: bawan/backtest/strategies/parser.py
-    startLine: 321
-    endLine: 339
-    digest: sha256:aff5b78423bcba8e7f721df2baf1d753ff23443db7f6e019f1d3a18ab952a8f3
+    startLine: 274
+    endLine: 359
+    digest: sha256:4501be7079697c00df842525b7455a5b5b8a87da126d37dee4c87fca71fea45b
     certainty: static
 edges: []
 review:

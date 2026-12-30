@@ -9,14 +9,14 @@ confidence: 0.9
 title: 財報健檢實作：mops/health_check＋services/health_check
 sources:
   - path: bawan/market_data/mops/health_check.py
-    startLine: 1
-    endLine: 277
-    digest: sha256:5754cce96c008196529f35d35d0a3cf2af18c1e9d908f0afa2be775f34f90960
+    startLine: 160
+    endLine: 256
+    digest: sha256:8533186d5ec818e11942c1c1085c5cecf2eae2c5c8160f031c6baa8f9e84b50d
     certainty: static
   - path: bawan/market_data/services/health_check.py
-    startLine: 1
+    startLine: 165
     endLine: 219
-    digest: sha256:57a3604bcba85b462d0d5ea2b29533b978918eed517a602b8330812f80d9924d
+    digest: sha256:8d01afcf80a919317d69f32a53587b4a0920f07b736adc898176e6f1d19a7d6c
     certainty: static
 edges:
   - type: related_to

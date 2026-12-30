@@ -14,9 +14,9 @@ sources:
     digest: sha256:6c6ef258246a2f01b9d2ec229b842742e17f34fc3274dba5dc528badfa6b2515
     certainty: static
   - path: bawan/market_data/company/basic_info.py
-    startLine: 127
-    endLine: 155
-    digest: sha256:eb5e1046ee6fd2fad7079db6ee610d6d7c71320650226b7487bb6c0139faf39c
+    startLine: 150
+    endLine: 437
+    digest: sha256:6c6ef258246a2f01b9d2ec229b842742e17f34fc3274dba5dc528badfa6b2515
     certainty: static
   - path: bawan/market_data/company/basic_info.py
     startLine: 73
@@ -29,9 +29,9 @@ sources:
     digest: sha256:6c6ef258246a2f01b9d2ec229b842742e17f34fc3274dba5dc528badfa6b2515
     certainty: static
   - path: bawan/market_data/company/basic_info.py
-    startLine: 52
-    endLine: 81
-    digest: sha256:6b11bc3615a344cfb9793242b8e3c8619324d9abbf2b175db8705e6e3ef81f35
+    startLine: 73
+    endLine: 78
+    digest: sha256:3d787d4fbf9f4f806554d6b45a1e5ca81ffaeb9846361adc3bfcf24cb83b4a0e
     certainty: static
   - path: bawan/market_data/company/basic_info.py
     startLine: 150

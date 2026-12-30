@@ -9,9 +9,9 @@ confidence: 0.85
 title: Assemble all domain services onto one FastMCP server
 sources:
   - path: bawan/platform/server.py
-    startLine: 1
-    endLine: 67
-    digest: sha256:00383571c18136edb5ff69dadbee96e14a6969cb6aac0859000ff264b7848c86
+    startLine: 25
+    endLine: 64
+    digest: sha256:a3e9ad9b3af9c30bfe242fc6d66ca2e377f8d1d1c7c2a9f8d63e5728ad139e9c
     certainty: static
 edges: []
 review:
