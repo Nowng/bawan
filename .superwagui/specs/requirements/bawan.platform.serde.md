@@ -9,14 +9,14 @@ confidence: 0.85
 title: Serialization Cascade
 sources:
   - path: bawan/platform/serde.py
-    startLine: 229
-    endLine: 264
+    startLine: 238
+    endLine: 273
     digest: sha256:df26581a0fbfa003eccdf339681ca11271416b2408769d154ea612f24c8d0b15
     certainty: static
   - path: bawan/platform/serde.py
-    startLine: 158
-    endLine: 213
-    digest: sha256:d51c92e18db1be298c7af3f5f2d3fd528e417c30d9d52d23e01c254a646ea56e
+    startLine: 161
+    endLine: 222
+    digest: sha256:89e8d8f053b591621ec0e24a8564446719b7a277ab85a26de4714997fc7f2f16
     certainty: static
 edges: []
 review:

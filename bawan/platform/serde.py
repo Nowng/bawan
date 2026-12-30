@@ -9,12 +9,15 @@ its stats counters. Standalone: no dependency on config or telemetry.
 
 import io
 import json
+import logging
 import zlib
 from datetime import date, datetime
 from typing import Any, cast
 
 import msgpack
 import pandas as pd
+
+logger = logging.getLogger(__name__)
 
 _DATAFRAME_TYPE = "dataframe"
 _DATAFRAME_JSON_TYPE = "dataframe_json"
@@ -207,8 +210,14 @@ def serialize(value: Any) -> bytes:
     if isinstance(value, dict | list | str | int | float | bool | type(None)):
         try:
             return cast(bytes, msgpack.packb(value))
-        except Exception:
-            pass
+        except Exception as exc:
+            # msgpack cannot represent every JSON-safe value (e.g. lone
+            # surrogates); log at debug and degrade to the JSON fallback.
+            logger.debug(
+                "msgpack pack failed for %s; falling back to JSON",
+                type(value).__name__,
+                exc_info=exc,
+            )
 
     return json.dumps(value, default=_json_default).encode("utf-8")
 

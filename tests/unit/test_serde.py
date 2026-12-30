@@ -2,6 +2,8 @@
 # P3d port: verbatim from maverick-mcp/tests/platform/test_serde.py (spec node bawan.platform.serde).
 # Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
+import json
+import logging
 from datetime import UTC, datetime
 from typing import cast
 
@@ -55,6 +57,20 @@ def test_json_fallback_types():
     assert "2026-07-18" in str(result["when"])
     assert sorted(result["tags"]) == ["x", "y"]
     assert list(result["series"]) == [1, 2, 3]
+
+
+def test_msgpack_failure_logs_debug_and_falls_back_to_json(caplog):
+    # 0.9: a lone surrogate cannot be UTF-8 encoded by msgpack, but JSON
+    # escapes it. Pack failure must not be silently swallowed — log at
+    # debug level while keeping the graceful JSON fallback.
+    value = "\ud800"
+    with caplog.at_level(logging.DEBUG, logger="bawan.platform.serde"):
+        result = serialize(value)
+    assert result == json.dumps(value).encode("utf-8")
+    assert any(
+        record.levelno == logging.DEBUG and "msgpack" in record.getMessage()
+        for record in caplog.records
+    )
 
 
 def test_timezone_aware_index_normalized():
