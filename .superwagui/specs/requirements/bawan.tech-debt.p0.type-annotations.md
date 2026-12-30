@@ -10,33 +10,33 @@ title: 補齊型別註解缺口
 sources:
   - path: bawan/research/__init__.py
     startLine: 155
-    endLine: 155
-    digest: sha256:3e14ad78413d28700912b00e4bb1ade4ebd22a9c0471d930fa6d4aae3f45f8c8
+    endLine: 168
+    digest: sha256:3d18e8055213f26a6152eebba2721d20106b4780c7ee9cfeec8761690320a218
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 110
-    endLine: 110
-    digest: sha256:9a315906eb1bc104391a5fc273e49b05f9d10203f053b2349dc32ed5652ec53c
+    endLine: 130
+    digest: sha256:8abf1820c39f268abf1bf2dab5cbfefb1e8d39e783805eacc51aae304f479ea4
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 135
-    endLine: 135
-    digest: sha256:49d24af3e4d872fa2c9c5d7df87356e658e523a4196c547c7fc7d2b4ff6ca5b2
+    endLine: 176
+    digest: sha256:7323be3627809c7e6d87ea282cc0d2288c5bc32337eea20cd8b7cb2dee1ec49e
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 213
-    endLine: 213
-    digest: sha256:0ae745a4bfb69a5fd4c811515430ed6936fd887fb43b3cc1fb033c4b35321787
+    endLine: 237
+    digest: sha256:ca70e6a9f6e403e4e0c17921d4865c3f8dc2b01f24fe8d1a9db941386f24aed0
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 240
-    endLine: 240
-    digest: sha256:8804605d0cc478e2a47fe48df176e265759f7d6a785f7577c461610755386fd2
+    endLine: 244
+    digest: sha256:e67cb7f42bf4f1c53a1875c177167492605f7e8fa64d6031ea5c27e9f7412209
     certainty: static
   - path: bawan/platform/validation.py
-    startLine: 91
-    endLine: 91
-    digest: sha256:e24921d9d72874be93470ae198e8e149d48f4b902e63ec96f0899b785c4f50a4
+    startLine: 88
+    endLine: 98
+    digest: sha256:787a507d417706e00377f736177740bd90f61994eabcd155129462f012203f6c
     certainty: static
 edges: []
 review:

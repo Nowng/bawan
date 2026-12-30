@@ -10,8 +10,8 @@ title: 測試守衛補 httpx 覆蓋
 sources:
   - path: tests/conftest.py
     startLine: 16
-    endLine: 27
-    digest: sha256:cdc11524d2131757e827c5768ec3ccba5750a542500236001c0db8ac60d3fa98
+    endLine: 29
+    digest: sha256:804953e78d0392b43a24033b8fafecee07de21d6e4169cd81c2a077b3b7b1bc4
     certainty: static
 edges: []
 review:

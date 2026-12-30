@@ -19,9 +19,9 @@ sources:
     digest: sha256:31701891196b39cb92e11d9535a06f3b340f6562de3d14af1369aac47f8a1823
     certainty: static
   - path: bawan/evals/tool_surface/agent_trace.py
-    startLine: 177
-    endLine: 177
-    digest: sha256:879da161c736850531dcb7f28cde2bfcfdbb3d7e1a3d959359113daa4f9a5e62
+    startLine: 160
+    endLine: 193
+    digest: sha256:cd170a283e567636ff59fa3d248c5c3b2680c73a8f7dea5c4a140f9e8699c1cd
     certainty: static
 edges: []
 review:

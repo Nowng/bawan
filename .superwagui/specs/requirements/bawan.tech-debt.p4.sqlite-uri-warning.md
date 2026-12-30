@@ -10,18 +10,18 @@ title: SQLite URI SAWarning 消除
 sources:
   - path: bawan/platform/db.py
     startLine: 171
-    endLine: 171
-    digest: sha256:3bc16f309201ed9087db133970b09665540b8a2ab276d6845e6f96656ad462a8
+    endLine: 192
+    digest: sha256:5992c80d088687730e0239aaa38e8e7f90871d35e15543e4c646c37365338396
     certainty: static
   - path: bawan/platform/db.py
-    startLine: 248
-    endLine: 248
-    digest: sha256:763c43447cb87b1ba2a1a5cecd69c858e5aafc1c69980197d8caeabbf4be1af4
+    startLine: 236
+    endLine: 279
+    digest: sha256:c8cde4279728caf2d6f867bc0c4b63fd50beb24e23c9658a73839b6cba16c472
     certainty: static
   - path: bawan/platform/db.py
-    startLine: 293
-    endLine: 293
-    digest: sha256:5764216524bd0f9d0dad70b8dc3642230e5d73f9a615679bb24608ddc6419a53
+    startLine: 282
+    endLine: 324
+    digest: sha256:d0fb55d9dad67ad179dc30b6644d23447b1c75c11d04ac4ad6f7b923d13ba6c6
     certainty: static
 edges: []
 review:

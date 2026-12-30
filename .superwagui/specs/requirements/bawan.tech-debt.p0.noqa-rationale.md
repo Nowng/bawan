@@ -9,14 +9,14 @@ confidence: 0.9
 title: noqa 補 rationale comment
 sources:
   - path: bawan/market_data/mops/health_check.py
-    startLine: 121
-    endLine: 121
-    digest: sha256:433f443501bdcea256e1bc679e8bd9567e2dce982876ab21754e0b9f359d2039
+    startLine: 110
+    endLine: 144
+    digest: sha256:f3aeda18901c40811b510d74b4533a2569e6a011742b964ca7429dfed16d1300
     certainty: static
   - path: bawan/market_data/mops/health_check.py
-    startLine: 151
-    endLine: 151
-    digest: sha256:433f443501bdcea256e1bc679e8bd9567e2dce982876ab21754e0b9f359d2039
+    startLine: 147
+    endLine: 157
+    digest: sha256:3791c154107dffb309afd85590e69c7a5b8cee98311c1a32a922b6f85594659a
     certainty: static
 edges: []
 review:

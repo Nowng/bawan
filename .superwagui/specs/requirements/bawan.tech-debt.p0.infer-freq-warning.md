@@ -9,14 +9,14 @@ confidence: 0.9
 title: 修正 pd.infer_freq Pandas4Warning
 sources:
   - path: bawan/platform/serde.py
-    startLine: 75
-    endLine: 75
-    digest: sha256:344fbc52c19ddd36e98b3fa534464d4955e9b7ad5d6f4d28b2a60286ec9bb805
+    startLine: 65
+    endLine: 90
+    digest: sha256:19771724f244b48cc223c07c0cdd36062cc866539b9ccac33a2cbe4bfcc7e97f
     certainty: static
   - path: bawan/platform/serde.py
-    startLine: 125
-    endLine: 125
-    digest: sha256:344fbc52c19ddd36e98b3fa534464d4955e9b7ad5d6f4d28b2a60286ec9bb805
+    startLine: 111
+    endLine: 131
+    digest: sha256:15b0755c8a1c35bb372f4247df48c5c46b6381b3252aaec27fb0e0b7bda2c472
     certainty: static
 edges: []
 review:

@@ -9,9 +9,9 @@ confidence: 0.9
 title: MCP tool 錯誤統一為 ToolError
 sources:
   - path: bawan/platform/decorators.py
-    startLine: 23
-    endLine: 51
-    digest: sha256:fe04139bc61e31aedf9ea3fc3ee9816a66c55fe726cc3df8bbb9d946eac36620
+    startLine: 25
+    endLine: 55
+    digest: sha256:14792102eaff865126d0326e3855bf11a7318df013f556b02c7c376ebf78bc72
     certainty: static
 edges: []
 review:

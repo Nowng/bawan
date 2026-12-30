@@ -9,9 +9,9 @@ confidence: 0.9
 title: msgpack 失敗改 log at debug
 sources:
   - path: bawan/platform/serde.py
-    startLine: 208
-    endLine: 211
-    digest: sha256:b885f9c6508a5e54bf6a1687c44c605c2dcb69cf5439143b0858806fd41a6b65
+    startLine: 158
+    endLine: 213
+    digest: sha256:d51c92e18db1be298c7af3f5f2d3fd528e417c30d9d52d23e01c254a646ea56e
     certainty: static
 edges: []
 review:
