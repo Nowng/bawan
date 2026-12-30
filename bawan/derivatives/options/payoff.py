@@ -1,6 +1,6 @@
 """期權組合到期損益（payoff）— 純 numpy 純函式，無 I/O、無 service 依賴。
 
-Roadmap P1 Task 1（`docs/superpowers/plans/2026-12-24-p1-roadmap.md`）。
+Roadmap P1 Task 1（`docs/superwagui/plans/2026-12-24-p1-roadmap.md`）。
 與 pricer.py 同源慣例：Black-76 域純 numpy 不引 scipy；本模組更簡單——只算**到期**
 內在價值，不做定價、不需波動率。
 

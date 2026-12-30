@@ -1,0 +1,143 @@
+# Review package: 95fd219..8c7eae8
+
+## Commits
+commit 8c7eae8dc403e44a615b158db8ad6a1333dda618
+Author: Nowng <hoonowng@gmail.com>
+Date:   Wed Dec 23 16:13:10 2026 +0800
+
+    feat(portfolio): add risk persistence pydantic models
+
+## Files changed
+ bawan/portfolio/types.py      | 42 +++++++++++++++++++++++++++++++++++++++
+ tests/portfolio/test_types.py | 46 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
+
+## Diff
+diff --git a/bawan/portfolio/types.py b/bawan/portfolio/types.py
+index 600c6f2..ccbb079 100644
+--- a/bawan/portfolio/types.py
++++ b/bawan/portfolio/types.py
+@@ -167,20 +167,62 @@ class RiskAlertsResult(BaseModel):
+     """Service-tier carrier for the alerts tool. `position_count` is not part
+     of the legacy tool's JSON payload -- it lets the tool distinguish "no
+     positions" (legacy's `status: empty` branch) from "positions present,
+     zero alerts" without a second portfolio read."""
+ 
+     alert_count: int
+     alerts: list[RiskAlert]
+     position_count: int
+ 
+ 
++# bawan addition: risk persistence models, not in upstream maverick
++
++
++class RiskSnapshotSaved(BaseModel):
++    """Result of persisting one risk snapshot (bawan addition)."""
++
++    snapshot_id: str
++    captured_at: str
++    total_value: float
++    max_sector_pct: float
++    portfolio_var_95: float
++    portfolio_var_99: float
++    total_pnl: float
++    position_count: int
++    alerts_upserted: int
++    alerts_deduped: int
++
++
++class RiskAlertRecord(BaseModel):
++    """One persisted pf_risk_alerts row (bawan addition)."""
++
++    id: str
++    portfolio_id: str
++    alert_type: str
++    target_key: str
++    alert_date: str
++    severity: str
++    message: str
++    details: dict[str, Any]
++    created_at: str
++    updated_at: str
++    acknowledged_at: str | None = None
++    acknowledged_by: str | None = None
++
++
++class AlertHistoryResult(BaseModel):
++    """Carrier for alert history queries (bawan addition)."""
++
++    alert_count: int
++    alerts: list[RiskAlertRecord]
++
++
+ class WatchlistPayload(BaseModel):
+     """A named watchlist row (`watchlists` table)."""
+ 
+     id: int
+     name: str
+     description: str | None = None
+ 
+ 
+ class WatchlistItemPayload(BaseModel):
+     """A single ticker row on a watchlist (`watchlist_items` table).
+diff --git a/tests/portfolio/test_types.py b/tests/portfolio/test_types.py
+index c1143d6..4d320b9 100644
+--- a/tests/portfolio/test_types.py
++++ b/tests/portfolio/test_types.py
+@@ -823,10 +823,56 @@ def test_strategy_performance_payload_allows_infinite_profit_factor():
+         period="all_time",
+         win_count=1,
+         loss_count=0,
+         total_pnl=10.0,
+         avg_win=10.0,
+         avg_loss=0.0,
+         expectancy=10.0,
+         profit_factor=float("inf"),
+     )
+     assert perf.profit_factor == float("inf")
++
++
++def test_risk_snapshot_saved_defaults():
++    from bawan.portfolio.types import RiskSnapshotSaved
++
++    snap = RiskSnapshotSaved(
++        snapshot_id="uuid-1",
++        captured_at="2026-12-23T15:00:00+00:00",
++        total_value=1000.0,
++        max_sector_pct=0.35,
++        portfolio_var_95=12.5,
++        portfolio_var_99=20.0,
++        total_pnl=50.0,
++        position_count=3,
++        alerts_upserted=2,
++        alerts_deduped=1,
++    )
++    assert snap.snapshot_id == "uuid-1"
++    assert snap.alerts_deduped == 1
++
++
++def test_risk_alert_record_optional_ack():
++    from bawan.portfolio.types import RiskAlertRecord
++
++    rec = RiskAlertRecord(
++        id="uuid-2",
++        portfolio_id="uuid-1",
++        alert_type="concentration",
++        target_key="Technology",
++        alert_date="2026-12-23",
++        severity="warning",
++        message="Sector 'Technology' represents 35.0% ...",
++        details={"sector": "Technology", "pct": 0.35},
++        created_at="2026-12-23T15:00:00+00:00",
++        updated_at="2026-12-23T15:00:00+00:00",
++    )
++    assert rec.acknowledged_at is None
++    assert rec.acknowledged_by is None
++
++
++def test_alert_history_result_carries_list():
++    from bawan.portfolio.types import AlertHistoryResult
++
++    result = AlertHistoryResult(alert_count=0, alerts=[])
++    assert result.alert_count == 0
++    assert result.alerts == []

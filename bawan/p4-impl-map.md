@@ -12,7 +12,7 @@ research/evals modules. Every P4 reference source lives in **maverick-mcp**
 **3 MCP tools** (`research_run_comprehensive`, `research_analyze_company`,
 `research_analyze_sentiment` — `maverick/research/tools.py:75-154`, registered `:164-175`);
 evals exposes **0 tools** (CLI/dev tooling, never imported by the server). All 23 nodes are
-`status: confirmed` in the store (`.wagui/stores/bawan/specs/`). Current server probe
+`status: confirmed` in the store (`.superwagui/specs/`). Current server probe
 (2026-12-15): **164 tools**.
 
 ## Rulings

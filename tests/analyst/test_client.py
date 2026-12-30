@@ -1,7 +1,7 @@
 """Fixture-driven unit tests for bawan.sources.yahoo_analyst.client.
 
 Fixtures are sanitized real quoteSummary v10 payloads captured 2026-12-24
-(see docs/superpowers/specs/2026-12-24-analyst-consensus-design.md D2).
+(see docs/superwagui/specs/2026-12-24-analyst-consensus-design.md D2).
 The stub client records fetch_bytes calls; no HTTP in unit tests.
 """
 

@@ -1,0 +1,6 @@
+Task 2: complete (commits 6af8381..5c6ebad, review clean)
+Task 3: complete (commit 26c4dda, review APPROVED — 6 functions, layers kept, 516 tests pass)
+Task 4: skipped (redundant — _extract_target_key already implemented in Task 3 per plan :554)
+Task 5: complete (commits ec9210b..89eb036, review APPROVED_WITH_NOTES — 3 service methods, 4 tests, 520 pass, 13/13 contracts; N1-N4 non-blocking notes brief-mandated)
+Task 6: complete (commits bfc58fc..68b4125, review APPROVED_WITH_NOTES — 3 tools, wiring, 525 pass, 13/13 contracts; 3 non-blocking notes)
+Task 7: complete (commit 9ae04ce — full regression: 3440 passed non-integration + 212 passed/8 skipped integration, 1459 portfolio/contract, 13/13 contracts, ruff clean; 1 regression found & fixed: macro test global tool count 261→264 for the 3 new risk tools)

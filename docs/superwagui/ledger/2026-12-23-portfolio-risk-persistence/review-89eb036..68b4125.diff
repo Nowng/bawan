@@ -1,0 +1,454 @@
+diff --git a/bawan/portfolio/__init__.py b/bawan/portfolio/__init__.py
+index 403fb44..d281d16 100644
+--- a/bawan/portfolio/__init__.py
++++ b/bawan/portfolio/__init__.py
+@@ -61,6 +61,7 @@ def register_tools(registrar: "ToolRegistrar", client: Optional["TWSEAPIClient"]
+     from bawan.portfolio.service_journal import JournalService
+ 
+     from . import tools as portfolio_tools
++    from . import tools_risk as portfolio_tools_risk
+ 
+     if client is None:
+         client = TWSEAPIClient.get_instance()
+@@ -70,4 +71,5 @@ def register_tools(registrar: "ToolRegistrar", client: Optional["TWSEAPIClient"]
+     portfolio = PortfolioService(engine, market_data)
+     journal = JournalService(engine)
+     portfolio_tools.configure(portfolio, journal_service=journal)
++    portfolio_tools_risk.configure(portfolio)
+     portfolio_tools.register(registrar)
+diff --git a/bawan/portfolio/tools.py b/bawan/portfolio/tools.py
+index 3924cb5..b2c354d 100644
+--- a/bawan/portfolio/tools.py
++++ b/bawan/portfolio/tools.py
+@@ -10,7 +10,7 @@ import logging
+ from decimal import Decimal
+ from typing import TYPE_CHECKING, Any
+ 
+-from bawan.portfolio import optimizer, tools_journal
++from bawan.portfolio import optimizer, tools_journal, tools_risk
+ from bawan.portfolio.service import PortfolioService
+ from bawan.portfolio.service_journal import JournalService
+ from bawan.portfolio.tools_journal import (
+@@ -502,4 +502,5 @@ def register(registrar: "ToolRegistrar") -> None:
+     registrar.tool(name=portfolio_journal_close_trade.__name__, annotations=_ADD_ANNOTATIONS)(
+         portfolio_journal_close_trade
+     )
++    tools_risk.register(registrar)
+     registrar.resource("portfolio://my-holdings")(_my_holdings_resource)
+diff --git a/bawan/portfolio/tools_risk.py b/bawan/portfolio/tools_risk.py
+new file mode 100644
+index 0000000..a320595
+--- /dev/null
++++ b/bawan/portfolio/tools_risk.py
+@@ -0,0 +1,112 @@
++"""Risk-persistence MCP tool functions, split out of `tools.py` following
++the `tools_journal.py` pattern: same layer in the layers contract
++(colon-joined siblings, `tools : tools_journal : tools_risk`), own
++`_service` global and `configure`/`_require_service` pair so the three
++risk-persistence tools register without touching `tools.py`'s wiring.
++
++New functionality (not a verbatim port): wraps the risk-persistence
++methods on `PortfolioService` (`save_risk_snapshot`, `get_alert_history`,
++`acknowledge_risk_alert`) added by the portfolio-risk-persistence plan.
++"""
++
++from datetime import date
++from typing import TYPE_CHECKING, Any
++
++from bawan.portfolio.service import PortfolioService
++
++if TYPE_CHECKING:
++    from bawan.platform.registry import ToolRegistrar
++
++_service: PortfolioService | None = None
++
++
++def configure(service: PortfolioService) -> None:
++    global _service
++    _service = service
++
++
++def _require_service() -> PortfolioService:
++    if _service is None:
++        raise RuntimeError("portfolio.tools_risk: configure(service) was not called")
++    return _service
++
++
++_READ_ANNOTATIONS = {"read_only_hint": True}
++_WRITE_ANNOTATIONS = {
++    "read_only_hint": False,
++    "destructive_hint": False,
++    "idempotent_hint": False,
++}
++
++
++async def portfolio_risk_snapshot_save(portfolio_name: str = "default") -> dict[str, Any]:
++    """Capture the current risk state as a persistent snapshot and upsert
++    today's risk alerts (daily dedup applies)."""
++    try:
++        service = _require_service()
++        result = await service.save_risk_snapshot("default", portfolio_name)
++        return {"status": "success", **result.model_dump(mode="json")}
++    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
++        return {"status": "error", "error": str(exc)}
++
++
++async def portfolio_risk_alerts_list(
++    unacked_only: bool = False,
++    date_from: str | None = None,
++    date_to: str | None = None,
++    alert_type: str | None = None,
++    severity: str | None = None,
++    limit: int = 50,
++    portfolio_name: str = "default",
++) -> dict[str, Any]:
++    """Query persisted risk alert history (newest first). `date_from` and
++    `date_to` are ISO dates (YYYY-MM-DD)."""
++    try:
++        service = _require_service()
++        result = await service.get_alert_history(
++            "default",
++            portfolio_name,
++            alert_type=alert_type,
++            severity=severity,
++            date_from=date.fromisoformat(date_from) if date_from else None,
++            date_to=date.fromisoformat(date_to) if date_to else None,
++            unacked_only=unacked_only,
++            limit=limit,
++        )
++        return {
++            "status": "success",
++            "alert_count": result.alert_count,
++            "alerts": [record.model_dump(mode="json") for record in result.alerts],
++        }
++    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
++        return {"status": "error", "error": str(exc)}
++
++
++async def portfolio_risk_alert_acknowledge(
++    alert_id: str, acknowledged_by: str = "agent", portfolio_name: str = "default"
++) -> dict[str, Any]:
++    """Acknowledge one persisted risk alert row. A malformed `alert_id`
++    surfaces as an error payload (the service layer lets `uuid.UUID` raise)."""
++    try:
++        service = _require_service()
++        record = await service.acknowledge_risk_alert(
++            "default", portfolio_name, alert_id, acknowledged_by
++        )
++        if record is None:
++            return {"status": "error", "error": f"alert {alert_id} not found"}
++        return {"status": "success", **record.model_dump(mode="json")}
++    except Exception as exc:  # noqa: BLE001 — any failure becomes {"status":"error"}
++        return {"status": "error", "error": str(exc)}
++
++
++def register(registrar: "ToolRegistrar") -> None:
++    """Register the three risk-persistence tools on `registrar`."""
++    registrar.tool(name=portfolio_risk_snapshot_save.__name__, annotations=_WRITE_ANNOTATIONS)(
++        portfolio_risk_snapshot_save
++    )
++    registrar.tool(name=portfolio_risk_alerts_list.__name__, annotations=_READ_ANNOTATIONS)(
++        portfolio_risk_alerts_list
++    )
++    registrar.tool(name=portfolio_risk_alert_acknowledge.__name__, annotations=_WRITE_ANNOTATIONS)(
++        portfolio_risk_alert_acknowledge
++    )
+diff --git a/pyproject.toml b/pyproject.toml
+index 7663578..95db0a0 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -116,7 +116,7 @@ forbidden_modules = []
+ name = "Bawan portfolio layers are forward-only"
+ type = "layers"
+ layers = [
+-    "bawan.portfolio.tools : bawan.portfolio.tools_journal",
++    "bawan.portfolio.tools : bawan.portfolio.tools_journal : bawan.portfolio.tools_risk",
+     "bawan.portfolio.service : bawan.portfolio.service_risk : bawan.portfolio.service_watchlist : bawan.portfolio.service_journal",
+     "bawan.portfolio.analysis | bawan.portfolio.risk",
+     "bawan.portfolio.data | bawan.portfolio.ledger | bawan.portfolio.watchlist | bawan.portfolio.journal",
+diff --git a/tests/portfolio/test_tools.py b/tests/portfolio/test_tools.py
+index e447479..4655077 100644
+--- a/tests/portfolio/test_tools.py
++++ b/tests/portfolio/test_tools.py
+@@ -1,6 +1,7 @@
+ """Tests for maverick.portfolio.tools."""
+ 
+ import json
++import uuid
+ from decimal import Decimal
+ from typing import Any
+ 
+@@ -8,9 +9,10 @@ import pytest
+ from fastmcp import Client, FastMCP
+ 
+ from bawan.platform.registry import ToolRegistrar
+-from bawan.portfolio import tools
++from bawan.portfolio import tools, tools_risk
+ from bawan.portfolio.config import PortfolioSettings
+ from bawan.portfolio.types import (
++    AlertHistoryResult,
+     ComparisonResult,
+     CorrelationResult,
+     JournalEntryPayload,
+@@ -24,9 +26,11 @@ from bawan.portfolio.types import (
+     RegimeAdjustedSizing,
+     RemoveResult,
+     RiskAlert,
++    RiskAlertRecord,
+     RiskAlertsResult,
+     RiskAnalysis,
+     RiskDashboard,
++    RiskSnapshotSaved,
+     StrategyPerformancePayload,
+     WatchlistBrief,
+     WatchlistBriefItem,
+@@ -48,6 +52,7 @@ def _reset_service_globals():
+     """
+     yield
+     tools.configure(None)  # ty: ignore[invalid-argument-type]  # D6: reset to unconfigured
++    tools_risk.configure(None)  # ty: ignore[invalid-argument-type]  # D6: reset to unconfigured
+ 
+ 
+ def _position_payload(ticker: str = "AAPL") -> PositionPayload:
+@@ -271,6 +276,58 @@ def _strategy_performance_payload(**overrides) -> StrategyPerformancePayload:
+     return StrategyPerformancePayload(**fields)
+ 
+ 
++def _risk_snapshot_saved() -> RiskSnapshotSaved:
++    return RiskSnapshotSaved(
++        snapshot_id="snap-1",
++        captured_at="2026-12-23T15:00:00+00:00",
++        total_value=1000.0,
++        max_sector_pct=0.35,
++        portfolio_var_95=12.5,
++        portfolio_var_99=20.0,
++        total_pnl=50.0,
++        position_count=3,
++        alerts_upserted=2,
++        alerts_deduped=1,
++    )
++
++
++def _risk_alert_record() -> RiskAlertRecord:
++    return RiskAlertRecord(
++        id="alert-1",
++        portfolio_id="pf-1",
++        alert_type="concentration",
++        target_key="Technology",
++        alert_date="2026-12-23",
++        severity="warning",
++        message="msg",
++        details={"sector": "Technology"},
++        created_at="2026-12-23T15:00:00+00:00",
++        updated_at="2026-12-23T15:00:00+00:00",
++        acknowledged_at="2026-12-23T16:00:00+00:00",
++        acknowledged_by="reviewer",
++    )
++
++
++def _alert_history_result() -> AlertHistoryResult:
++    return AlertHistoryResult(
++        alert_count=1,
++        alerts=[
++            RiskAlertRecord(
++                id="alert-1",
++                portfolio_id="pf-1",
++                alert_type="concentration",
++                target_key="Technology",
++                alert_date="2026-12-23",
++                severity="warning",
++                message="msg",
++                details={"sector": "Technology", "pct": 0.35},
++                created_at="2026-12-23T15:00:00+00:00",
++                updated_at="2026-12-23T15:00:00+00:00",
++            )
++        ],
++    )
++
++
+ class StubJournalService:
+     """Async fakes matching `JournalService`'s public surface."""
+ 
+@@ -371,6 +428,9 @@ class StubService:
+         self.add_watchlist_item_calls: list[tuple] = []
+         self.remove_watchlist_item_calls: list[tuple] = []
+         self.watchlist_brief_calls: list[int] = []
++        self.risk_snapshot_save_calls: list[tuple] = []
++        self.alert_history_calls: list[tuple] = []
++        self.acknowledge_risk_alert_calls: list[tuple] = []
+ 
+         self.add_result = _position_payload()
+         self.get_portfolio_result = _snapshot()
+@@ -389,6 +449,9 @@ class StubService:
+         self.add_watchlist_item_result = _watchlist_item_payload()
+         self.remove_watchlist_item_result = _watchlist_remove_result()
+         self.watchlist_brief_result = _watchlist_brief()
++        self.risk_snapshot_result = _risk_snapshot_saved()
++        self.alert_history_result = _alert_history_result()
++        self.acknowledge_risk_result = _risk_alert_record()
+ 
+         self.raise_on_add: Exception | None = None
+         self.raise_on_get_portfolio: Exception | None = None
+@@ -405,6 +468,9 @@ class StubService:
+         self.raise_on_add_watchlist_item: Exception | None = None
+         self.raise_on_remove_watchlist_item: Exception | None = None
+         self.raise_on_watchlist_brief: Exception | None = None
++        self.raise_on_save_risk_snapshot: Exception | None = None
++        self.raise_on_get_alert_history: Exception | None = None
++        self.raise_on_acknowledge_risk_alert: Exception | None = None
+ 
+     async def add_position(
+         self, user_id, portfolio_name, ticker, shares, price, purchase_date, notes
+@@ -510,6 +576,31 @@ class StubService:
+             raise self.raise_on_watchlist_brief
+         return self.watchlist_brief_result
+ 
++    async def save_risk_snapshot(self, user_id, portfolio_name) -> RiskSnapshotSaved:
++        self.risk_snapshot_save_calls.append((user_id, portfolio_name))
++        if self.raise_on_save_risk_snapshot is not None:
++            raise self.raise_on_save_risk_snapshot
++        return self.risk_snapshot_result
++
++    async def get_alert_history(self, user_id, portfolio_name, **filters) -> AlertHistoryResult:
++        self.alert_history_calls.append((user_id, portfolio_name, filters))
++        if self.raise_on_get_alert_history is not None:
++            raise self.raise_on_get_alert_history
++        return self.alert_history_result
++
++    async def acknowledge_risk_alert(
++        self, user_id, portfolio_name, alert_id, acknowledged_by
++    ) -> RiskAlertRecord | None:
++        self.acknowledge_risk_alert_calls.append(
++            (user_id, portfolio_name, alert_id, acknowledged_by)
++        )
++        if self.raise_on_acknowledge_risk_alert is not None:
++            raise self.raise_on_acknowledge_risk_alert
++        # Mirror the service layer, which parses alert_id via uuid.UUID()
++        # inside its write session (ValueError on garbage ids propagates).
++        uuid.UUID(alert_id)
++        return self.acknowledge_risk_result
++
+ 
+ @pytest.fixture
+ def stub_service() -> Any:
+@@ -525,6 +616,12 @@ def stub_journal_service(stub_service) -> Any:
+     yield stub
+ 
+ 
++@pytest.fixture
++def stub_risk_service(stub_service) -> Any:
++    tools_risk.configure(stub_service)  # ty: ignore[invalid-argument-type]  # duck-typed stub
++    yield stub_service
++
++
+ # ---------------------------------------------------------------------------
+ # unconfigured service
+ # ---------------------------------------------------------------------------
+@@ -1229,7 +1326,56 @@ async def test_get_strategy_performance_service_exception_returns_error_payload(
+ 
+ 
+ # ---------------------------------------------------------------------------
+-# register: twenty-two tools + resource, honest annotations
++# portfolio_risk_snapshot_save / portfolio_risk_alerts_list /
++# portfolio_risk_alert_acknowledge (functions live in tools_risk.py)
++# ---------------------------------------------------------------------------
++
++
++async def test_risk_snapshot_save_tool(stub_risk_service):
++    result = await tools_risk.portfolio_risk_snapshot_save(portfolio_name="default")
++
++    assert result["status"] == "success"
++    assert result["snapshot_id"] == "snap-1"
++    assert stub_risk_service.risk_snapshot_save_calls == [("default", "default")]
++
++
++async def test_risk_alerts_list_tool(stub_risk_service):
++    result = await tools_risk.portfolio_risk_alerts_list(unacked_only=True, limit=10)
++
++    assert result["status"] == "success"
++    assert result["alert_count"] == 1
++    user_id, portfolio_name, filters = stub_risk_service.alert_history_calls[0]
++    assert (user_id, portfolio_name) == ("default", "default")
++    assert filters["unacked_only"] is True
++    assert filters["limit"] == 10
++
++
++async def test_risk_alert_acknowledge_tool(stub_risk_service):
++    # A valid UUID: the stub (like the real service) parses alert_id via
++    # uuid.UUID(), so the success path must not use a garbage id.
++    alert_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
++
++    result = await tools_risk.portfolio_risk_alert_acknowledge(
++        alert_id=alert_id, acknowledged_by="rev"
++    )
++
++    assert result["status"] == "success"
++    assert result["acknowledged_by"] == "reviewer"
++    assert stub_risk_service.acknowledge_risk_alert_calls == [
++        ("default", "default", alert_id, "rev")
++    ]
++
++
++async def test_risk_alert_acknowledge_invalid_uuid(stub_risk_service):
++    result = await tools_risk.portfolio_risk_alert_acknowledge(
++        alert_id="not-a-uuid", acknowledged_by="rev"
++    )
++
++    assert result["status"] == "error"
++
++
++# ---------------------------------------------------------------------------
++# register: twenty-five tools + resource, honest annotations
+ # ---------------------------------------------------------------------------
+ 
+ 
+@@ -1256,6 +1402,9 @@ _EXPECTED_TOOL_NAMES = {
+     "portfolio_journal_list_trades",
+     "portfolio_journal_review",
+     "portfolio_get_strategy_performance",
++    "portfolio_risk_snapshot_save",
++    "portfolio_risk_alerts_list",
++    "portfolio_risk_alert_acknowledge",
+ }
+ 
+ _READ_ONLY_NAMES = {
+@@ -1273,10 +1422,11 @@ _READ_ONLY_NAMES = {
+     "portfolio_journal_list_trades",
+     "portfolio_journal_review",
+     "portfolio_get_strategy_performance",
++    "portfolio_risk_alerts_list",
+ }
+ 
+ 
+-async def test_register_attaches_twenty_two_tools(stub_service):
++async def test_register_attaches_twenty_five_tools(stub_service):
+     mcp = FastMCP("test")
+     tools.register(ToolRegistrar(mcp))
+ 
+@@ -1296,6 +1446,26 @@ async def test_register_marks_reads_read_only(stub_service):
+         assert tool.annotations.read_only_hint is True
+ 
+ 
++async def test_risk_tools_annotations(stub_service):
++    mcp = FastMCP("test")
++    tools.register(ToolRegistrar(mcp))
++
++    save_tool = await mcp.get_tool("portfolio_risk_snapshot_save")
++    assert save_tool is not None
++    assert save_tool.annotations is not None
++    assert save_tool.annotations.read_only_hint is False
++
++    list_tool = await mcp.get_tool("portfolio_risk_alerts_list")
++    assert list_tool is not None
++    assert list_tool.annotations is not None
++    assert list_tool.annotations.read_only_hint is True
++
++    ack_tool = await mcp.get_tool("portfolio_risk_alert_acknowledge")
++    assert ack_tool is not None
++    assert ack_tool.annotations is not None
++    assert ack_tool.annotations.read_only_hint is False
++
++
+ async def test_register_marks_add_honestly(stub_service):
+     mcp = FastMCP("test")
+     tools.register(ToolRegistrar(mcp))

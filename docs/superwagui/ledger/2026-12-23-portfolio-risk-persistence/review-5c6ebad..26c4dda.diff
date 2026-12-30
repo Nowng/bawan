@@ -1,0 +1,431 @@
+# Review package: 5c6ebad..26c4dda
+
+## Commits
+commit 26c4dda3aba46db3db15c485f01bf39acdea4b79
+Author: Nowng <hoonowng@gmail.com>
+Date:   Wed Dec 23 16:32:33 2026 +0800
+
+    feat(portfolio): add risk snapshot and alert CRUD helpers
+    
+    Task 3 of portfolio-risk-persistence plan: _extract_target_key (dedup key derivation, pulled forward from Task 4), insert_risk_snapshot, upsert_risk_alerts (ack reset only on warning→critical escalation), _row_to_alert_record, list_alert_history (type/severity/date-range/unacked filters), acknowledge_alert. TDD: 5 tests RED (ImportError) → GREEN. 516 portfolio tests pass; import-linter 13/13 contracts kept; ruff clean.
+
+## Files changed
+ bawan/portfolio/data.py      | 165 ++++++++++++++++++++++++++++++++++++++++++-
+ tests/portfolio/test_data.py | 137 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 298 insertions(+), 4 deletions(-)
+
+## Diff
+diff --git a/bawan/portfolio/data.py b/bawan/portfolio/data.py
+index cf10f2f..8c11998 100644
+--- a/bawan/portfolio/data.py
++++ b/bawan/portfolio/data.py
+@@ -23,21 +23,21 @@ ledger computed. Two conventions worth calling out:
+ `pf_positions.portfolio_id`'s `ON DELETE CASCADE` relies on SQLite FK
+ enforcement being turned on for the engine in use -- that's a platform-seam
+ concern (`maverick.platform.db.create_engine_from_settings`), not this
+ module's; see its docstring for the policy.
+ 
+ Ports `maverick/portfolio/data.py` verbatim (spec node `bawan.portfolio.data`).
+ Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+ """
+ 
+ import uuid
+-from datetime import UTC, datetime
++from datetime import UTC, date, datetime
+ from decimal import Decimal
+ from typing import cast
+ 
+ from sqlalchemy import (
+     JSON,
+     Column,
+     CursorResult,
+     Date,
+     DateTime,
+     ForeignKey,
+@@ -52,21 +52,28 @@ from sqlalchemy import (
+     delete,
+     insert,
+     select,
+     update,
+ )
+ from sqlalchemy.dialects.postgresql import insert as pg_insert
+ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+ from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.orm import Session
+ 
+-from bawan.portfolio.types import COST_SCALE, SHARES_SCALE, PositionPayload
++from bawan.portfolio.types import (
++    COST_SCALE,
++    SHARES_SCALE,
++    PositionPayload,
++    RiskAlert,
++    RiskAlertRecord,
++    RiskDashboard,
++)
+ 
+ METADATA = MetaData()
+ 
+ PF_PORTFOLIOS = Table(
+     "pf_portfolios",
+     METADATA,
+     Column("id", Uuid, primary_key=True, default=uuid.uuid4),
+     Column("user_id", String(100), nullable=False, index=True),
+     Column("name", String(200), nullable=False),
+     UniqueConstraint("user_id", "name", name="pf_portfolios_user_name_unique"),
+@@ -285,10 +292,164 @@ def delete_position(session: Session, portfolio_id: uuid.UUID, ticker: str) -> b
+     return result.rowcount > 0
+ 
+ 
+ def clear_positions(session: Session, portfolio_id: uuid.UUID) -> int:
+     """Delete every position in ``portfolio_id``. Returns the count removed."""
+     result = cast(
+         CursorResult,
+         session.execute(delete(PF_POSITIONS).where(PF_POSITIONS.c.portfolio_id == portfolio_id)),
+     )
+     return result.rowcount
++
++
++def _extract_target_key(details: dict) -> str:
++    """Derive a dedup target key from alert details; fall back to 'portfolio'."""
++    for key in ("ticker", "sector", "position_id"):
++        value = details.get(key)
++        if value:
++            return str(value)
++    return "portfolio"
++
++
++def insert_risk_snapshot(
++    session: Session, portfolio_id: uuid.UUID, snapshot: RiskDashboard
++) -> uuid.UUID:
++    snapshot_id = uuid.uuid4()
++    now = datetime.now(UTC)
++    session.execute(
++        insert(PF_RISK_SNAPSHOTS).values(
++            id=snapshot_id,
++            portfolio_id=portfolio_id,
++            captured_at=now,
++            total_value=snapshot.total_value,
++            max_sector_pct=snapshot.max_sector_pct,
++            portfolio_var_95=snapshot.portfolio_var_95,
++            portfolio_var_99=snapshot.portfolio_var_99,
++            total_pnl=snapshot.total_pnl,
++            position_count=snapshot.position_count,
++            sector_concentration=snapshot.sector_concentration,
++        )
++    )
++    return snapshot_id
++
++
++def upsert_risk_alerts(
++    session: Session,
++    portfolio_id: uuid.UUID,
++    alerts: list[RiskAlert],
++    alert_date: date,
++) -> tuple[int, int]:
++    """Returns (upserted, deduped) counts. Ack is reset only on warning→critical."""
++    now = datetime.now(UTC)
++    upserted = 0
++    deduped = 0
++    for alert in alerts:
++        target_key = _extract_target_key(alert.details)[:100]
++        existing = (
++            session.execute(
++                select(PF_RISK_ALERTS).where(
++                    PF_RISK_ALERTS.c.portfolio_id == portfolio_id,
++                    PF_RISK_ALERTS.c.alert_type == alert.alert_type,
++                    PF_RISK_ALERTS.c.target_key == target_key,
++                    PF_RISK_ALERTS.c.alert_date == alert_date,
++                )
++            )
++            .mappings()
++            .one_or_none()
++        )
++        if existing is None:
++            session.execute(
++                insert(PF_RISK_ALERTS).values(
++                    id=uuid.uuid4(),
++                    portfolio_id=portfolio_id,
++                    alert_type=alert.alert_type,
++                    target_key=target_key,
++                    alert_date=alert_date,
++                    severity=alert.severity,
++                    message=alert.message,
++                    details=alert.details,
++                    created_at=now,
++                    updated_at=now,
++                )
++            )
++            upserted += 1
++        else:
++            ack_reset = (
++                existing["acknowledged_at"] is not None
++                and existing["severity"] == "warning"
++                and alert.severity == "critical"
++            )
++            values = {
++                "severity": alert.severity,
++                "message": alert.message,
++                "details": alert.details,
++                "updated_at": now,
++            }
++            if ack_reset:
++                values["acknowledged_at"] = None
++                values["acknowledged_by"] = None
++            session.execute(
++                update(PF_RISK_ALERTS).where(PF_RISK_ALERTS.c.id == existing["id"]).values(**values)
++            )
++            deduped += 1
++    return upserted, deduped
++
++
++def _row_to_alert_record(row) -> RiskAlertRecord:
++    return RiskAlertRecord(
++        id=str(row["id"]),
++        portfolio_id=str(row["portfolio_id"]),
++        alert_type=row["alert_type"],
++        target_key=row["target_key"],
++        alert_date=row["alert_date"].isoformat(),
++        severity=row["severity"],
++        message=row["message"],
++        details=row["details"],
++        created_at=row["created_at"].isoformat(),
++        updated_at=row["updated_at"].isoformat(),
++        acknowledged_at=row["acknowledged_at"].isoformat() if row["acknowledged_at"] else None,
++        acknowledged_by=row["acknowledged_by"],
++    )
++
++
++def list_alert_history(
++    session: Session,
++    portfolio_id: uuid.UUID,
++    alert_type: str | None = None,
++    severity: str | None = None,
++    date_from: date | None = None,
++    date_to: date | None = None,
++    unacked_only: bool = False,
++    limit: int = 50,
++) -> list[RiskAlertRecord]:
++    stmt = select(PF_RISK_ALERTS).where(PF_RISK_ALERTS.c.portfolio_id == portfolio_id)
++    if alert_type is not None:
++        stmt = stmt.where(PF_RISK_ALERTS.c.alert_type == alert_type)
++    if severity is not None:
++        stmt = stmt.where(PF_RISK_ALERTS.c.severity == severity)
++    if date_from is not None:
++        stmt = stmt.where(PF_RISK_ALERTS.c.alert_date >= date_from)
++    if date_to is not None:
++        stmt = stmt.where(PF_RISK_ALERTS.c.alert_date <= date_to)
++    if unacked_only:
++        stmt = stmt.where(PF_RISK_ALERTS.c.acknowledged_at.is_(None))
++    stmt = stmt.order_by(PF_RISK_ALERTS.c.alert_date.desc()).limit(limit)
++    return [_row_to_alert_record(row) for row in session.execute(stmt).mappings().all()]
++
++
++def acknowledge_alert(
++    session: Session, alert_id: uuid.UUID, acknowledged_by: str
++) -> RiskAlertRecord | None:
++    now = datetime.now(UTC)
++    result = session.execute(
++        update(PF_RISK_ALERTS)
++        .where(PF_RISK_ALERTS.c.id == alert_id)
++        .values(acknowledged_at=now, acknowledged_by=acknowledged_by, updated_at=now)
++    )
++    if result.rowcount == 0:
++        return None
++    row = (
++        session.execute(select(PF_RISK_ALERTS).where(PF_RISK_ALERTS.c.id == alert_id))
++        .mappings()
++        .one()
++    )
++    return _row_to_alert_record(row)
+diff --git a/tests/portfolio/test_data.py b/tests/portfolio/test_data.py
+index b73bc4e..3fe9694 100644
+--- a/tests/portfolio/test_data.py
++++ b/tests/portfolio/test_data.py
+@@ -1,19 +1,19 @@
+ """Tests for maverick.portfolio.data.
+ 
+ Persistence layer: stores what the ledger computed, no math. Uses a tmp
+ SQLite database per test (via `platform.db.create_engine_from_settings` +
+ `ensure_schema`), matching the pattern in `tests/market_data/test_data.py`.
+ """
+ 
+ import uuid
+-from datetime import UTC, datetime, timedelta, timezone
++from datetime import UTC, date, datetime, timedelta, timezone
+ from decimal import Decimal
+ from typing import Any
+ 
+ import pytest
+ from sqlalchemy import Numeric, func, insert, inspect, select
+ from sqlalchemy import delete as sa_delete
+ from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.orm import sessionmaker
+ 
+ from bawan.platform.config import DatabaseSettings
+@@ -28,21 +28,27 @@ from bawan.portfolio.data import (  # noqa: F401
+     PF_POSITIONS,
+     PF_RISK_ALERTS,
+     PF_RISK_SNAPSHOTS,
+     clear_positions,
+     delete_position,
+     get_or_create_portfolio,
+     read_positions,
+     upsert_position,
+ )
+ from bawan.portfolio.ledger import add_shares, remove_shares
+-from bawan.portfolio.types import COST_SCALE, SHARES_SCALE, PositionPayload
++from bawan.portfolio.types import (
++    COST_SCALE,
++    SHARES_SCALE,
++    PositionPayload,
++    RiskAlert,
++    RiskDashboard,
++)
+ 
+ 
+ @pytest.fixture
+ def factory(tmp_path):
+     settings = DatabaseSettings(url=f"sqlite:///{tmp_path}/portfolio.db", use_pooling=True)
+     engine = create_engine_from_settings(settings)
+     ensure_schema(engine, METADATA)
+     return sessionmaker(bind=engine)
+ 
+ 
+@@ -527,10 +533,137 @@ def test_pf_risk_snapshots_columns(factory):
+         "captured_at",
+         "total_value",
+         "max_sector_pct",
+         "portfolio_var_95",
+         "portfolio_var_99",
+         "total_pnl",
+         "position_count",
+         "sector_concentration",
+     }
+     assert expected == cols
++
++
++# -- risk CRUD helpers (Task 3) ------------------------------------------------
++
++
++def _create_portfolio(session) -> uuid.UUID:
++    return get_or_create_portfolio(session, "default", "test")
++
++
++def _snapshot(**overrides):
++    base = {
++        "total_value": 10000.0,
++        "sector_concentration": {"Technology": 0.5, "Finance": 0.5},
++        "max_sector_pct": 0.5,
++        "portfolio_var_95": 100.0,
++        "portfolio_var_99": 180.0,
++        "total_pnl": 250.0,
++        "position_count": 2,
++    }
++    base.update(overrides)
++    return RiskDashboard(**base)
++
++
++def _alert(alert_type="concentration", severity="warning", target="Technology", **details):
++    return RiskAlert(
++        alert_type=alert_type,
++        severity=severity,
++        message=f"msg {target} {severity}",
++        details=details or {"sector": target},
++    )
++
++
++def test_insert_risk_snapshot_roundtrip(factory):
++    from bawan.portfolio.data import insert_risk_snapshot
++
++    with factory() as session:
++        pid = _create_portfolio(session)  # 用既有 helper 建 portfolio,取 id
++        snap_id = insert_risk_snapshot(session, pid, _snapshot())
++        session.commit()
++        row = session.execute(select(PF_RISK_SNAPSHOTS)).mappings().one()
++    assert str(row["id"]) == str(snap_id)
++    assert float(row["total_value"]) == 10000.0
++    assert row["sector_concentration"] == {"Technology": 0.5, "Finance": 0.5}
++    assert row["position_count"] == 2
++
++
++def test_upsert_risk_alerts_insert_then_update(factory):
++    from bawan.portfolio.data import upsert_risk_alerts
++
++    with factory() as session:
++        pid = _create_portfolio(session)
++        day = date(2026, 12, 23)
++        upserted, deduped = upsert_risk_alerts(session, pid, [_alert(severity="warning")], day)
++        session.commit()
++        assert upserted == 1 and deduped == 0
++        # 同日同 key 再 upsert → 更新不新增
++        upserted2, deduped2 = upsert_risk_alerts(session, pid, [_alert(severity="critical")], day)
++        session.commit()
++        assert upserted2 == 0 and deduped2 == 1
++        rows = session.execute(select(PF_RISK_ALERTS)).mappings().all()
++        assert len(rows) == 1
++        assert rows[0]["severity"] == "critical"
++
++
++def test_upsert_risk_alerts_ack_reset_only_on_escalation(factory):
++    from bawan.portfolio.data import upsert_risk_alerts
++
++    with factory() as session:
++        pid = _create_portfolio(session)
++        day = date(2026, 12, 23)
++        upsert_risk_alerts(session, pid, [_alert(severity="warning")], day)
++        # 手動 ack
++        from bawan.portfolio.data import acknowledge_alert
++
++        row_id = session.execute(select(PF_RISK_ALERTS.c.id)).scalar_one()
++        acknowledge_alert(session, row_id, "reviewer")
++        session.commit()
++        # warning→warning 再 upsert:ack 保持
++        upsert_risk_alerts(session, pid, [_alert(severity="warning")], day)
++        session.commit()
++        rec = session.execute(select(PF_RISK_ALERTS)).mappings().one()
++        assert rec["acknowledged_at"] is not None
++        # warning→critical 升級:ack 重置為 NULL
++        upsert_risk_alerts(session, pid, [_alert(severity="critical")], day)
++        session.commit()
++        rec = session.execute(select(PF_RISK_ALERTS)).mappings().one()
++        assert rec["acknowledged_at"] is None
++        assert rec["acknowledged_by"] is None
++
++
++def test_list_alert_history_filters(factory):
++    from bawan.portfolio.data import list_alert_history, upsert_risk_alerts
++
++    with factory() as session:
++        pid = _create_portfolio(session)
++        upsert_risk_alerts(session, pid, [_alert(alert_type="concentration")], date(2026, 12, 23))
++        upsert_risk_alerts(
++            session,
++            pid,
++            [_alert(alert_type="drawdown", target="AAPL", ticker="AAPL")],
++            date(2026, 12, 22),
++        )
++        session.commit()
++        all_rows = list_alert_history(session, portfolio_id=pid)
++        assert len(all_rows) == 2
++        only_23 = list_alert_history(session, portfolio_id=pid, date_from=date(2026, 12, 23))
++        assert len(only_23) == 1
++        only_conc = list_alert_history(session, portfolio_id=pid, alert_type="concentration")
++        assert len(only_conc) == 1
++
++
++def test_acknowledge_alert_sets_fields(factory):
++    from bawan.portfolio.data import acknowledge_alert, upsert_risk_alerts
++
++    with factory() as session:
++        pid = _create_portfolio(session)
++        upsert_risk_alerts(session, pid, [_alert()], date(2026, 12, 23))
++        row_id = session.execute(select(PF_RISK_ALERTS.c.id)).scalar_one()
++        rec = acknowledge_alert(session, row_id, "reviewer")
++        session.commit()
++        assert rec is not None
++        assert rec.acknowledged_by == "reviewer"
++        assert rec.acknowledged_at is not None
++        # 不存在的 id → None
++        import uuid as _uuid
++
++        assert acknowledge_alert(session, _uuid.uuid4(), "x") is None

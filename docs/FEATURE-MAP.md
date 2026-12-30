@@ -301,7 +301,7 @@ Black-Scholes/Black-76 方法論逆向＋dataprobe（`bawan/p2e-options-dataprob
 
 spec store nodes（已全數 confirmed）：`bawan.derivatives.payoff-tool`、`bawan.technical.pattern-tool`、
 `bawan.briefing.post-market-tool`、`bawan.backtest.screener-bridge`（各含對應 `*.impl-1` impl-note）。
-設計：`docs/design/2026-12-24-p1-roadmap-design.md`；計劃：`docs/superpowers/plans/2026-12-24-p1-roadmap.md`；
+設計：`docs/design/2026-12-24-p1-roadmap-design.md`；計劃：`docs/superwagui/plans/2026-12-24-p1-roadmap.md`；
 ledger：`docs/design/2026-12-24-p1-roadmap-ledger.md`。工具總數 267→**271**。
 
 - **P1-1 `options_compute_payoffs` 期權組合到期損益**（commit a62b76d）：Black-76 純 numpy pricer（無 scipy），
@@ -322,7 +322,7 @@ ledger：`docs/design/2026-12-24-p1-roadmap-ledger.md`。工具總數 267→**27
 spec store nodes（已全數 confirmed）：`bawan.market-data.river-chart-tool`、
 `bawan.market-data.health-check-tool`、`bawan.portfolio.price-alert-tool`、
 `bawan.screening.custom-catalog-tool`。設計：`docs/design/2026-12-24-p2-roadmap-design.md`；
-計劃：`docs/superpowers/plans/2026-12-24-p2-roadmap.md`；ledger：`docs/design/2026-12-24-p2-roadmap-ledger.md`。
+計劃：`docs/superwagui/plans/2026-12-24-p2-roadmap.md`；ledger：`docs/design/2026-12-24-p2-roadmap-ledger.md`。
 工具總數 271→**278**。
 
 - **P2-8a `get_pe_river_chart` 本益比河流圖**（commit 53f8d98）：歷史 EPS 季度帶＋分位歷史 PER 乘上

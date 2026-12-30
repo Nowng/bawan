@@ -1,0 +1,208 @@
+# Review package: 6af8381..5c6ebadea
+
+## Commits
+commit 5c6ebadea14d3b3ba82577ed246b55eca11d4201
+Author: Nowng <hoonowng@gmail.com>
+Date:   Wed Dec 23 16:20:01 2026 +0800
+
+    feat(portfolio): add pf_risk_snapshots and pf_risk_alerts tables
+
+## Files changed
+ bawan/portfolio/data.py      | 54 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/portfolio/test_data.py | 40 ++++++++++++++++++++++++++++++--
+ 2 files changed, 92 insertions(+), 2 deletions(-)
+
+## Diff
+diff --git a/bawan/portfolio/data.py b/bawan/portfolio/data.py
+index 4d059bd..cf10f2f 100644
+--- a/bawan/portfolio/data.py
++++ b/bawan/portfolio/data.py
+@@ -28,24 +28,27 @@ module's; see its docstring for the policy.
+ Ports `maverick/portfolio/data.py` verbatim (spec node `bawan.portfolio.data`).
+ Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+ """
+ 
+ import uuid
+ from datetime import UTC, datetime
+ from decimal import Decimal
+ from typing import cast
+ 
+ from sqlalchemy import (
++    JSON,
+     Column,
+     CursorResult,
++    Date,
+     DateTime,
+     ForeignKey,
++    Integer,
+     MetaData,
+     Numeric,
+     String,
+     Table,
+     Text,
+     UniqueConstraint,
+     Uuid,
+     delete,
+     insert,
+     select,
+@@ -83,20 +86,71 @@ PF_POSITIONS = Table(
+     Column("ticker", String(20), nullable=False, index=True),
+     Column("shares", Numeric(20, SHARES_SCALE), nullable=False),
+     Column("average_cost_basis", Numeric(12, COST_SCALE), nullable=False),
+     Column("total_cost", Numeric(20, COST_SCALE), nullable=False),
+     Column("purchase_date", DateTime(timezone=True), nullable=False),
+     Column("notes", Text, nullable=True),
+     Column("sector", String(100), nullable=True),
+     UniqueConstraint("portfolio_id", "ticker", name="pf_positions_portfolio_ticker_unique"),
+ )
+ 
++PF_RISK_SNAPSHOTS = Table(
++    "pf_risk_snapshots",
++    METADATA,
++    Column("id", Uuid, primary_key=True, default=uuid.uuid4),
++    Column(
++        "portfolio_id",
++        Uuid,
++        ForeignKey("pf_portfolios.id", ondelete="CASCADE"),
++        nullable=False,
++        index=True,
++    ),
++    Column("captured_at", DateTime(timezone=True), nullable=False, index=True),
++    Column("total_value", Numeric(20, 4), nullable=False),
++    Column("max_sector_pct", Numeric(8, 4), nullable=False),
++    Column("portfolio_var_95", Numeric(20, 4), nullable=False),
++    Column("portfolio_var_99", Numeric(20, 4), nullable=False),
++    Column("total_pnl", Numeric(20, 4), nullable=False),
++    Column("position_count", Integer, nullable=False),
++    Column("sector_concentration", JSON, nullable=False),
++)
++
++PF_RISK_ALERTS = Table(
++    "pf_risk_alerts",
++    METADATA,
++    Column("id", Uuid, primary_key=True, default=uuid.uuid4),
++    Column(
++        "portfolio_id",
++        Uuid,
++        ForeignKey("pf_portfolios.id", ondelete="CASCADE"),
++        nullable=False,
++        index=True,
++    ),
++    Column("alert_type", String(50), nullable=False),
++    Column("target_key", String(100), nullable=False, server_default="portfolio"),
++    Column("alert_date", Date, nullable=False),
++    Column("severity", String(20), nullable=False),
++    Column("message", Text, nullable=False),
++    Column("details", JSON, nullable=False),
++    Column("created_at", DateTime(timezone=True), nullable=False),
++    Column("updated_at", DateTime(timezone=True), nullable=False),
++    Column("acknowledged_at", DateTime(timezone=True), nullable=True),
++    Column("acknowledged_by", String(100), nullable=True),
++    UniqueConstraint(
++        "portfolio_id",
++        "alert_type",
++        "target_key",
++        "alert_date",
++        name="uq_pf_risk_alerts_daily",
++    ),
++)
++
+ 
+ def find_portfolio_id(session: Session, user_id: str, name: str) -> uuid.UUID | None:
+     return session.execute(
+         select(PF_PORTFOLIOS.c.id).where(
+             PF_PORTFOLIOS.c.user_id == user_id, PF_PORTFOLIOS.c.name == name
+         )
+     ).scalar_one_or_none()
+ 
+ 
+ def get_or_create_portfolio(session: Session, user_id: str, name: str) -> uuid.UUID:
+diff --git a/tests/portfolio/test_data.py b/tests/portfolio/test_data.py
+index ee22133..b73bc4e 100644
+--- a/tests/portfolio/test_data.py
++++ b/tests/portfolio/test_data.py
+@@ -4,35 +4,37 @@ Persistence layer: stores what the ledger computed, no math. Uses a tmp
+ SQLite database per test (via `platform.db.create_engine_from_settings` +
+ `ensure_schema`), matching the pattern in `tests/market_data/test_data.py`.
+ """
+ 
+ import uuid
+ from datetime import UTC, datetime, timedelta, timezone
+ from decimal import Decimal
+ from typing import Any
+ 
+ import pytest
+-from sqlalchemy import Numeric, func, insert, select
++from sqlalchemy import Numeric, func, insert, inspect, select
+ from sqlalchemy import delete as sa_delete
+ from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.orm import sessionmaker
+ 
+ from bawan.platform.config import DatabaseSettings
+ from bawan.platform.db import (
+     create_engine_from_settings,
+     ensure_schema,
+     session_scope,
+ )
+-from bawan.portfolio.data import (
++from bawan.portfolio.data import (  # noqa: F401
+     METADATA,
+     PF_PORTFOLIOS,
+     PF_POSITIONS,
++    PF_RISK_ALERTS,
++    PF_RISK_SNAPSHOTS,
+     clear_positions,
+     delete_position,
+     get_or_create_portfolio,
+     read_positions,
+     upsert_position,
+ )
+ from bawan.portfolio.ledger import add_shares, remove_shares
+ from bawan.portfolio.types import COST_SCALE, SHARES_SCALE, PositionPayload
+ 
+ 
+@@ -491,10 +493,44 @@ def test_delete_position_on_portfolio_with_no_positions_returns_false(factory):
+         assert delete_position(session, portfolio_id, "AAPL") is False
+ 
+ 
+ def test_first_portfolio_creation_rolls_back_with_outer_transaction(factory):
+     with pytest.raises(ValueError, match="abort"):
+         with session_scope(factory) as session:
+             get_or_create_portfolio(session, "default", "Rolled back")
+             raise ValueError("abort")
+     with session_scope(factory) as session:
+         assert session.execute(select(PF_PORTFOLIOS)).all() == []
++
++
++# -- risk tables (Task 2) ------------------------------------------------------
++
++
++def test_risk_tables_registered(factory):
++    inspector = inspect(factory.kw["bind"])
++    tables = set(inspector.get_table_names())
++    assert "pf_risk_snapshots" in tables
++    assert "pf_risk_alerts" in tables
++
++
++def test_pf_risk_alerts_unique_constraint(factory):
++    inspector = inspect(factory.kw["bind"])
++    uniques = {tuple(u["column_names"]) for u in inspector.get_unique_constraints("pf_risk_alerts")}
++    assert ("portfolio_id", "alert_type", "target_key", "alert_date") in uniques
++
++
++def test_pf_risk_snapshots_columns(factory):
++    inspector = inspect(factory.kw["bind"])
++    cols = {c["name"] for c in inspector.get_columns("pf_risk_snapshots")}
++    expected = {
++        "id",
++        "portfolio_id",
++        "captured_at",
++        "total_value",
++        "max_sector_pct",
++        "portfolio_var_95",
++        "portfolio_var_99",
++        "total_pnl",
++        "position_count",
++        "sector_concentration",
++    }
++    assert expected == cols

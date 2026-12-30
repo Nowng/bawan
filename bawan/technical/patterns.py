@@ -1,6 +1,6 @@
 """K 線型態偵測（patterns）— 純 pandas/numpy 規則、零 TA-Lib 依賴。
 
-Roadmap P1 Task 2（`docs/superpowers/plans/2026-12-24-p1-roadmap.md`；裁示 3：
+Roadmap P1 Task 2（`docs/superwagui/plans/2026-12-24-p1-roadmap.md`；裁示 3：
 价格 seam 走 PriceHistoryAdapter 還原權息 adjusted bars，本模組只吃 DataFrame）。
 
 輸入 df 栏位：open/high/low/close/volume（小寫）＋DatetimeIndex（每列一交易日）。

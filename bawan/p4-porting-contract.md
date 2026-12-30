@@ -94,7 +94,7 @@ Contract-authored builds (NEW nodes) use:
 
 ## §3 Node table — source ranges → landing
 
-Full per-range digests live in the spec store (`.wagui/stores/bawan/specs/`); the ranges below
+Full per-range digests live in the spec store (`.superwagui/specs/`); the ranges below
 were spot-checked against the current sources on 2026-12-15. Nodes shown "+N more" have their
 complete range list in the store node — cite the store, not this doc, for fidelity checks.
 
