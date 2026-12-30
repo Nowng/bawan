@@ -9,8 +9,8 @@ confidence: 0.9
 title: Return the latest observation
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 43
-    endLine: 47
+    startLine: 48
+    endLine: 52
     digest: sha256:f175416a05a0fc059e9e6f1f7ec99a38720a4b0e2ece51ba06f6db9229731faf
     certainty: static
 edges: []

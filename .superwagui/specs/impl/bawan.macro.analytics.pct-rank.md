@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute a percentile rank within a window
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 313
-    endLine: 320
+    startLine: 318
+    endLine: 325
     digest: sha256:0ea990fc3379792e1203ae070cbebd4f212b7bbca402a71e11d2279026429197
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.8
 title: Order CBC structure keys by table number
 sources:
   - path: bawan/macro/parsers/cbc.py
-    startLine: 41
-    endLine: 46
+    startLine: 42
+    endLine: 47
     digest: sha256:2172e4e69a84a47a1126ad115217df0351dc534f46573dd2246ec6b1dcbf80e3
     certainty: static
 edges: []

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Wrap a sentiment series in a block
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 618
-    endLine: 621
-    digest: sha256:5f06ffb17b8ee649717d46be05ad3a44622d2152c2d3f8b889f29709a0212ba6
+    startLine: 623
+    endLine: 626
+    digest: sha256:b09813a334ba3aaf7707fa1a264f790aa572bd3baa9414282d2ab85802a2ff47
     certainty: static
 edges: []
 review:

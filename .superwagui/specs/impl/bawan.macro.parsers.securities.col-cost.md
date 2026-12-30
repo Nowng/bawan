@@ -10,8 +10,8 @@ title: Penalize value against its column median
 sources:
   - path: bawan/macro/parsers/securities.py
     startLine: 72
-    endLine: 74
-    digest: sha256:10d92b0060819ccea140373a9fd7dc740c53e9aff336b73b298eccc0e5abc6ec
+    endLine: 78
+    digest: sha256:75e058f5df2fb38bf0a1168ba8a02d57f2b84ea53b57561a5b17af02012a6453
     certainty: static
 edges: []
 review:

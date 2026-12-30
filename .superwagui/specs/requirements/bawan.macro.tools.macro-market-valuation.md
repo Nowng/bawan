@@ -9,8 +9,8 @@ confidence: 0.9
 title: Report market-level valuation percentiles
 sources:
   - path: bawan/macro/tools.py
-    startLine: 330
-    endLine: 339
+    startLine: 339
+    endLine: 348
     digest: sha256:3fe7e5860357d8c6a45d310d4c44f9208843841fe90f945b394decc13a98930a
     certainty: static
 edges: []

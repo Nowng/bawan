@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute a percentage change
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 50
-    endLine: 53
+    startLine: 55
+    endLine: 58
     digest: sha256:c038c61850d5b39f37b9d68551b24474d05fdf3c330b4b53b76c5c4969e9d13f
     certainty: static
 edges: []

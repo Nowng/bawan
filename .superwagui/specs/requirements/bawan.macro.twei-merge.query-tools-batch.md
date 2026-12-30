@@ -10,8 +10,8 @@ title: twei merge — 7 query tools
   (sync/sync_status/search/describe/get_series/compare/latest)
 sources:
   - path: bawan/macro/tools.py
-    startLine: 172
-    endLine: 385
+    startLine: 181
+    endLine: 394
     digest: sha256:1238cc0d9c1fcff933189d5dbed926d29085c8aca6dba04232d7400f8865b09d
     certainty: static
   - path: bawan/macro/queries.py

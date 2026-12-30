@@ -9,9 +9,9 @@ confidence: 0.9
 title: Build an index evidence block
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 163
-    endLine: 175
-    digest: sha256:c7d95413903bf808ad7fef4cb13a5b41d03855f1a5fb3f0df4b4506df7a33279
+    startLine: 168
+    endLine: 180
+    digest: sha256:fb2cf4527b9cd935b2dee019ef90a2102aef54ef55152114c7870d07a045d6cc
     certainty: static
 edges: []
 review:

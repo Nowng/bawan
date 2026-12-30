@@ -9,8 +9,8 @@ confidence: 0.9
 title: Describe one indicator with observation counts
 sources:
   - path: bawan/macro/tools.py
-    startLine: 221
-    endLine: 230
+    startLine: 230
+    endLine: 239
     digest: sha256:db31833161a0d9c571ebd6194e13d733d50311e5bb723cb9da3970db81af6d69
     certainty: static
 edges: []

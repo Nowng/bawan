@@ -9,8 +9,8 @@ confidence: 0.9
 title: Describe a leg's missing-data error
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 97
-    endLine: 103
+    startLine: 102
+    endLine: 108
     digest: sha256:8a8c2ce8979b473a8fb6fe79cc3ce3a05ba40dc812133262795a2b3ff783c9c0
     certainty: static
 edges: []

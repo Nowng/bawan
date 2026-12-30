@@ -11,7 +11,7 @@ sources:
   - path: bawan/macro/normalize.py
     startLine: 110
     endLine: 114
-    digest: sha256:b01cfe3c13794ff92579877755212632332af6b654c58ab49fdf8b769cc5f3c1
+    digest: sha256:810be7db56a1e420b148809592ca8d8b9699229b5d0349bc09371b3a2ed8777f
     certainty: static
 edges: []
 review:

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Fetch an indicator with its observations
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 24
-    endLine: 35
-    digest: sha256:0c09719180b2a0c62f9b50178dac038b7eb7e39b05ef51408989a609bf5df0e4
+    startLine: 26
+    endLine: 40
+    digest: sha256:37f831fc45e6c9e8fd16dcce44c17f65c0c89f928385ec7949a352a57c1f1a26
     certainty: static
 edges: []
 review:

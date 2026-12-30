@@ -9,9 +9,9 @@ confidence: 0.9
 title: Normalize a derive leg specification
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 760
-    endLine: 775
-    digest: sha256:4b83e6710f0e659260270f8d21fdd0314eb5d21297ca8a1f207fe4df864fe5ea
+    startLine: 766
+    endLine: 782
+    digest: sha256:c8be608222cdc1e4b4821083b88ec8223bf80d5d550bc003f9be39e5c589f2e7
     certainty: static
 edges: []
 review:

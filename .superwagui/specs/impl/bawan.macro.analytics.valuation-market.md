@@ -9,9 +9,9 @@ confidence: 0.9
 title: Build a per-market valuation block
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 484
-    endLine: 534
-    digest: sha256:74d8e77f1882f55d54ca747baf607e914b7362f1dbf3f3b07733e14cb4eadc45
+    startLine: 489
+    endLine: 539
+    digest: sha256:51e5a5b364f8d02e64a91f161129fbd68b9017fa82387a33e2f4f91884c88160
     certainty: static
 edges: []
 review:

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Align two series on common dates
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 778
-    endLine: 781
-    digest: sha256:cc83a83cf05392fdec13fd6c7062df70b69ec6270eb365a5698a592e615ff210
+    startLine: 785
+    endLine: 790
+    digest: sha256:27480622b58c1cfd64009816ef0e4827bacf02307765f9f95b6d6257e371f9da
     certainty: static
 edges: []
 review:

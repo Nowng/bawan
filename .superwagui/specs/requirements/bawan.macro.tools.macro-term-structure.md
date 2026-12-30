@@ -9,8 +9,8 @@ confidence: 0.9
 title: Report the CBC interest-rate term structure
 sources:
   - path: bawan/macro/tools.py
-    startLine: 310
-    endLine: 316
+    startLine: 319
+    endLine: 325
     digest: sha256:3315a53828d6b4f5a75261538f9fba12b8e8b670e51538202d715abfaeb9f65e
     certainty: static
 edges: []

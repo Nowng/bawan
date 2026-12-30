@@ -9,8 +9,8 @@ confidence: 0.9
 title: Fetch raw payloads over HTTP
 sources:
   - path: bawan/macro/sync.py
-    startLine: 92
-    endLine: 95
+    startLine: 94
+    endLine: 97
     digest: sha256:2575321fed4d77034533d03025ba082f36f36f9afcfc4af7629f1d0b44dcc55a
     certainty: static
 edges: []

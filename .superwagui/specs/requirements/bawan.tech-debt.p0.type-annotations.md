@@ -14,23 +14,23 @@ sources:
     digest: sha256:dd55ad92f46e28e96d24967263ce26e00aa62b82fe25a77e09159fec3b5eb2fa
     certainty: static
   - path: bawan/macro/sync.py
-    startLine: 111
-    endLine: 133
+    startLine: 113
+    endLine: 135
     digest: sha256:7e95ebd5b46963b935eb502a85073693bc5e9f765290ce42d3cfff9da98c145f
     certainty: static
   - path: bawan/macro/sync.py
-    startLine: 138
-    endLine: 181
-    digest: sha256:db9a529da7c0674679bf3578d43da0a590935310a81501b2cf86497c3a3433c9
+    startLine: 140
+    endLine: 183
+    digest: sha256:1e5777d4108b934f74516cb45161af5fb4fb0fc6035d4297c415d49acd447f57
     certainty: static
   - path: bawan/macro/sync.py
-    startLine: 218
-    endLine: 242
+    startLine: 220
+    endLine: 244
     digest: sha256:0bb76cb3e8776390fa4236f9c3b3f59cdc68ff267b0dfcdac517283c585e9119
     certainty: static
   - path: bawan/macro/sync.py
-    startLine: 245
-    endLine: 249
+    startLine: 247
+    endLine: 251
     digest: sha256:dcc241eae2117f012e61520ae71f0ddd2b72cd16b38e195b3e54ad9683004a34
     certainty: static
   - path: bawan/platform/validation.py

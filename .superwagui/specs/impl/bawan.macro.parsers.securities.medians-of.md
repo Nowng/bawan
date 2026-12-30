@@ -9,8 +9,8 @@ confidence: 0.8
 title: Compute per-column medians of parsed rows
 sources:
   - path: bawan/macro/parsers/securities.py
-    startLine: 125
-    endLine: 136
+    startLine: 129
+    endLine: 140
     digest: sha256:645ad8c9c04f49596d222ca009966affcd86f20a9d88a702a8b7acef2c14f4ae
     certainty: static
 edges: []

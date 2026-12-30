@@ -9,8 +9,8 @@ confidence: 0.9
 title: Sync one source with per-source isolation
 sources:
   - path: bawan/macro/sync.py
-    startLine: 218
-    endLine: 242
+    startLine: 220
+    endLine: 244
     digest: sha256:0bb76cb3e8776390fa4236f9c3b3f59cdc68ff267b0dfcdac517283c585e9119
     certainty: static
 edges: []

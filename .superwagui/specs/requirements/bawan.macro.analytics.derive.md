@@ -9,9 +9,9 @@ confidence: 0.9
 title: Run the generic derivation engine
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 784
-    endLine: 890
-    digest: sha256:83ed1e5136b0bf66655548dde594ae2696ea914e1381fc2f7271175d56a3324d
+    startLine: 793
+    endLine: 899
+    digest: sha256:ec6cc042bd290d4af532239550c9b09facdf963ca0bed0e70fbf6853f2b85ad1
     certainty: static
 edges: []
 review:

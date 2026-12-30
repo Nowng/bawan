@@ -9,9 +9,9 @@ confidence: 0.9
 title: Build the global-environment dashboard
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 657
-    endLine: 739
-    digest: sha256:6a77d1e09c8f854cbe3b2536f18d1a967a8fb3976ed1aa8fdf4e6fd324be29f0
+    startLine: 662
+    endLine: 745
+    digest: sha256:c0de7cabb044787225fb2a28bb53d489f426970ebd570f962279889e5dafef5f
     certainty: static
 edges: []
 review:

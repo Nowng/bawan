@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compare multiple series on a common date axis
 sources:
   - path: bawan/macro/tools.py
-    startLine: 258
-    endLine: 268
+    startLine: 267
+    endLine: 277
     digest: sha256:e6bad41a2701bec803ff7ed1b80347499a087eb1db4aac64222ab0833ba7f0d5
     certainty: static
 edges: []

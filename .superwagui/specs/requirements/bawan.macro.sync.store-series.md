@@ -9,8 +9,8 @@ confidence: 0.9
 title: Store parsed series as indicator and observation rows
 sources:
   - path: bawan/macro/sync.py
-    startLine: 111
-    endLine: 133
+    startLine: 113
+    endLine: 135
     digest: sha256:7e95ebd5b46963b935eb502a85073693bc5e9f765290ce42d3cfff9da98c145f
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Shift a date back by n months
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 56
-    endLine: 63
+    startLine: 61
+    endLine: 68
     digest: sha256:0274511f6d2397b7eba31f0f04a47b8d2cb5c179c369a999b4643977a9c2cccc
     certainty: static
 edges: []

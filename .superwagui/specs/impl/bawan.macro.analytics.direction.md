@@ -9,8 +9,8 @@ confidence: 0.9
 title: Classify a 3-month trend direction
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 106
-    endLine: 115
+    startLine: 111
+    endLine: 120
     digest: sha256:2e66872f82a853e0b1a29761db4f397d56f7996de5f8ae70261bf209effd55fe
     certainty: static
 edges: []

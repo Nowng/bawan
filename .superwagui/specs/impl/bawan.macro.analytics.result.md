@@ -9,9 +9,9 @@ confidence: 0.9
 title: Assemble a standard analytics result
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 123
-    endLine: 124
-    digest: sha256:cbe761a1ac041fc4c6fda0e8c391321dc5dc97dc10cc862fa12bd05ead23b8c2
+    startLine: 128
+    endLine: 129
+    digest: sha256:75923630effc417381cd38d8185874a2fb4643c2207e442f0966006c70ef7bbe
     certainty: static
 edges: []
 review:

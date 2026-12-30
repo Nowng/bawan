@@ -9,9 +9,9 @@ confidence: 0.9
 title: Define the normalized parser series record
 sources:
   - path: bawan/macro/parsers/common.py
-    startLine: 10
-    endLine: 27
-    digest: sha256:2178cccbc527dab4d6d7487475bfeaaa060c6acf69d6883dc25b10a219081520
+    startLine: 14
+    endLine: 29
+    digest: sha256:735af17b674256c0511aafb1790d2834c7ef559ef56b7dded91549de5e314e06
     certainty: static
 edges: []
 review:

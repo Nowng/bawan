@@ -11,7 +11,7 @@ sources:
   - path: bawan/platform/decorators.py
     startLine: 50
     endLine: 86
-    digest: sha256:0fb69ac69dd7dcc54bef8edc5b434773b7b38db330a6e304a066806f0f0035ee
+    digest: sha256:eff86b14310a19e6e8e84448f622822a36e48efd41991de241c1324ec20a1fc8
     certainty: static
   - path: bawan/platform/decorators.py
     startLine: 26

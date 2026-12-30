@@ -9,8 +9,8 @@ confidence: 0.9
 title: Resolve the macro cache DB location
 sources:
   - path: bawan/macro/sync.py
-    startLine: 42
-    endLine: 51
+    startLine: 44
+    endLine: 53
     digest: sha256:f3b1273f86d65d879137590d2ca1fe4a48125ad3d47559b96a6378498e290f15
     certainty: static
 edges: []

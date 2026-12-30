@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute the latest month-over-month change
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 301
-    endLine: 310
+    startLine: 306
+    endLine: 315
     digest: sha256:7dec1e5b1c7ed2eabbef62b0d072474d7f812d47f23c11b5657848c9d0deb97c
     certainty: static
 edges: []

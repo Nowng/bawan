@@ -9,9 +9,9 @@ confidence: 0.85
 title: Return text plus structured content
 sources:
   - path: bawan/platform/structured.py
-    startLine: 30
-    endLine: 35
-    digest: sha256:a628b12cd81115e9110a7e8bc7d13dbbd7d2bbfe31de2998b25b67349a6172b0
+    startLine: 31
+    endLine: 38
+    digest: sha256:13fc4a216a03149cf73030e6edbce1afb8ee5e409ea69f8440bb8f17143a6c13
     certainty: static
 edges: []
 review:

@@ -11,7 +11,7 @@ sources:
   - path: bawan/macro/parsers/ndc.py
     startLine: 27
     endLine: 55
-    digest: sha256:a79ab789205b24485e669605d7aaa8b0143a0f5513f9d821d6e47beb1dc016ff
+    digest: sha256:5f412ddda919e05be6e7b2b14dd0e027bfa0a6be5593af4bb4c13a7f172879d2
     certainty: static
 edges: []
 review:

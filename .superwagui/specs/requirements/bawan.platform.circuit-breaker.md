@@ -9,8 +9,8 @@ confidence: 0.85
 title: Cool down a failing upstream site
 sources:
   - path: bawan/platform/circuit_breaker.py
-    startLine: 123
-    endLine: 135
+    startLine: 124
+    endLine: 136
     digest: sha256:ecdf4daeebb59f73be3b40e2620bd671683eec0c6fa670be15a65142bb5d7fd7
     certainty: static
   - path: bawan/platform/circuit_breaker.py
@@ -20,17 +20,17 @@ sources:
     certainty: static
   - path: bawan/platform/circuit_breaker.py
     startLine: 75
-    endLine: 92
-    digest: sha256:8fb78d3b8ec414eac74ec39c873dc8339b3c234333ffdf6db9da51252105e5b2
+    endLine: 93
+    digest: sha256:0e12df92e6ee14f073b83fd699e61e731fee8aea40c9a4e9bbd9d6bfa0e7606b
     certainty: static
   - path: bawan/platform/circuit_breaker.py
-    startLine: 143
-    endLine: 157
+    startLine: 144
+    endLine: 158
     digest: sha256:e482263ebb5b1ef33eebd719e479c10bf4e329ddc85bfc6a287aa50cdd7ab10c
     certainty: static
   - path: bawan/platform/circuit_breaker.py
-    startLine: 137
-    endLine: 141
+    startLine: 138
+    endLine: 142
     digest: sha256:4d8479d1ae0dff931186606d01cd1d9f48d2b18a9d3bb5cf9ed2944190deea67
     certainty: static
 edges: []

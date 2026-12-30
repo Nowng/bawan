@@ -9,8 +9,8 @@ confidence: 0.9
 title: Decode payloads with encoding fallback
 sources:
   - path: bawan/macro/sync.py
-    startLine: 98
-    endLine: 106
+    startLine: 100
+    endLine: 108
     digest: sha256:c878a6ad65dd60f015be0023568a5665b1bcb91571480f3e0373848c829ff29e
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Derive dataset code from CBC filename
 sources:
   - path: bawan/macro/parsers/cbc.py
-    startLine: 28
-    endLine: 30
+    startLine: 29
+    endLine: 31
     digest: sha256:362cb6e0b2bac2c7ca7f17d596da09b3fcb07e2dad412a9221b378ebe178d85e
     certainty: static
 edges: []

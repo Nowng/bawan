@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute absolute year-over-year change
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 74
-    endLine: 80
+    startLine: 79
+    endLine: 85
     digest: sha256:6076ec9a4223bad0b6e1b1f71c0767d3a4405d8a8c6e254b951fbdf946756a72
     certainty: static
 edges: []

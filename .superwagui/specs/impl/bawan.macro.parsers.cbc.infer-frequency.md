@@ -9,8 +9,8 @@ confidence: 0.9
 title: Infer CBC series frequency from code
 sources:
   - path: bawan/macro/parsers/cbc.py
-    startLine: 33
-    endLine: 38
+    startLine: 34
+    endLine: 39
     digest: sha256:2a16cf810f912d0c7d379438bd732a4582af5d3b123f6fd0111d8d3083dca023
     certainty: static
 edges: []

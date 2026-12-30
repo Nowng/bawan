@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute a z-score over a window
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 323
-    endLine: 333
+    startLine: 328
+    endLine: 338
     digest: sha256:40daa2b23b1a4b6ef55b19e86ce75d602393dd0371181871d7a602465f7f8e83
     certainty: static
 edges: []

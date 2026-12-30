@@ -9,8 +9,8 @@ confidence: 0.9
 title: Report per-source sync status and freshness
 sources:
   - path: bawan/macro/tools.py
-    startLine: 199
-    endLine: 204
+    startLine: 208
+    endLine: 213
     digest: sha256:57b1e2c65cd9587d39da54fdedf9e878845902b10cabbbf8f771c7fa71b36fc0
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Derive the as-of date from legs
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 118
-    endLine: 120
+    startLine: 123
+    endLine: 125
     digest: sha256:8dc7638b223a62467ec15d24a3d906a00ea5097504c704060b567c889a78daa1
     certainty: static
 edges: []

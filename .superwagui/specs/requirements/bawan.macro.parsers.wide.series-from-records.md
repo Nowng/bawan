@@ -11,7 +11,7 @@ sources:
   - path: bawan/macro/parsers/wide.py
     startLine: 32
     endLine: 78
-    digest: sha256:da6d82a952ae064530921f38a002d4b4985b7abf3e81981a2d5f1cc44891689d
+    digest: sha256:9d00055c5de9f01388adecf57f17b12033121009fd1dc4a7a84a46402819dec8
     certainty: static
 edges: []
 review:

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Raise ParseError on structural payload violations
 sources:
   - path: bawan/macro/parsers/common.py
-    startLine: 30
-    endLine: 31
+    startLine: 32
+    endLine: 33
     digest: sha256:2ab3b77eaca2247f843eaaf4e3f2f1746d841d41a4f46550a8baf78461996e4a
     certainty: static
 edges: []

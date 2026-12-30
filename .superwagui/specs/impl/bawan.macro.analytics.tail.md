@@ -9,8 +9,8 @@ confidence: 0.9
 title: Format the trailing n points
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 336
-    endLine: 337
+    startLine: 341
+    endLine: 342
     digest: sha256:a3e9d70c4c8d44127cadb6a8abcc887bba82967db4a4abe203248a1dfba66a13
     certainty: static
 edges: []

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Parse securities CSV into monthly series
 sources:
   - path: bawan/macro/parsers/securities.py
-    startLine: 105
-    endLine: 166
-    digest: sha256:9f872ac92378f9767e9a9c3d6525e958bbb54455bf1f99416b0ffdb2c2384585
+    startLine: 109
+    endLine: 170
+    digest: sha256:79ff8a0e63f42dfc412f75dfed5fdf3fd45e63c7353271152cc00c4707617315
     certainty: static
 edges: []
 review:

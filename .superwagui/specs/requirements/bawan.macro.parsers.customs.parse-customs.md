@@ -11,7 +11,7 @@ sources:
   - path: bawan/macro/parsers/customs.py
     startLine: 19
     endLine: 47
-    digest: sha256:2d6490e466a66fd755f64fee9527ce47a19f7688984b4033639e8a9759faa67c
+    digest: sha256:585bb9db4f84bcd19981c49072658ff14b2316f8516c9974d78e3e1fd4ce8c27
     certainty: static
 edges: []
 review:

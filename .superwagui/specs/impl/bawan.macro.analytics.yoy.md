@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute the latest year-over-year change
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 83
-    endLine: 87
+    startLine: 88
+    endLine: 92
     digest: sha256:be28d569d9e4974f0a372e0d0011918f524106a7969ab94fbfb523caf60f6cda
     certainty: static
 edges: []

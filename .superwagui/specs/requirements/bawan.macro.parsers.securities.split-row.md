@@ -10,8 +10,8 @@ title: Recompose CSV row fields into columns via DP
 sources:
   - path: bawan/macro/parsers/securities.py
     startLine: 46
-    endLine: 102
-    digest: sha256:43a6d36c12d1c6409243f36aa0bdaf4ea5113e487cbf2f24a55da8c8d03ffe3b
+    endLine: 106
+    digest: sha256:9d2b32885f0471ddd4dff48536f2322d58e72d0ba99fbdcb6599d1d920658730
     certainty: static
 edges: []
 review:

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Wrap a valuation series in a block
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 516
-    endLine: 520
-    digest: sha256:0caac3b4b6d9d0259ddd409c3f02cd4452dcc07006a4134c2945789b2d3cf750
+    startLine: 521
+    endLine: 525
+    digest: sha256:41591570ba427f0f8fee2489415ffca8f3ad0af3174f63c97f3472eb4801471d
     certainty: static
 edges: []
 review:

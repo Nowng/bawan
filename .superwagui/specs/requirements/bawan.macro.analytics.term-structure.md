@@ -9,9 +9,9 @@ confidence: 0.9
 title: Build the term-structure dashboard
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 352
-    endLine: 414
-    digest: sha256:400c2e9b94046a08cd9a215fb5399f902ac0340f8d093b0d4c310d7fa5a6defa
+    startLine: 357
+    endLine: 419
+    digest: sha256:a553ec80aa046ec7b926149a47ffadf8e977aadd193e7ba2adec9fe69753beaa
     certainty: static
 edges: []
 review:

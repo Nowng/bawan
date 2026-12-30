@@ -16,12 +16,12 @@ sources:
   - path: bawan/platform/factory.py
     startLine: 96
     endLine: 126
-    digest: sha256:02da0d4ac96a0ff20cd98f69c2c2b493125fc7fd6dba64d79c9ee544e1cc0194
+    digest: sha256:e8496f1628f0755d8c5163be6e142e644934833d0e86929ca20e1dd824eedfd1
     certainty: static
   - path: bawan/platform/factory.py
     startLine: 104
     endLine: 111
-    digest: sha256:84cdf05b5dee3714b98337f331c8538d624ff400f7d1bf692726325e549513ff
+    digest: sha256:490722b307ac15158b5fe505161aeefc43d06ab1792cb0872289366f66b4a274
     certainty: static
   - path: bawan/platform/factory.py
     startLine: 82

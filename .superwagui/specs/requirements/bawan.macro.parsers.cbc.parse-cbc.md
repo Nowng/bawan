@@ -9,9 +9,9 @@ confidence: 0.9
 title: Parse Central Bank Cartesian payload into series
 sources:
   - path: bawan/macro/parsers/cbc.py
-    startLine: 49
-    endLine: 98
-    digest: sha256:249aa142155e570bbddeb31b6cb75e7d2c55f4afde8b2cf47cbbb13b593e5862
+    startLine: 50
+    endLine: 101
+    digest: sha256:150045055dd5776ab1e1272995c55f953c8b6629f68b034803afc20bd2ced18a
     certainty: static
 edges: []
 review:

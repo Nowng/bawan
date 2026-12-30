@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute an n-step percentage change
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 90
-    endLine: 94
+    startLine: 95
+    endLine: 99
     digest: sha256:4cdf162a993e1e929650b0b72b9fe0890705c25d25254474e510f0b9120aaf81
     certainty: static
 edges: []

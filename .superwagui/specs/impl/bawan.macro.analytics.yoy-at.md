@@ -9,8 +9,8 @@ confidence: 0.9
 title: Compute year-over-year change at an index
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 66
-    endLine: 71
+    startLine: 71
+    endLine: 76
     digest: sha256:9bab41c650bda91ef86e2611ad72caf7b8f2fc56fddc52b72a74af45b6203570
     certainty: static
 edges: []

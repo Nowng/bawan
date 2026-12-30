@@ -9,8 +9,8 @@ confidence: 0.85
 title: twei merge — 9 官方來源 parsers 原樣移植
 sources:
   - path: bawan/macro/parsers/cbc.py
-    startLine: 28
-    endLine: 30
+    startLine: 29
+    endLine: 31
     digest: sha256:362cb6e0b2bac2c7ca7f17d596da09b3fcb07e2dad412a9221b378ebe178d85e
     certainty: static
   - path: bawan/macro/parsers/securities.py
@@ -21,7 +21,7 @@ sources:
   - path: bawan/macro/parsers/ndc.py
     startLine: 27
     endLine: 55
-    digest: sha256:a79ab789205b24485e669605d7aaa8b0143a0f5513f9d821d6e47beb1dc016ff
+    digest: sha256:5f412ddda919e05be6e7b2b14dd0e027bfa0a6be5593af4bb4c13a7f172879d2
     certainty: static
   - path: bawan/macro/parsers/wide.py
     startLine: 27
@@ -31,7 +31,7 @@ sources:
   - path: bawan/macro/parsers/customs.py
     startLine: 19
     endLine: 47
-    digest: sha256:2d6490e466a66fd755f64fee9527ce47a19f7688984b4033639e8a9759faa67c
+    digest: sha256:585bb9db4f84bcd19981c49072658ff14b2316f8516c9974d78e3e1fd4ce8c27
     certainty: static
   - path: bawan/macro/parsers/bot.py
     startLine: 20
@@ -49,9 +49,9 @@ sources:
     digest: sha256:9e67ca66da81dc23d8875e3fb0d1a5b1a6e7be19bab26923f1d01160e3683368
     certainty: static
   - path: bawan/macro/parsers/common.py
-    startLine: 10
-    endLine: 27
-    digest: sha256:2178cccbc527dab4d6d7487475bfeaaa060c6acf69d6883dc25b10a219081520
+    startLine: 14
+    endLine: 29
+    digest: sha256:735af17b674256c0511aafb1790d2834c7ef559ef56b7dded91549de5e314e06
     certainty: static
 edges: []
 review:

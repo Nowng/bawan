@@ -9,8 +9,8 @@ confidence: 0.9
 title: Build the market-valuation dashboard
 sources:
   - path: bawan/macro/analytics.py
-    startLine: 537
-    endLine: 573
+    startLine: 542
+    endLine: 578
     digest: sha256:cd29be1ece311a25d3e5b0f63eaebb999f496cd32a5e971949f165957cb706b9
     certainty: static
 edges: []
