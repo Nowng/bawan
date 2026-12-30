@@ -9,9 +9,9 @@ confidence: 0.9
 title: Register all tool domains fail-fast
 sources:
   - path: bawan/platform/registry.py
-    startLine: 227
-    endLine: 246
-    digest: sha256:1f8789d2943b12bbfc0458ea777fa29f1735235ef5c95fd168efddc2e3420f3c
+    startLine: 238
+    endLine: 267
+    digest: sha256:7d48480fdd980f15a71d491798745c63eaf197d65f342ac6312b395540eaa23f
     certainty: static
 edges: []
 review:
@@ -35,6 +35,10 @@ review:
     by: agent
     action: edit
     note: 對齊修復：citation 行號/digest 重錨定至現行程式（P1/P2 演化與文件转换），EARS 本文不變
+  - at: 2026-12-30
+    by: agent
+    action: edit
+    note: "2026-12-30: tech-debt T1/T2 removed OPENAPI_PACKAGES/_is_openapi_module above register_all_tools (shift to lines 238-267); re-anchored citation range 227-246 -> 238-267, digest -> 7d48480f. EARS body unchanged."
 ---
 
 WHEN server assembly calls it, THE TOOL REGISTRY SHALL discover every tool-domain module, import it, and register its tools through a ToolRegistrar carrying the module's source tags, returning the RegisteredTools record; IF a module cannot be imported, lacks register_tools, or raises while registering, THEN it SHALL fail fast so the server never starts with silently missing tools.

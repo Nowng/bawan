@@ -9,11 +9,6 @@ confidence: 0.85
 title: Eval Case Database Seed
 sources:
   - path: bawan/evals/tool_surface/seed.py
-    startLine: 158
-    endLine: 161
-    digest: sha256:10d98bef8c6dcbad760d6f8b0eceec3efc758097bc844485b2d234f0e4c5209c
-    certainty: static
-  - path: bawan/evals/tool_surface/seed.py
     startLine: 136
     endLine: 155
     digest: sha256:f7b5df89d5e05b26cceb938ef79a3fec87abeac7fccd95128956f2856795c705
@@ -36,8 +31,16 @@ review:
       maverick-mcp tree to the ported file with +3-line header shift; ranges
       verified content-identical. Precondition for legacy-tree deletion (user
       approval 2026-12-23)."
+  - at: 2026-12-30
+    by: agent
+    action: edit
+    note: "2026-12-30: tech-debt cleanup T1/T2 removed dead function build_all
+      (seed.py:158); dropped its citation (source @158-161) and the obsolete
+      build_all clause from the EARS body and Derives-from line. Remaining
+      source (build @136-155) verified content-identical. Removal documented by
+      bawan.tech-debt.p0.remove-build-all."
 ---
 
-WHEN given a directory, THE SEEDER SHALL create it if missing and build each data state's database as <state>.db inside it, RETURNING the mapping of state name to database path; WHEN given a data state name and a file path, THE SEEDER SHALL reject unknown states, create the SQLite engine, ensure every domain's schema, write the fixture rows and service data for any state other than empty, dispose the engine even on failure, and RETURN the path.
+WHEN given a data state name and a file path, THE SEEDER SHALL reject unknown states, create the SQLite engine, ensure every domain's schema, write the fixture rows and service data for any state other than empty, dispose the engine even on failure, and RETURN the path.
 
-Derives from maverick.evals.tool-surface.seed.build-all, maverick.evals.tool-surface.seed.build
+Derives from maverick.evals.tool-surface.seed.build
