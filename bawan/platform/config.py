@@ -1,7 +1,7 @@
 """Environment-variable helpers ported verbatim from maverick-mcp (bawan.technical.config node dependency, P2d R4)."""
 
 # P2d port: verbatim from maverick-mcp/maverick/platform/config.py:11-42 (spec node bawan.technical.config dependency; helpers only per R4).
-# Import adaptations per bawan/p2d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/design/p2d-porting-contract.md §1; all other lines identical.
 
 import os
 from functools import lru_cache

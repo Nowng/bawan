@@ -27,6 +27,11 @@ Ruling 8: unknown keys in ``strategy_params`` are rejected up front with an
 error naming them. Allowed keys are the named overrides of
 ``BacktestingService.run_backtest`` plus the active strategy's template
 parameters.
+
+Top-level validation failures (unknown ``screen``, invalid ``strategy_params``)
+raise ``InvalidArgument`` — the T9 ToolError contract maps them at the tool
+boundary (``bawan/backtest/tools.py``); per-symbol failures remain isolated in
+per-entry dicts.
 """
 
 from __future__ import annotations
@@ -35,6 +40,7 @@ import statistics
 from typing import Any
 
 from bawan.backtest.strategies.templates import STRATEGY_TEMPLATES
+from bawan.platform.errors import InvalidArgument
 from bawan.screening.types import ScreeningCriteria
 
 # Named overrides accepted by BacktestingService.run_backtest (beyond symbol /
@@ -160,7 +166,9 @@ async def run_screener_backtests(
     Returns ``{"status", "universe", "results", "aggregate", "warnings",
     "truncated"}``. Universe assembly honours `max_symbols` defensively even
     when the screening service ignores `limit`; per-symbol failures are
-    isolated into per-entry error dicts.
+    isolated into per-entry error dicts. Top-level validation failures
+    (unknown ``screen``, invalid ``strategy_params``) raise ``InvalidArgument``
+    (T9 contract: the tool boundary maps them to fastmcp ``ToolError``).
     """
     if screen == "bullish":
         universe = list(await screening_service.get_bullish(limit=max_symbols))
@@ -170,14 +178,13 @@ async def run_screener_backtests(
         criteria = ScreeningCriteria(**(filters or {}))
         universe = list(await screening_service.get_by_criteria(criteria, limit=max_symbols))
     else:
-        return {
-            "status": "error",
-            "error": f"unknown screen {screen!r}; expected one of: bullish, bearish, custom",
-        }
+        raise InvalidArgument(
+            f"unknown screen {screen!r}; expected one of: bullish, bearish, custom"
+        )
 
     param_error = _validate_strategy_params(strategy, strategy_params)
     if param_error is not None:
-        return {"status": "error", "error": param_error}
+        raise InvalidArgument(param_error)
 
     truncated = len(universe) > max_symbols
     if truncated:

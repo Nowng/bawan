@@ -23,10 +23,13 @@ on a live LLM call (not just a cached/rate-limited market data fetch) makes the 
 this server's own controlled dataset" signal more load-bearing for these three tools than for
 market_data's. Not backfilled onto market_data (out of this task's scope; surgical-changes rule).
 
-**Error handling.** All three tools let failures raise; `@handle_api_errors` maps them to
-fastmcp `ToolError` (unconfigured service, a `ResearchService` bug, or a typed `ResearchError`
-for a research-level failure -- configuration/timeout/agent error, see `service.py`'s module
-docstring). On success, the typed envelope's own `model_dump(mode="json")` becomes the
+**Error handling.** Unexpected failures (unconfigured service, a `ResearchService` bug) raise;
+`@handle_api_errors` maps them to fastmcp `ToolError`. A research-level failure
+(configuration/timeout/agent error -- see `service.py`'s module docstring) comes back as a typed
+`ResearchError` instead of raising (the service's declared contract) -- the sanctioned exception
+to the T9 ToolError rule (spec `bawan.tech-debt.p2.tool-error-unification`): the tools merge it
+into the payload with `"status": "error"`, preserving the typed fields (`error_type` and any
+extras) for the client. On success, the typed envelope's own `model_dump(mode="json")` becomes the
 payload with `"status": "success"` merged in (these envelopes already carry their own `success:
 Literal[True]` field per `types.py`, so `"status"` and `"success"` both appear -- kept rather than
 stripped, since `types.py`'s shape is frozen by Task 3 and every other domain's tools.py adds

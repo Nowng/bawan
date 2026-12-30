@@ -1,4 +1,4 @@
-# P3c wiring: bawan convention per p3c-impl-map.md R8 (mirrors bawan/backtest/__init__.py).
+# P3c wiring: bawan convention per docs/porting/p3c-impl-map.md R8 (mirrors bawan/backtest/__init__.py).
 """Registry discovery entry point for the screening domain (lazy wiring).
 
 Nothing is imported at package level: ``register_tools`` resolves the engine,

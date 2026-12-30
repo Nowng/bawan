@@ -9,23 +9,23 @@ confidence: 0.85
 title: Research Tools
 sources:
   - path: bawan/research/tools.py
-    startLine: 159
-    endLine: 170
+    startLine: 162
+    endLine: 173
     digest: sha256:db037d7a9cdcc3d2b701079fd8431bcdf39bd8d64919fc61c9bc12fd5799d8f8
     certainty: static
   - path: bawan/research/tools.py
-    startLine: 107
-    endLine: 127
+    startLine: 110
+    endLine: 130
     digest: sha256:590f3c83fc0176c1f1306649f0aabc99c14a2905aefd250ce8f4b314d708c0e0
     certainty: static
   - path: bawan/research/tools.py
-    startLine: 131
-    endLine: 149
+    startLine: 134
+    endLine: 152
     digest: sha256:a95bbe140fd155c5bf89158377084ca2c38387fb42783a5f811386a17b9e439c
     certainty: static
   - path: bawan/research/tools.py
-    startLine: 77
-    endLine: 103
+    startLine: 80
+    endLine: 106
     digest: sha256:a9d5b0e4dd76fbf46f0b8eca44445ebb9984af0de9f231555f5869da8fd8bd6b
     certainty: static
 edges: []

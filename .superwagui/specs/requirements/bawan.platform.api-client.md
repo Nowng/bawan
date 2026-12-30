@@ -11,7 +11,7 @@ sources:
   - path: bawan/platform/api_client.py
     startLine: 359
     endLine: 386
-    digest: sha256:3919e5683bedd3fe796f914f8d3e8ea437ccaf0cb5f75ba3f5d1611ddea0cdca
+    digest: sha256:e2c3170ab6d4f37f9f8c6b210e35ece1949f7e4e8086588121051183dd9ac18a
     certainty: static
   - path: bawan/platform/api_client.py
     startLine: 297
@@ -26,7 +26,7 @@ sources:
   - path: bawan/platform/api_client.py
     startLine: 329
     endLine: 357
-    digest: sha256:744b94a75959ded80d7a0f00216a7522b46aa3a2660193da25c7f95c491bcc33
+    digest: sha256:f755fc46517bbf22e1f6ea5653e263e5780a6d03d11cb6fcf111122f0efa7dc6
     certainty: static
   - path: bawan/platform/api_client.py
     startLine: 318

@@ -9,9 +9,9 @@ confidence: 0.9
 title: 選股→回測橋接實作：run_screener_backtests＋工具壳
 sources:
   - path: bawan/backtest/service_screener_bridge.py
-    startLine: 146
-    endLine: 231
-    digest: sha256:b933a8f9e9b433ca4590d1b4772c00738fb63197e8e923f01c48eec3e24c25e2
+    startLine: 152
+    endLine: 238
+    digest: sha256:26ef5eb8615c8f97fad643b3e55202227762a017dbe82905cac0480f1c7cbde9
     certainty: static
   - path: bawan/backtest/tools.py
     startLine: 375

@@ -87,3 +87,19 @@ async def test_bridge_tool_unconfigured_raises_tool_error():
     with pytest.raises(ToolError) as exc_info:
         await tools.backtesting_from_screener()
     assert "configure_screening" in str(exc_info.value)
+
+
+async def test_bridge_tool_unknown_screen_raises_tool_error():
+    configure_screening(_StubScreeningService(_results()))
+    tools.configure(_StubBacktestService())
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_from_screener(screen="bogus")
+    assert "bogus" in str(exc_info.value)
+
+
+async def test_bridge_tool_invalid_strategy_param_raises_tool_error():
+    configure_screening(_StubScreeningService(_results()))
+    tools.configure(_StubBacktestService())
+    with pytest.raises(ToolError) as exc_info:
+        await tools.backtesting_from_screener(strategy_params={"bogus_key": 1})
+    assert "bogus_key" in str(exc_info.value)

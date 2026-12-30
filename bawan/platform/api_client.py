@@ -291,7 +291,7 @@ class TWSEAPIClient:
                     self._cache[url] = (time.time(), result)
             return result
         except Exception as e:
-            logger.error(f"Failed to fetch data from {url}: {e}")
+            logger.warning(f"Failed to fetch data from {url}: {e}")
             raise
 
     def fetch_company_data(
@@ -353,7 +353,7 @@ class TWSEAPIClient:
                 expect_json=True,
             ).json()
         except Exception as e:
-            logger.error(f"Failed to fetch JSON from {url}: {e}")
+            logger.warning(f"Failed to fetch JSON from {url}: {e}")
             raise
 
     def fetch_bytes(
@@ -382,5 +382,5 @@ class TWSEAPIClient:
                 return self._cached_content(cache_ttl, url, params, headers, timeout, method, data=data)
             return self._request(url, params=params, data=data, headers=headers, timeout=timeout, method=method).content
         except Exception as e:
-            logger.error(f"Failed to fetch bytes from {url}: {e}")
+            logger.warning(f"Failed to fetch bytes from {url}: {e}")
             raise

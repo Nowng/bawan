@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import pytest
 
 from bawan.backtest import service_screener_bridge as bridge
+from bawan.platform.errors import InvalidArgument
 
 
 def make_result(symbol: str, date_analyzed: str = "2026-12-24") -> SimpleNamespace:
@@ -110,18 +111,18 @@ async def test_custom_screen_uses_criteria_with_filters():
 
 
 async def test_unknown_screen_rejected():
-    out = await run_bridge(screen="bogus")
-    assert out["status"] == "error"
-    assert "bogus" in out["error"]
+    with pytest.raises(InvalidArgument) as exc_info:
+        await run_bridge(screen="bogus")
+    assert "bogus" in str(exc_info.value)
 
 
 # -- ruling 8: strategy_params key gate -------------------------------------
 
 
 async def test_unknown_strategy_param_key_rejected():
-    out = await run_bridge(strategy_params={"fast_period": 5, "bogus_key": 1})
-    assert out["status"] == "error"
-    assert "bogus_key" in out["error"]
+    with pytest.raises(InvalidArgument) as exc_info:
+        await run_bridge(strategy_params={"fast_period": 5, "bogus_key": 1})
+    assert "bogus_key" in str(exc_info.value)
 
 
 async def test_valid_strategy_param_keys_pass_through():
