@@ -1,7 +1,7 @@
 # P4e Task A report — providers base.py verbatim port + config FinMind wiring + base tests
 
-Date: 2026-12-15. Contract: `bawan/p4e-porting-contract.md` (§0, §1, §2, §5, §6, §7.4 C1);
-rulings: `bawan/p4e-impl-map.md` (R2, R6, Task A row). HEAD before the task: `f0f1ce0`, tree clean.
+Date: 2026-12-15. Contract: `docs/porting/p4e-porting-contract.md` (§0, §1, §2, §5, §6, §7.4 C1);
+rulings: `docs/porting/p4e-impl-map.md` (R2, R6, Task A row). HEAD before the task: `f0f1ce0`, tree clean.
 
 ## Commits
 
@@ -27,7 +27,7 @@ Reference-vs-port diff — ONLY the two permitted hunks (contract §0.1, §1, §
 $ diff maverick-mcp/maverick/research/providers/base.py bawan-mcp/bawan/research/providers/base.py
 26a27,28
 > # P4e port: verbatim from maverick-mcp/maverick/research/providers/base.py (spec node bawan.research.providers-base).
-> # Import adaptations per bawan/p4e-porting-contract.md §1; all other lines identical.
+> # Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.
 33c35
 < from maverick.research.config import ResearchSettings, get_research_settings
 ---

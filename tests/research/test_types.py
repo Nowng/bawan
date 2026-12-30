@@ -1,6 +1,6 @@
 """Tests for maverick.research.types."""
 # P4a port: verbatim from maverick-mcp/tests/research/test_types.py (support file, no spec node).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from typing import Any
 

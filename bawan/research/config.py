@@ -72,10 +72,10 @@ P4e R7: the service injects providers directly (Anue always; FinMind when
 of selecting a backend. The `search_circuit_breaker_*` knobs are consumed by
 the Anue/FinMind/SearXNG providers via `bawan.platform.http_async` breakers.
 FinMind/Anue are additive TW-news sources (rulings R4/R5); see
-bawan/p4e-porting-contract.md.
+docs/porting/p4e-porting-contract.md.
 """
 # P4a port: verbatim from maverick-mcp/maverick/research/config.py (spec node bawan.research.config).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from functools import lru_cache
 from typing import Literal

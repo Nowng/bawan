@@ -1,6 +1,6 @@
 """Redis expiry must not turn a short quote into a long-lived memory entry."""
 # P3d port: verbatim from maverick-mcp/tests/platform/test_cache_redis_expiry.py (spec node bawan.platform.cache).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 from types import SimpleNamespace
 

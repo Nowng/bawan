@@ -33,7 +33,7 @@ stripped, since `types.py`'s shape is frozen by Task 3 and every other domain's 
 `"status"` the same way).
 """
 # P4a port: verbatim from maverick-mcp/maverick/research/tools.py (spec node bawan.research.tools).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

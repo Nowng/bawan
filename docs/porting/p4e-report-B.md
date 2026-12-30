@@ -1,7 +1,7 @@
 # P4e-B task report — async platform http layer + SearXNG provider (verbatim) + platform/searxng tests
 
-Task: P4e Task B (`bawan/p4e-impl-map.md` Task B row, line ~140). Operational rules:
-`bawan/p4e-porting-contract.md` (§0 fidelity, §1 import tables, §2 header, §5 tests, §6 gates,
+Task: P4e Task B (`docs/porting/p4e-impl-map.md` Task B row, line ~140). Operational rules:
+`docs/porting/p4e-porting-contract.md` (§0 fidelity, §1 import tables, §2 header, §5 tests, §6 gates,
 §7.4 P1). Base HEAD verified before starting: `46fc880`, tree clean. Reference tree
 `maverick-mcp/` treated read-only (read only).
 
@@ -23,7 +23,7 @@ Created:
 - `tests/platform/test_http_async.py` (279L) ← `maverick-mcp/tests/platform/test_http.py`.
 - `tests/platform/test_http_async_recovery.py` (193L) ← `maverick-mcp/tests/platform/test_http_recovery.py`.
 - `tests/research/test_searxng.py` (235L) ← `maverick-mcp/tests/research/test_searxng.py`.
-- `bawan/p4e-report-B.md` (this report).
+- `docs/porting/p4e-report-B.md` (this report).
 
 Modified:
 - `pyproject.toml` — §7.4 P1 (Task-B portion): `httpx>=0.28.1` moved from the `dev` list into main
@@ -44,7 +44,7 @@ Raw diff (reference → port), complete:
 ```
 6a7,8
 > # P4e port: verbatim from maverick-mcp/maverick/platform/http.py (spec node bawan.platform.http-resilience).
-> # Import adaptations per bawan/p4e-porting-contract.md §1; all other lines identical.
+> # Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.
 15c17
 < from maverick.platform.config import HttpSettings, get_platform_settings
 ---
@@ -72,7 +72,7 @@ Raw diff (reference → port), complete:
 ```
 16a17,18
 > # P4e port: verbatim from maverick-mcp/maverick/research/providers/searxng.py (spec node bawan.research.provider-searxng).
-> # Import adaptations per bawan/p4e-porting-contract.md §1; all other lines identical.
+> # Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.
 26,30c28,32
 < from maverick.platform.config import HttpSettings, get_platform_settings
 < from maverick.platform.http import CircuitOpenError, create_client, request_resilient

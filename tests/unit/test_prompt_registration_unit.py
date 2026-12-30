@@ -5,7 +5,7 @@ prompts/ 下每個模組放一個 prompt（唯一的公開函式：名稱＝prom
 依來源開關工具時（tools.show_only_sources）prompt 才會跟著它的工具走。
 """
 # P3d port: verbatim from TWSEMCPServer/tests/unit/test_prompt_registration_unit.py (spec node bawan.prompts.registry).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 import importlib
 import inspect

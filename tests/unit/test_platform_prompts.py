@@ -5,7 +5,7 @@ the module's own private probe alias rather than uninstalling anything (both
 extras ARE installed in this dev environment).
 """
 # P3d port: verbatim from maverick-mcp/tests/server/test_prompts.py (spec node bawan.prompts.workflow-prompts).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 from fastmcp import FastMCP
 

@@ -18,7 +18,7 @@ an environment without the extra).
 """
 # P3a port: verbatim from maverick-mcp/tests/backtesting/test_parser.py
 # (spec node bawan.p3.backtest-strategy).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import json
 

@@ -68,7 +68,7 @@ the pattern this task's brief calls for). The method signature matches
 `WebSearchProvider.search`/`ExaSearchProvider.search` field-for-field.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/agents/state.py (support file, no spec node).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

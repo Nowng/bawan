@@ -1,14 +1,14 @@
 # Closeout follow-up — K-section impl-map (15 never-spec'd TWSE openapi list tools)
 
 Date: 2026-12-15. Design: `bawan/2026-12-15-bawan-integration-ksection-design.md` §2 (user-approved
-m10857). Contract: `bawan/followup-ksection-porting-contract.md` (operational rules — this file
+m10857). Contract: `docs/porting/followup-ksection-porting-contract.md` (operational rules — this file
 carries rulings/rationale; the contract carries tables/specs workers execute against).
 This is the **C** workstream of the closeout follow-up. **Independent of B** (integration gate,
 `bawan/followup-integration-*.md`) — disjoint files, no shared state; may run in parallel or in
 either order. Recommended first (pure-additive, low risk, spec-first).
 
 Provenance: these 15 are `ListToolSpec` table items in the reference TWSE tree that were **never
-spec'd and never ported** — explicitly deferred by P3e ruling R1 (`bawan/p3e-impl-map.md:16-21`:
+spec'd and never ported** — explicitly deferred by P3e ruling R1 (`docs/porting/p3e-impl-map.md:16-21`:
 "只 copy 指定項進新列表、勿 wholesale-copy 原表、勿動 P3E_LIST_TOOLS"). FEATURE-MAP K 節
 (`bawan/FEATURE-MAP.md:151,157-166`) says 「全部保留」/「twsemcp 全部 272 支」; this closes the
 15-tool residual so K-section coverage is complete.
@@ -112,7 +112,7 @@ KF-C1 (15 spec nodes, digest+EARS) ──[human confirm]──┬─> KF-C2 (Gro
 
 ## Worker operating rules (all tasks)
 
-1. Must-reads before touching anything: `bawan/followup-ksection-porting-contract.md` (full), this
+1. Must-reads before touching anything: `docs/porting/followup-ksection-porting-contract.md` (full), this
    file, the reference files being ported (`TWSEMCPServer/tools/trading/market.py`,
    `.../company/basic_info.py`), and the landing files (`bawan/market_data/trading/market.py`,
    `.../company/basic_info.py`).

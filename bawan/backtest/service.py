@@ -42,7 +42,7 @@ Design notes (see the exec plan / task report for full rationale):
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/service.py
 # (spec node bawan.p3.backtest-service).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import asyncio
 from datetime import date

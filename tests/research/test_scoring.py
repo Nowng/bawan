@@ -1,7 +1,7 @@
 """Tests for `maverick.research.providers.scoring`, the relevance helpers shared by
 every search provider."""
 # P4b port: verbatim from maverick-mcp/tests/research/test_scoring.py (spec node bawan.research.scoring).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 # scoring.py imports stdlib only, so this module always collects and runs
 # with no extra installed (no importorskip needed).
 

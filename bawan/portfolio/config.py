@@ -1,7 +1,7 @@
 """Portfolio domain settings. Second layer: imports only types.
 
 Ports `maverick/portfolio/config.py` verbatim (spec node `bawan.portfolio.config`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 from functools import lru_cache

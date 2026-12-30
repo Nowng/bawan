@@ -1,7 +1,7 @@
 # P4e-E2 task report — research test-suite ports + test_init guard release
 
-Date: 2026-12-15. Scope per `bawan/p4e-impl-map.md` row P4e-E2 and the task brief
-(contract `bawan/p4e-porting-contract.md` §5 item 4 port mapping).
+Date: 2026-12-15. Scope per `docs/porting/p4e-impl-map.md` row P4e-E2 and the task brief
+(contract `docs/porting/p4e-porting-contract.md` §5 item 4 port mapping).
 
 Commits (all gates green at each step):
 

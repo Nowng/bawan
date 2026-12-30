@@ -1,6 +1,6 @@
 # follow-up B — IF-B2 報告（第一個 family：TWSE openapi live drift）
 
-日期：2026-12-16　執行：native inline（主會話唯一.writer）　依據：`bawan/2026-12-15-bawan-integration-ksection-design.md` §4、`bawan/followup-integration-impl-map.md` §3 family #1
+日期：2026-12-16　執行：native inline（主會話唯一.writer）　依據：`bawan/2026-12-15-bawan-integration-ksection-design.md` §4、`docs/porting/followup-integration-impl-map.md` §3 family #1
 
 ## 範圍
 

@@ -183,7 +183,7 @@ Exa 維持取消（使用者僅保留 SearXNG）；CMoney SOAP 不做；agent �
 15 支工具（命名 `macro_*`，裁示 m15163；原 m14535 `bawan_twei_` 案已撤，實測 0 撞名）、核心堆疊原樣移植＋fastmcp 註冊改寫。
 全新 DB 重新 sync 等價比對全等（7 源 indicator/obs delta=0、樣本觀測同值、cbc 2024 digest 全等）；
 15/15 live smoke OK；tests/macro 123 支（移植 105＋註冊契約 18）。工具總數 222 → **237**。
-twei repo 凍存歸檔（freeze notice commit 3181699，history 保留）。細節見 `bawan-mcp/bawan/twei-merge-report.md`、
+twei repo 凍存歸檔（freeze notice commit 3181699，history 保留）。細節見 `bawan-mcp/docs/porting/twei-merge-report.md`、
 store 節點 `bawan.macro.twei-merge.*`（9 支 confirmed）與 ledger twei-merge 段。
 
 ---

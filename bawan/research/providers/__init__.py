@@ -12,4 +12,4 @@ importable on a base install with no `research` extra. `exa.py`'s `exa_py`
 import is lazy for the same reason -- see that module's docstring.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/providers/__init__.py (support file, no spec node).
-# Import adaptations per bawan/p4-porting-contract.md §1 (none needed — providers/__init__.py has no imports); all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1 (none needed — providers/__init__.py has no imports); all other lines identical.

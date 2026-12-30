@@ -25,7 +25,7 @@ actual network call:
   attribute in legacy too, so it stays a module constant here.
 """
 # P4e port: verbatim from maverick-mcp/maverick/research/providers/base.py (spec node bawan.research.providers-base).
-# Import adaptations per bawan/p4e-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

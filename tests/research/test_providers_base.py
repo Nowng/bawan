@@ -8,7 +8,7 @@ exa-specific tests (FakeAsyncExa fixtures, result normalization/content
 options, truncation/sorting, `ExaSearchProvider` error/timeout wrapping,
 circuit-breaker behavior, exa_py import guards) were dropped wholesale —
 Exa stays cancelled (impl-map R7/R8) and `ExaSearchProvider` has no bawan
-landing. The dropped-test list is recorded in `bawan/p4e-report-A.md`.
+landing. The dropped-test list is recorded in `docs/porting/p4e-report-A.md`.
 Fully offline: no network access, no real API keys.
 """
 

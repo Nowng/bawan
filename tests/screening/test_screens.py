@@ -8,7 +8,7 @@ randomness.
 """
 # P3c port: verbatim from maverick-mcp/tests/screening/test_screens.py
 # (spec node bawan.screening.screens).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import numpy as np
 import pandas as pd

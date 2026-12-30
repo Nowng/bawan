@@ -1,6 +1,6 @@
 # P4e porting contract — providers ＋ service wiring (base/searxng verbatim; FinMind/Anue authored)
 
-Operational rules for the P4e tasks. Rulings and rationale live in `bawan/p4e-impl-map.md`
+Operational rules for the P4e tasks. Rulings and rationale live in `docs/porting/p4e-impl-map.md`
 (R1–R9) — read it first. Design: `bawan/2026-12-15-bawan-p4e-design.md` (v2). This contract
 supersedes the P4 master contract §7 HOLD for the items listed there.
 
@@ -61,10 +61,10 @@ hunk). Nothing else differs.
 
 - Verbatim port — insert immediately after the module docstring:
   `# P4e port: verbatim from <reference path> (spec node <id>). Import adaptations per`
-  `# bawan/p4e-porting-contract.md §1; all other lines identical.`
+  `# docs/porting/p4e-porting-contract.md §1; all other lines identical.`
 - Adapted port — `# P4e adapted port: from <reference path> (spec node <id>).`
-  `# Wiring hunks per bawan/p4e-porting-contract.md §7.3; all other lines identical.`
-- Authored — `# P4e build: authored against bawan/p4e-porting-contract.md §7.1`
+  `# Wiring hunks per docs/porting/p4e-porting-contract.md §7.3; all other lines identical.`
+- Authored — `# P4e build: authored against docs/porting/p4e-porting-contract.md §7.1`
   `# (spec node bawan.research.provider-finmind).` / `§7.2 … provider-anue).`
 
 ## §3 Spec nodes

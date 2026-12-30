@@ -1,6 +1,6 @@
 """Prompt for dividend investment strategy using TWSE OpenAPI endpoints."""
 # P3d port: verbatim from TWSEMCPServer/prompts/dividend_investment_strategy_prompt.py (spec node bawan.prompts.dividend-strategy).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def dividend_investment_strategy(strategy_type: str = "high_yield", time_horizon: str = "quarterly") -> str:

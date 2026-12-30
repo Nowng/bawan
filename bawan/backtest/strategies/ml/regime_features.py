@@ -7,7 +7,7 @@ method alone was 166 of that class's 510 lines. No behavior changed.
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/strategies/ml/regime_features.py
 # (spec node bawan.p3.backtest-strategy).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import logging
 

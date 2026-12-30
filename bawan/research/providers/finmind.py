@@ -22,7 +22,7 @@ sorts by `(financial_relevance, score)` like SearXNG. This is an additive
 source (FEATURE-MAP 決策 #2): it degrades individually -- a missing token
 or repeated failures disable only this provider, never the others.
 """
-# P4e build: authored against bawan/p4e-porting-contract.md §7.1
+# P4e build: authored against docs/porting/p4e-porting-contract.md §7.1
 # (spec node bawan.research.provider-finmind).
 
 from __future__ import annotations

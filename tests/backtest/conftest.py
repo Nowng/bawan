@@ -21,7 +21,7 @@ tests in the required gate command).
 """
 # P3a port: verbatim from maverick-mcp/tests/backtesting/conftest.py
 # (spec node bawan.p3.backtest-strategy).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 # Justified deviation (B2): dropped reset_market_data_settings import (ref :29) and its two
 # autouse-fixture calls (ref :37, :41); bawan has no market_data settings singleton (R4/R6).
 

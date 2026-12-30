@@ -2,7 +2,7 @@
 # P3c port: verbatim from maverick-mcp/maverick/screening/types.py
 # (P3c prerequisite — no dedicated spec node; motivated by
 # bawan.screening.data / bawan.screening.service).
-# Import adaptations per bawan/p3c-porting-contract.md §1 (none needed —
+# Import adaptations per docs/porting/p3c-porting-contract.md §1 (none needed —
 # types.py has no maverick imports); all other lines identical.
 
 from typing import Literal

@@ -15,7 +15,7 @@ tell the backends apart; SearXNG returns snippets rather than page text, so
 `raw_content` equals `content`.
 """
 # P4e port: verbatim from maverick-mcp/maverick/research/providers/searxng.py (spec node bawan.research.provider-searxng).
-# Import adaptations per bawan/p4e-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

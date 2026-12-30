@@ -6,7 +6,7 @@ them all, so a new prompt needs only its module. Templates are plain text: this 
 nothing else from the server.
 """
 # P3d port: verbatim from TWSEMCPServer/prompts/__init__.py (spec node bawan.prompts.registry).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 import importlib
 import inspect

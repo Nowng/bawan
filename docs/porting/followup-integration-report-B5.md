@@ -1,6 +1,6 @@
 # follow-up B — IF-B5 報告（全 family live regression + 結案）
 
-日期：2026-12-16　執行：native inline（主會話唯一 writer）　依據：`bawan/followup-integration-impl-map.md` §6 驗收
+日期：2026-12-16　執行：native inline（主會話唯一 writer）　依據：`docs/porting/followup-integration-impl-map.md` §6 驗收
 
 ## 範圍
 

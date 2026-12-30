@@ -33,7 +33,7 @@ whether a row was actually deleted rather than blindly reporting success,
 matching this package's own `data.py.delete_position` convention.
 
 Ports `maverick/portfolio/watchlist.py` verbatim (spec node `bawan.portfolio.watchlist`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 from datetime import UTC, datetime

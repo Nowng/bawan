@@ -34,7 +34,7 @@ def _env_float(name: str, default: float) -> float:
 # prerequisite — no dedicated spec node; motivated by bawan.portfolio.service /
 # bawan.platform.server-assembly). Duplicate helpers _clean_env/_env_int/_env_float
 # (reference :11-17, :32-41) skipped — already present verbatim above.
-# Import adaptations per bawan/p3b-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3b-porting-contract.md §1; all other lines identical.
 # Deviation D1: default SQLite filename maverick.db -> bawan.db in _resolve_database_url.
 
 

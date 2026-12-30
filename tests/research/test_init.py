@@ -19,7 +19,7 @@ is gone; Exa is cancelled and SearXNG is keyless), and the extra-tier service
 members resolve for real since P4e E1/E2 ported `bawan.research.service`.
 """
 # P4a port: verbatim from maverick-mcp/tests/research/test_init.py (spec node bawan.research.research-root).
-# Import adaptations per bawan/p4-porting-contract.md §1. P4e-E2 release (contract §5 item 4):
+# Import adaptations per docs/porting/p4-porting-contract.md §1. P4e-E2 release (contract §5 item 4):
 # the stale exa_py / providers.exa / service importorskip guards and the
 # ExaSearchProvider import/assert are gone (Exa cancelled, R7/R8; the service
 # module landed in E1) -- the extra-installed-tier tests now run behind the

@@ -27,7 +27,7 @@ JSON "contains" queries vary too much across backends to push into SQL,
 and `limit` is applied only after the (Python-side) tag filter.
 
 Ports `maverick/portfolio/journal.py` verbatim (spec node `bawan.portfolio.journal`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 from datetime import UTC, datetime

@@ -13,7 +13,7 @@ suites (this module is part of the same `ml/` package split).
 """
 # P3a port: verbatim from maverick-mcp/tests/backtesting/test_ml_ensemble.py
 # (spec node bawan.p3.backtest-strategy).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 from copy import deepcopy
 

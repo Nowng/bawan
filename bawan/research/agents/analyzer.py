@@ -24,7 +24,7 @@ same-shape, strictly-better-performing substitution disclosed here rather
 than left as an unreachable method.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/agents/analyzer.py (spec node bawan.research.analyzer).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

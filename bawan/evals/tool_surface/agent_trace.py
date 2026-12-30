@@ -10,7 +10,7 @@ the trace lists which kinds of session context Claude Code attached instead.
 """
 # P4d port: verbatim from maverick-mcp/evals/tool_surface/agent_trace.py
 # (spec node bawan.evals.agent-trace).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 import argparse
 import json

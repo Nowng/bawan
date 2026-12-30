@@ -8,7 +8,7 @@ origin: explicit
 confidence: 0.9
 title: Anue (cnyes) news search provider (authored, additive)
 sources:
-  - path: bawan/p4e-porting-contract.md
+  - path: docs/porting/p4e-porting-contract.md
     startLine: 219
     endLine: 291
     digest: sha256:0f70f718d5418d930aa4deeea7da1020d2d756465404cc4f591ce4d993b964ca

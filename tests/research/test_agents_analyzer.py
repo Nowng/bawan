@@ -7,7 +7,7 @@ test_agents*.py`, and `langgraph` pulls in `langchain_core` as a
 dependency anyway so the skip condition is equivalent.
 """
 # P4b port: verbatim from maverick-mcp/tests/research/test_agents_analyzer.py (spec node bawan.research.analyzer).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical. The
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical. The
 # reference's module-level pytest.importorskip("langgraph") is preserved verbatim -- the module
 # skips cleanly when the [research] extra is absent (contract §5 offline rule).
 

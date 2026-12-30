@@ -11,7 +11,7 @@ caller already read), this module owns its own DB session scoping directly
 
 Ports `maverick/portfolio/service_watchlist.py` verbatim (spec node
 `bawan.portfolio.service-watchlist`). Import adaptations per
-`bawan/p3b-porting-contract.md` §1; all other lines identical.
+`docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 import asyncio

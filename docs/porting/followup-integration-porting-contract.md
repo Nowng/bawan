@@ -1,6 +1,6 @@
 # follow-up B — Integration gate (live drift tier) — PORTING CONTRACT
 
-Companion to `bawan-mcp/bawan/followup-integration-impl-map.md` (this doc's rulings IF-R1…IF-R7, tasks IF-B1…IF-B5).
+Companion to `bawan-mcp/docs/porting/followup-integration-impl-map.md` (this doc's rulings IF-R1…IF-R7, tasks IF-B1…IF-B5).
 C's contract is the separate `followup-ksection-porting-contract.md`. **B adds NO wagui spec nodes** (see §3).
 
 ---

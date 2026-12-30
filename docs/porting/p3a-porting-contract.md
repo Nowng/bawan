@@ -1,6 +1,6 @@
 # P3a backtest porting contract
 
-Binding rules for every P3a task. Plan of record: `bawan/p3a-impl-map.md` (read it first).
+Binding rules for every P3a task. Plan of record: `docs/porting/p3a-impl-map.md` (read it first).
 Reference root: `/mnt/md0/raid0_home/sensei/works/stock/maverick-mcp/`.
 Target root: `/mnt/md0/raid0_home/sensei/works/stock/bawan-mcp/`.
 
@@ -54,7 +54,7 @@ Every ported file keeps the reference module docstring verbatim, then adds immed
 
 ```python
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/<relpath> (spec node <id>).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 ```
 
 (spec node ids: `bawan.p3.backtest-engine`, `bawan.p3.backtest-tools`, `bawan.p3.backtest-strategy`,

@@ -79,7 +79,7 @@ fires -- single dispatch, verified with a minimal reproduction before
 writing this module.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/agents/graph.py (spec node bawan.research.graph).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

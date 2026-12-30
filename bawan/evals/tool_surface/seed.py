@@ -1,6 +1,6 @@
 # P4d port: verbatim from maverick-mcp/evals/tool_surface/seed.py. Restored 2026-12-23 —
 # missed in the original P4d pass although agent_server.py:47 imports it. Import adaptations
-# per bawan/p4-porting-contract.md §1 (evals table); all other lines identical.
+# per docs/porting/p4-porting-contract.md §1 (evals table); all other lines identical.
 """Build one SQLite database per data state, offline, through maverick's own
 data functions and services. No network access and no model calls.
 

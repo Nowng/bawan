@@ -101,7 +101,7 @@ the LLM prerequisite can actually fail -- it returns a `ResearchError` naming ex
 `service_support.llm_configuration_value_error_problem`.
 """
 # P4e adapted port: from maverick-mcp/maverick/research/service.py (spec node bawan.research.service).
-# Wiring hunks per bawan/p4e-porting-contract.md §7.3; all other lines identical.
+# Wiring hunks per docs/porting/p4e-porting-contract.md §7.3; all other lines identical.
 
 from __future__ import annotations
 

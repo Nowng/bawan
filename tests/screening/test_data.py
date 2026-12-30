@@ -1,7 +1,7 @@
 """Tests for maverick.screening.data."""
 # P3c port: verbatim from maverick-mcp/tests/screening/test_data.py
 # (spec node bawan.screening.data).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import pytest
 from sqlalchemy.orm import sessionmaker

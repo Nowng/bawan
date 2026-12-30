@@ -2,7 +2,7 @@
 # P3c port: verbatim from maverick-mcp/tests/screening/test_config.py
 # (P3c prerequisite — no dedicated spec node; motivated by
 # bawan.screening.data / bawan.screening.service).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import pytest
 

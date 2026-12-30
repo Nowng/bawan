@@ -1,5 +1,5 @@
 # P3d port: verbatim from TWSEMCPServer/prompts/twse_stock_trend_prompt.py (spec node bawan.prompts.stock-trend-analysis).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 def stock_trend_analysis_prompt(stock_symbol: str, period: str) -> str:
     """Prompt for Taiwan stock trend analysis using TWSE OpenAPI endpoints."""
     content = f"""台灣股市趨勢分析指引

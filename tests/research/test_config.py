@@ -1,6 +1,6 @@
 """Tests for maverick.research.config."""
 # P4a port: verbatim from maverick-mcp/tests/research/test_config.py (spec node bawan.research.config).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 import pytest
 from pydantic import ValidationError

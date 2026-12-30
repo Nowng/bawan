@@ -1,6 +1,6 @@
 """Tests for maverick.platform.serde."""
 # P3d port: verbatim from maverick-mcp/tests/platform/test_serde.py (spec node bawan.platform.serde).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 from datetime import UTC, datetime
 from typing import cast

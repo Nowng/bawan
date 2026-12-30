@@ -7,7 +7,7 @@ design rationale (injectable seam, envelope mapping, timeout/configuration error
 module only holds the implementation.
 """
 # P4a port: verbatim from maverick-mcp/maverick/research/service_support.py (spec node bawan.research.service-support).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

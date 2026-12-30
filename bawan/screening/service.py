@@ -1,7 +1,7 @@
 """Screening business logic. Fourth layer: imports data, screens, config, and types."""
 # P3c port: verbatim from maverick-mcp/maverick/screening/service.py
 # (spec node bawan.screening.service).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import asyncio
 from collections.abc import Callable

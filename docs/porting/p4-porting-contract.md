@@ -70,7 +70,7 @@ Verbatim ports — every ported file starts (after docstring) with:
 
 ```python
 # P4 port: verbatim from <reference path> (spec node <id>).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 ```
 
 Reference paths are relative to the repo pair root: `maverick-mcp/maverick/research/<f>.py`,

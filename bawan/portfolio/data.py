@@ -26,7 +26,7 @@ concern (`maverick.platform.db.create_engine_from_settings`), not this
 module's; see its docstring for the policy.
 
 Ports `maverick/portfolio/data.py` verbatim (spec node `bawan.portfolio.data`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 import re

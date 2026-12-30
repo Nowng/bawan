@@ -8,7 +8,7 @@ origin: explicit
 confidence: 0.9
 title: FinMind news search provider (authored, additive)
 sources:
-  - path: bawan/p4e-porting-contract.md
+  - path: docs/porting/p4e-porting-contract.md
     startLine: 124
     endLine: 218
     digest: sha256:6f4a84d0b14fa0b055ed31c91ba446d97199e2957297b0c4ec05b345919a5970

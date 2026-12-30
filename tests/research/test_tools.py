@@ -5,7 +5,7 @@ on a base install. The stubbed service below is a plain duck-typed double -- it 
 extra-independent.
 """
 # P4a port: verbatim from maverick-mcp/tests/research/test_tools.py (spec node bawan.research.tools).
-# Import adaptations per bawan/p4-porting-contract.md §1. Justified deviation: the three
+# Import adaptations per docs/porting/p4-porting-contract.md §1. Justified deviation: the three
 # registration tests monkeypatch tools._research_extra_available to True — the reference relied
 # on the extra being installed in maverick's dev env; bawan P4a declares but does not install it
 # (contract §5 offline rule). All other lines identical.

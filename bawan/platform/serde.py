@@ -5,7 +5,7 @@ msgpack for msgpack-safe values, JSON fallback for everything else) without
 its stats counters. Standalone: no dependency on config or telemetry.
 """
 # P3d port: verbatim from maverick-mcp/maverick/platform/serde.py (spec node bawan.platform.serde).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 import io
 import json

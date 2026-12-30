@@ -7,7 +7,7 @@ proof that `tools.py`'s import graph never touches langgraph/langchain/exa-py, s
 behaves identically on a base install with zero research extras.
 """
 # P4a port: verbatim from maverick-mcp/tests/research/test_tools_availability.py (spec node bawan.research.tools).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 import logging
 

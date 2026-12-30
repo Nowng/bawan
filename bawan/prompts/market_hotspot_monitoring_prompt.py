@@ -1,6 +1,6 @@
 """Prompt for market hotspot monitoring using TWSE OpenAPI endpoints."""
 # P3d port: verbatim from TWSEMCPServer/prompts/market_hotspot_monitoring_prompt.py (spec node bawan.prompts.hotspot-monitoring).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def market_hotspot_monitoring(monitoring_scope: str = "comprehensive", date_filter: str = "today") -> str:

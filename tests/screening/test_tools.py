@@ -1,7 +1,7 @@
 """Tests for maverick.screening.tools."""
 # P3c port: verbatim from maverick-mcp/tests/screening/test_tools.py
 # (spec node bawan.screening.tools).
-# Import adaptations per bawan/p3c-porting-contract.md §1; register tests wrap
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; register tests wrap
 # ToolRegistrar per §5 (P2d precedent); all other lines identical.
 
 from typing import Any

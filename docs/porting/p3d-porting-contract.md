@@ -55,7 +55,7 @@ Every ported file starts (after docstring) with:
 
 ```python
 # P3d port: verbatim from <reference path> (spec node <id>).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 ```
 
 Reference paths: `maverick-mcp/maverick/platform/<f>.py`, `TWSEMCPServer/prompts/<f>.py`,

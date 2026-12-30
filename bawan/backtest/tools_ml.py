@@ -4,7 +4,7 @@ module docstring): `BacktestingService` is referenced only under `TYPE_CHECKING`
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/tools_ml.py
 # (spec node bawan.p3.backtest-tools).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

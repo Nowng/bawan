@@ -24,7 +24,7 @@ the parallel-rtk integration (design `2026-12-22-bawan-rtk-integration-design.md
 """
 # P3a port: verbatim from maverick-mcp/tests/backtesting/test_templates.py
 # (spec node bawan.p3.backtest-strategy).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import numpy as np
 import pandas as pd

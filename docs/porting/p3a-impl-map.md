@@ -5,7 +5,7 @@ modules) plus `maverick-mcp/tests/backtesting/` (5075 LOC, 19 files) into `bawan
 `bawan.backtest` domain, wiring 12 new MCP tools (8 in `tools.py` + 4 in `tools_ml.py`; server
 total 110 → 122 with the `[backtesting]` extra installed). Spec nodes: `bawan.p3.*` (see
 reverse report). Companion
-rules doc: `bawan/p3a-porting-contract.md` — that file is binding; this map is the plan of
+rules doc: `docs/porting/p3a-porting-contract.md` — that file is binding; this map is the plan of
 record.
 
 Reference tree: `/mnt/md0/raid0_home/sensei/works/stock/maverick-mcp/`
@@ -175,6 +175,6 @@ Waves A→B→(C ∥ D)→E→F. C and D are independent (C never imports ml; D 
 
 ## Trace
 
-Per-module reference→target rows live in `bawan/p3a-porting-contract.md` §6. Ledger rows for
+Per-module reference→target rows live in `docs/porting/p3a-porting-contract.md` §6. Ledger rows for
 P3a Tasks A–F are appended to `bawan/2026-12-14-bawan-p3-ledger.md` (new ledger; mirror the
 row style of `bawan/2026-12-12-bawan-p2-ledger.md`).

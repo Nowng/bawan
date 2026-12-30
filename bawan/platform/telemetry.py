@@ -8,7 +8,7 @@ cross-call tracing. Defaults to stderr so the stdio MCP transport's stdout
 # P3b port: verbatim from maverick-mcp/maverick/platform/telemetry.py
 # (P3b R1/R3 prerequisite — no dedicated spec node; motivated by
 # bawan.portfolio.service / bawan.platform.server-assembly).
-# Import adaptations per bawan/p3b-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3b-porting-contract.md §1; all other lines identical.
 
 import json
 import logging

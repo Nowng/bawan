@@ -22,7 +22,7 @@ regime detection.
 Watchlist methods are inherited from `service_watchlist.py` (same-layer sibling).
 
 Ports `maverick/portfolio/service.py` verbatim (spec node `bawan.portfolio.service`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 import asyncio

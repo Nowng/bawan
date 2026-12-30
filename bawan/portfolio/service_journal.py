@@ -30,7 +30,7 @@ legacy's read-all-then-aggregate approach -- correct at personal-use scale.
 
 Ports `maverick/portfolio/service_journal.py` verbatim (spec node
 `bawan.portfolio.service-journal`). Import adaptations per
-`bawan/p3b-porting-contract.md` §1; all other lines identical.
+`docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 import asyncio

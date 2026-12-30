@@ -27,7 +27,7 @@ rather than inventing a schema the legacy code does not enforce -- each is
 called out at the field.
 """
 # P4a port: verbatim from maverick-mcp/maverick/research/types.py (support file, no spec node).
-# Import adaptations per bawan/p4-porting-contract.md §1 (none needed — types.py has no
+# Import adaptations per docs/porting/p4-porting-contract.md §1 (none needed — types.py has no
 # maverick imports); all other lines identical.
 
 from typing import Any, Literal

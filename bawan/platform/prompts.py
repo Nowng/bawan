@@ -2,7 +2,7 @@
 # P3d port: verbatim from maverick-mcp/maverick/server/prompts.py (spec node bawan.prompts.workflow-prompts);
 # placement adaptation per impl-map R2b: lives in bawan/platform/, NOT the prompts package
 # (discover_prompt_modules + prompt_of would break on a multi-function module).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 from fastmcp import FastMCP
 

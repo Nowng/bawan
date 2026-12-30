@@ -3,7 +3,7 @@
 Ports `maverick/market_data/types.py` :26-32/:69-99 verbatim -- exactly the five
 classes the portfolio seam consumes (P3b R1/R3 prerequisite — no dedicated spec
 node; motivated by bawan.portfolio.service / bawan.platform.server-assembly).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 
 Phase 1b adds the price-history snapshot types (`PRICE_COLUMNS`, `HistoryState`,
 `HistoryRefresh`) ported from `maverick/market_data/types.py` :12-32 -- consumed

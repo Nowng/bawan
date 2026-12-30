@@ -1,6 +1,6 @@
 """Prompt for TAIFEX futures/options derivatives analysis."""
 # P3d port: verbatim from TWSEMCPServer/prompts/taifex_derivatives_prompt.py (spec node bawan.prompts.taifex-derivatives).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def taifex_derivatives(scope: str = "comprehensive") -> str:

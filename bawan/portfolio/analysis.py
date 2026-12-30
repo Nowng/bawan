@@ -29,7 +29,7 @@ here rather than at each call site:
   purpose.
 
 Ports `maverick/portfolio/analysis.py` verbatim (spec node `bawan.portfolio.analysis`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 import asyncio

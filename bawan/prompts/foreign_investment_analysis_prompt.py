@@ -1,6 +1,6 @@
 """Prompt for foreign investment analysis using TWSE OpenAPI endpoints."""
 # P3d port: verbatim from TWSEMCPServer/prompts/foreign_investment_analysis_prompt.py (spec node bawan.prompts.foreign-investment-analysis).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def foreign_investment_analysis(analysis_type: str = "overview", industry: str = "", stock_symbol: str = "") -> str:

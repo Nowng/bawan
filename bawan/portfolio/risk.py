@@ -24,7 +24,7 @@ bucket is skipped by concentration alerts because missing classifications
 are not evidence of actual sector concentration.
 
 Ports `maverick/portfolio/risk.py` verbatim (spec node `bawan.portfolio.risk`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 import math

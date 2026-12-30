@@ -1,7 +1,7 @@
 """Persistent screening results storage. Third layer: imports config and types."""
 # P3c port: verbatim from maverick-mcp/maverick/screening/data.py
 # (spec node bawan.screening.data).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 from datetime import date
 

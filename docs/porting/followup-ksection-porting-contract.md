@@ -1,7 +1,7 @@
 # Closeout follow-up — K-section porting contract (15 TWSE openapi list tools)
 
 Operational contract for the **C** workstream. Rulings/rationale/anchors live in
-`bawan/followup-ksection-impl-map.md` (read it first, in full). Design:
+`docs/porting/followup-ksection-impl-map.md` (read it first, in full). Design:
 `bawan/2026-12-15-bawan-integration-ksection-design.md` §2 (approved m10857/m10874).
 
 Reference tree (READ-ONLY oracle — never edit): `/mnt/md0/raid0_home/sensei/works/stock/TWSEMCPServer/`

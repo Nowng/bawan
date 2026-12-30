@@ -1,7 +1,7 @@
 # P4e impl-map — providers（base/searxng verbatim＋FinMind/Anue authored）＋ service wiring
 
 Date: 2026-12-15. Design: `bawan/2026-12-15-bawan-p4e-design.md` (v2, amended per user
-ruling m09877/m09932). Contract: `bawan/p4e-porting-contract.md` (operational rules — this
+ruling m09877/m09932). Contract: `docs/porting/p4e-porting-contract.md` (operational rules — this
 file carries rulings/rationale; the contract carries tables/specs workers execute against).
 Supersedes the P4 master contract §7 HOLD for the items listed in R2–R9.
 
@@ -156,7 +156,7 @@ check). `test_init.py` → **E1/E2** per R8.
 
 ## Worker operating rules (all tasks)
 
-1. Must-reads before touching anything: `bawan/p4e-porting-contract.md` (full), this file,
+1. Must-reads before touching anything: `docs/porting/p4e-porting-contract.md` (full), this file,
    the task's §7/spec section, and the reference files being ported.
 2. FORBIDDEN: `compress`, `decompress`, `search_context` (session-killers). Read files
    directly with read/grep/sed.

@@ -6,7 +6,7 @@ verbatim from the legacy Exa provider. `ExaSearchProvider` keeps thin method
 wrappers around these functions so its callers and tests are unchanged.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/providers/scoring.py (spec node bawan.research.scoring).
-# Import adaptations per bawan/p4-porting-contract.md §1 (none needed — scoring.py imports stdlib only); all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1 (none needed — scoring.py imports stdlib only); all other lines identical.
 
 from __future__ import annotations
 

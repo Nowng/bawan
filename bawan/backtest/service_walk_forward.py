@@ -6,7 +6,7 @@ call `self._run`/`self._fetch_frame`/`self._settings`, defined on `BacktestingSe
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/service_walk_forward.py
 # (spec node bawan.p3.backtest-service).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any

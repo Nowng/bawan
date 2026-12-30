@@ -17,7 +17,7 @@ functions from this module; this module needs nothing back from
 
 Ports `maverick/portfolio/tools_journal.py` verbatim (spec node
 `bawan.portfolio.tools-journal`). Import adaptations per
-`bawan/p3b-porting-contract.md` §1; all other lines identical.
+`docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 from datetime import datetime

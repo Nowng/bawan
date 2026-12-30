@@ -2,7 +2,7 @@
 
 Ports `maverick/portfolio/types.py` verbatim (P3b R1/R3 prerequisite — no dedicated
 spec node; motivated by bawan.portfolio.service / bawan.platform.server-assembly).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 from decimal import Decimal

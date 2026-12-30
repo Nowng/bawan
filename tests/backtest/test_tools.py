@@ -3,7 +3,7 @@ imports vectorbt/sklearn (see its module docstring), so this file collects and r
 on a base install."""
 # P3a port: verbatim from maverick-mcp/tests/backtesting/test_tools.py
 # (spec node bawan.p3.backtest-tools).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 from typing import Any
 

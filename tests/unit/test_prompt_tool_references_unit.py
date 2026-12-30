@@ -4,7 +4,7 @@ prompt 模板以 `get_xxx(...)` 的字面文字指示模型呼叫哪些工具。
 prompt 不會報錯，只會讓模型去找一個不存在的工具、或傳一個會被拒絕的參數，所以用這個測試把兩邊綁在一起。
 """
 # P3d port: verbatim from TWSEMCPServer/tests/unit/test_prompt_tool_references_unit.py (spec node bawan.prompts.registry).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 import inspect
 import re

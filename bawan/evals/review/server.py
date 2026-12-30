@@ -11,7 +11,7 @@ agent's DRAFT failure-mode taxonomy, which the app only displays.
 """
 # P4d port: verbatim from maverick-mcp/evals/review/server.py
 # (spec node bawan.evals.review-server).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

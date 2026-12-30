@@ -31,7 +31,7 @@ live Exa and LLM calls. Tests that need a variable set it themselves through
 # P4b port: verbatim from maverick-mcp/tests/research/conftest.py
 # (P4b prerequisite — no dedicated spec node; supports the
 # bawan.research.agents / bawan.research.scoring tests). Import adaptations
-# per bawan/p4-porting-contract.md §1; all other lines identical except the
+# per docs/porting/p4-porting-contract.md §1; all other lines identical except the
 # Justified deviation below.
 # Justified deviation (P3a B2 / P3b D3 / P3c precedent): dropped the
 # reset_market_data_settings import (ref :33) and its two fixture calls

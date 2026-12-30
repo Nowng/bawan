@@ -5,7 +5,7 @@ circuit-breaking, and rate-limiting behavior. Consumes `HttpSettings` from
 `maverick.platform.config`.
 """
 # P4e port: verbatim from maverick-mcp/maverick/platform/http.py (spec node bawan.platform.http-resilience).
-# Import adaptations per bawan/p4e-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.
 
 import asyncio
 import time

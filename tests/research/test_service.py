@@ -15,11 +15,11 @@ P4e-E2 adapted port of `maverick-mcp/tests/research/test_service.py`: the
 reference's Exa cases are replaced with provider-injection cases matching
 bawan's `_build_default_agent` (P4e R7: Anue always injected, FinMind only with
 `FINMIND_API_TOKEN`, SearXNG only with `SEARXNG_BASE_URL`; `search_backend` is
-inert). Per-test fidelity notes live in `bawan/p4e-report-E2.md`.
+inert). Per-test fidelity notes live in `docs/porting/p4e-report-E2.md`.
 """
 # P4e-E2 adapted port: from maverick-mcp/tests/research/test_service.py. Exa cases
-# replaced with provider-injection cases per bawan/p4e-porting-contract.md §5 item 4
-# (impl-map P4e-E2 row); fidelity notes in bawan/p4e-report-E2.md.
+# replaced with provider-injection cases per docs/porting/p4e-porting-contract.md §5 item 4
+# (impl-map P4e-E2 row); fidelity notes in docs/porting/p4e-report-E2.md.
 
 from __future__ import annotations
 

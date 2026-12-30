@@ -1,6 +1,6 @@
 """Prompt for a pre-trade risk scan (disposal/warning/day-trading-restriction stocks)."""
 # P3d port: verbatim from TWSEMCPServer/prompts/pre_trade_risk_scan_prompt.py (spec node bawan.prompts.pre-trade-risk-scan).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def pre_trade_risk_scan(market: str = "twse", stock_symbol: str = "") -> str:

@@ -14,7 +14,7 @@ keys (`keywords`, `sources`, `risk_focus`, `time_horizon`) are read by
 the graph and analyzer modules.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/agents/constants.py (support file, no spec node).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from typing import TypedDict
 

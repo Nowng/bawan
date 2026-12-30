@@ -1,7 +1,7 @@
 """MCP tool registrations for screening. Top layer: imports service and below."""
 # P3c port: verbatim from maverick-mcp/maverick/screening/tools.py
 # (spec node bawan.screening.tools).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import json
 from typing import TYPE_CHECKING, Any, cast

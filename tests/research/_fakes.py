@@ -23,7 +23,7 @@ already-constructed clients via constructor injection).
 # P4b port: verbatim from maverick-mcp/tests/research/_fakes.py
 # (P4b prerequisite — no dedicated spec node; supports the
 # bawan.research.agents tests).
-# Import adaptations per bawan/p4-porting-contract.md §1 (none needed —
+# Import adaptations per docs/porting/p4-porting-contract.md §1 (none needed —
 # _fakes.py has no maverick imports); all other lines identical.
 
 from __future__ import annotations

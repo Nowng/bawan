@@ -10,7 +10,7 @@ cache needs the same per-test reset as screening's own.
 # P3c port: verbatim from maverick-mcp/tests/screening/conftest.py
 # (P3c prerequisite — no dedicated spec node; supports the
 # bawan.screening.data / bawan.screening.screens tests).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 # Justified deviation (P3a B2 / P3b D3 precedent): dropped the
 # reset_market_data_settings import (ref :13) and its two fixture calls
 # (ref :22, :26); bawan has no market_data settings singleton.

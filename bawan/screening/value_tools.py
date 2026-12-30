@@ -5,7 +5,7 @@ Both reply with text and with the same data as structured content (``ScreenerRes
 ``PeerComparison``; see toolkit/structured.py)."""
 # P3c port: verbatim from TWSEMCPServer/tools/analytics/screening.py
 # (spec nodes bawan.screening.value-screener / bawan.screening.value-api).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 from dataclasses import dataclass
 from datetime import date, datetime

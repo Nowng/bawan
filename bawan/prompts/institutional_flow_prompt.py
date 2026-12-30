@@ -1,6 +1,6 @@
 """Prompt for three-major-institutional-investors (三大法人) flow analysis."""
 # P3d port: verbatim from TWSEMCPServer/prompts/institutional_flow_prompt.py (spec node bawan.prompts.institutional-flow).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def institutional_flow(target: str = "market", stock_symbol: str = "") -> str:

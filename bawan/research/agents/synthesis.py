@@ -51,7 +51,7 @@ validated-source set) is kept as the report's sentiment of record rather
 than invent a blending formula the legacy code never had.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/agents/synthesis.py (spec node bawan.research.synthesis).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

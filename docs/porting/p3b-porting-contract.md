@@ -1,6 +1,6 @@
 # P3b Porting Contract — Portfolio Domain (Wave A–D)
 
-Companion to `bawan/p3b-impl-map.md` (R1–R9 rulings). Reference repo: `/mnt/md0/raid0_home/sensei/works/stock/maverick-mcp`.
+Companion to `docs/porting/p3b-impl-map.md` (R1–R9 rulings). Reference repo: `/mnt/md0/raid0_home/sensei/works/stock/maverick-mcp`.
 Spec nodes (all `confirmed` in the wagui store): `bawan.portfolio.{types-free set: analysis, config, data, journal, ledger, risk, service, service-journal, service-risk, service-watchlist, tools, tools-journal, watchlist}`.
 
 **Fidelity rule (P2d/P3a standard):** every ported file is verbatim from its reference file. The non-import diff vs reference must be **EMPTY** except for the adaptations listed in §1, §2, §3. No behavior edits, no docstring edits, no signature changes. Per-file fidelity diffs go in the worker's report.
@@ -137,7 +137,7 @@ Implementation rulings:
 """...
 
 Ports `maverick/portfolio/<file>.py` verbatim (spec node `bawan.portfolio.<node>`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 ```
 

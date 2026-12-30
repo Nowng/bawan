@@ -3,8 +3,8 @@
 Date: 2026-12-15  Upstream: `bawan/2026-12-15-bawan-integration-ksection-design.md` §1 (B),
 `bawan/2026-12-15-bawan-final-closeout-report.md` §6 residual-B,
 `bawan/2026-12-12-bawan-implementation-design.md:22,:76` (integration gate = "另一道門、可選").
-Companion contract: `bawan-mcp/bawan/followup-ksection-porting-contract.md` is **C's**; B's contract is
-`bawan-mcp/bawan/followup-integration-porting-contract.md` (this doc's sibling).
+Companion contract: `bawan-mcp/docs/porting/followup-ksection-porting-contract.md` is **C's**; B's contract is
+`bawan-mcp/docs/porting/followup-integration-porting-contract.md` (this doc's sibling).
 
 ---
 

@@ -7,7 +7,7 @@ parser) on top of this same ABC; that work is out of scope here.
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/strategies/base.py
 # (spec node bawan.p3.backtest-strategy).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 from abc import ABC, abstractmethod
 from typing import Any

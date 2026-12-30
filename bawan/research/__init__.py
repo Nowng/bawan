@@ -29,7 +29,7 @@ Tool surface: 3 curated tools (`research_run_comprehensive`,
 the phase's tool-collapse rationale (9 legacy tools -> 3).
 """
 # P4a port: verbatim from maverick-mcp/maverick/research/__init__.py (spec node bawan.research.research-root).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical except the
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical except the
 # R3 register_tools shim at the file end (impl-map R3 — the only new code in the package).
 
 from __future__ import annotations

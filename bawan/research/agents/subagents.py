@@ -44,7 +44,7 @@ fidelity, is not wired into `_route_specialized_analysis`'s routing table
 regression.
 """
 # P4b port: verbatim from maverick-mcp/maverick/research/agents/subagents.py (spec node bawan.research.subagents).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 from __future__ import annotations
 

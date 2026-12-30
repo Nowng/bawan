@@ -9,7 +9,7 @@ position/price reads and passes the results in here, so `risk.py` stays pure
 either way.
 
 Ports `maverick/portfolio/service_risk.py` verbatim (spec node `bawan.portfolio.service-risk`).
-Import adaptations per `bawan/p3b-porting-contract.md` §1; all other lines identical.
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
 """
 
 from datetime import date, timedelta

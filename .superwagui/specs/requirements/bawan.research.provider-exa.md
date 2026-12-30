@@ -8,17 +8,17 @@ origin: explicit
 confidence: 0.85
 title: Exa Search Provider
 sources:
-  - path: bawan/p4-porting-contract.md
+  - path: docs/porting/p4-porting-contract.md
     startLine: 22
     endLine: 23
     digest: sha256:c43c33df04f09c8d014a69ee9b03d14e0f61ba72fe3c6f45d9d06e626747c4c4
     certainty: static
-  - path: bawan/p4-porting-contract.md
+  - path: docs/porting/p4-porting-contract.md
     startLine: 34
     endLine: 38
     digest: sha256:905c69b687f20e7aa8012ee7c0822e204f208d7c53e6448a4fc64513bd239327
     certainty: static
-  - path: bawan/p4-porting-contract.md
+  - path: docs/porting/p4-porting-contract.md
     startLine: 115
     endLine: 120
     digest: sha256:0e9c4176296dd16f84f16878184ad67f7f53ebd2b56b206ee924a8337fa4825c

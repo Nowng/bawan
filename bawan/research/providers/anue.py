@@ -24,7 +24,7 @@ provider shape; `raw_content` equals the unescaped truncated `content`
 (cnyes returns no raw HTML). This is an additive source: repeated failures
 disable only this provider, never the others.
 """
-# P4e build: authored against bawan/p4e-porting-contract.md §7.2
+# P4e build: authored against docs/porting/p4e-porting-contract.md §7.2
 # (spec node bawan.research.provider-anue).
 
 from __future__ import annotations

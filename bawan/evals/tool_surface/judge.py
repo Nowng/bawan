@@ -13,7 +13,7 @@ pass `--run` to pick runs when a case file was run more than once.
 """
 # P4d port: verbatim from maverick-mcp/evals/tool_surface/judge.py
 # (spec node bawan.evals.judge).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 import argparse
 import json

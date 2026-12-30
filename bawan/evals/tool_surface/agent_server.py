@@ -9,7 +9,7 @@ is outside the repository, so it never loads the repository's `.env`.
 """
 # P4d port: verbatim from maverick-mcp/evals/tool_surface/agent_server.py
 # (spec node bawan.evals.agent-server).
-# Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p4-porting-contract.md §1; all other lines identical.
 
 import json
 import os

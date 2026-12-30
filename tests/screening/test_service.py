@@ -7,7 +7,7 @@ qualifying counts below are known ground truth, not guesses.
 """
 # P3c port: verbatim from maverick-mcp/tests/screening/test_service.py
 # (spec node bawan.screening.service).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import threading
 from datetime import date

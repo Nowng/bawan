@@ -35,7 +35,7 @@ variant to construct from an empty input.
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/analysis.py
 # (spec node bawan.p3.backtest-analysis).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import numpy as np
 

@@ -5,7 +5,7 @@ identically on a base install and under the `[backtesting]` extra.
 """
 # P3a port: verbatim from maverick-mcp/tests/backtesting/test_optimization.py
 # (spec node bawan.p3.backtest-optimization).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import numpy as np
 import pytest

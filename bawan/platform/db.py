@@ -23,7 +23,7 @@ this policy has not audited).
 # P3b port: verbatim from maverick-mcp/maverick/platform/db.py
 # (P3b R1/R3 prerequisite — no dedicated spec node; motivated by
 # bawan.portfolio.service / bawan.platform.server-assembly).
-# Import adaptations per bawan/p3b-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3b-porting-contract.md §1; all other lines identical.
 # Deviation (2026-12-23 integration round): added _warn_sqlite_uri_params guard —
 # warns when SQLite URI-only params (mode/cache/vfs/immutable/nolock/psow) are set
 # without uri=true, which pysqlite would otherwise silently ignore.

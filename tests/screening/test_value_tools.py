@@ -1,7 +1,7 @@
 """services/market_snapshot.py 與 tools/analytics/screening.py 的單元測試（不打網路）。"""
 # P3c port: adapted from TWSEMCPServer/tests/unit/test_screening_unit.py
 # (spec nodes bawan.screening.value-screener / bawan.screening.value-api).
-# Import adaptations per bawan/p3c-porting-contract.md §1; the offline client (OfflineClient)
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; the offline client (OfflineClient)
 # and the registration helper (register_module_tools/_CapturingMCP) are local ports of
 # TWSEMCPServer/tests/offline.py and tests/helpers.py per §5/R9 (bawan has neither module);
 # the tool module is renamed screening -> value_tools; all test semantics/assertions verbatim.

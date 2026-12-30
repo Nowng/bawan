@@ -7,7 +7,7 @@ round-trip. Keys are versioned internally with the settings version prefix
 so a config bump invalidates old entries without a manual flush.
 """
 # P3d port: verbatim from maverick-mcp/maverick/platform/cache.py (spec node bawan.platform.cache).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 import asyncio
 import fnmatch

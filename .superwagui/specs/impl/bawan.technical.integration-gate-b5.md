@@ -8,10 +8,10 @@ origin: explicit
 confidence: 1
 title: Follow-up B integration gate — IF-B1..B5 closure record
 sources:
-  - path: bawan/followup-integration-report-B5.md
+  - path: docs/porting/followup-integration-report-B5.md
     startLine: 1
     endLine: 89
-    digest: sha256:98dea8e669081e100b496de353b2822c4d91da36cf4111c8fb5ffcda8fd1b691
+    digest: sha256:6123fe4c5a7f36f2999b3421597554d447acce1bbe003bbd3123442fee074556
     certainty: static
 edges: []
 review:

@@ -1,6 +1,6 @@
 """Prompt for a company fundamental (financial statement) health check."""
 # P3d port: verbatim from TWSEMCPServer/prompts/company_fundamental_healthcheck_prompt.py (spec node bawan.prompts.fundamental-healthcheck).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def company_fundamental_healthcheck(stock_symbol: str, depth: str = "standard") -> str:

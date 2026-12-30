@@ -15,7 +15,7 @@ reimplementing SMA-crossover math a third time -- numerically equivalent to lega
 """
 # P3a port: verbatim from maverick-mcp/maverick/backtesting/service_ml.py
 # (spec node bawan.p3.backtest-service).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 from datetime import date
 from typing import TYPE_CHECKING, Any

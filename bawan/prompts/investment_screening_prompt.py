@@ -1,6 +1,6 @@
 """Prompt for investment screening using TWSE OpenAPI endpoints."""
 # P3d port: verbatim from TWSEMCPServer/prompts/investment_screening_prompt.py (spec node bawan.prompts.investment-screening).
-# Import adaptations per bawan/p3d-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3d-porting-contract.md §1; all other lines identical.
 
 
 def investment_screening(screening_criteria: str = "comprehensive", risk_level: str = "moderate") -> str:

@@ -5,7 +5,7 @@ strategy imports), so this whole module is guarded.
 """
 # P3a port: verbatim from maverick-mcp/tests/backtesting/test_service.py
 # (spec node bawan.p3.backtest-service).
-# Import adaptations per bawan/p3a-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
 import asyncio
 import json

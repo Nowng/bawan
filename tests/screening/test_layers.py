@@ -2,7 +2,7 @@
 # P3c port: verbatim from maverick-mcp/tests/screening/test_layers.py
 # (P3c prerequisite — no dedicated spec node; enforces the impl-map R6 layer
 # contracts, which land in this task).
-# Import adaptations per bawan/p3c-porting-contract.md §1; all other lines identical.
+# Import adaptations per docs/porting/p3c-porting-contract.md §1; all other lines identical.
 
 import shutil
 import subprocess
