@@ -70,6 +70,9 @@ from bawan.research.types import (
 )
 
 if TYPE_CHECKING:
+    from bawan.platform.api_client import TWSEAPIClient
+    from bawan.platform.registry import ToolRegistrar
+
     # Extra-only members -- resolved lazily by __getattr__ below at runtime so
     # importing this package never touches langchain/langgraph.
     from bawan.research.agents.analyzer import ContentAnalyzer
@@ -152,13 +155,13 @@ __all__ = [
 ]
 
 
-def register_tools(mcp, client=None):
+def register_tools(registrar: ToolRegistrar, client: TWSEAPIClient | None = None) -> None:
     """R3 discovery shim (impl-map R3): bawan's registry fails fast unless every tool-domain
     package exposes ``register_tools(mcp, client)`` (registry.py:207). Research never uses
     ``client`` -- this forwards straight to ``tools.register``, which registers the 3
     ``research_*`` tools when the ``[research]`` extra is present, and zero tools (with one
     clear warning) when absent."""
-    tools.register(mcp)
+    tools.register(registrar)
     # P4e R8: wire the real service when the extra is present (mirrors maverick
     # assembly.py:88-92); base installs keep the no-service fallback where the
     # tools raise one clear RuntimeError per call.

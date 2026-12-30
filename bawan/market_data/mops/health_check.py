@@ -118,7 +118,7 @@ def _dividend_cash_by_year(client: TWSEAPIClient, code: str, years: int = 6) -> 
             "lastYear": str(this_year),
             "queryType": "2",
         })
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001 - 股利缺料回空 dict，不拖垮整體評分
         return {}
     if not result:
         return {}
@@ -148,7 +148,7 @@ def _independent_director_ratio(client: TWSEAPIClient, code: str) -> float | Non
     """最近一期董監事名單：獨立董事席次／總席次；拿不到→None。"""
     try:
         holdings = board_holdings(client, code)
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001 - 董監名單缺料回 None，不拖垮整體評分
         return None
     if holdings is None or not holdings.holdings:
         return None
@@ -230,7 +230,7 @@ def build_health_check(client: TWSEAPIClient, code: str, today: dt.date | None =
         roc_year = recent5[-1]
         try:
             annual = financial_statement(client, "income", code, roc_year, 4)
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001 - 單期財報缺料不拖垮整體
             annual = None
         eps_annual = _amount(annual, _EPS, _is_amount_col) if annual else None
     facts["payout_ratio"] = _pct(by_year.get(recent5[-1]) if recent5 else None, eps_annual)
@@ -273,5 +273,5 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
         """
         try:
             return build_health_check(_client, symbol)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001 - 工具契約：任何失敗都轉 {"status":"error"}
             return {"status": "error", "error": str(exc)}

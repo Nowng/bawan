@@ -14,9 +14,11 @@ from collections.abc import Mapping
 from datetime import date
 from typing import Any
 
+import mcp_types as mt
 import pydantic
 from fastmcp.exceptions import ToolError, ValidationError
-from fastmcp.server.middleware import Middleware, MiddlewareContext
+from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
+from fastmcp.tools.base import ToolResult
 
 # Replies keep the sources' ROC (民國) dates — 115/09/30, 115年09月30日, 1150930 — so a client that passes
 # one back as a date parameter gets the Gregorian value it meant, worked out.
@@ -88,7 +90,11 @@ def describe(error: Mapping[str, Any]) -> str:
 class ArgumentErrorsInChinese(Middleware):
     """Re-raise FastMCP's argument-validation error as a ToolError worded in Chinese."""
 
-    async def on_call_tool(self, context: MiddlewareContext, call_next):
+    async def on_call_tool(
+        self,
+        context: MiddlewareContext[mt.CallToolRequestParams],
+        call_next: CallNext[mt.CallToolRequestParams, ToolResult],
+    ) -> ToolResult:
         try:
             return await call_next(context)
         except ValidationError as e:

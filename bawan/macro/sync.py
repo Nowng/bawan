@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -107,7 +108,9 @@ def _decode(payload: bytes | str) -> str:
 
 # ---------------------------------------------------------------- store ----
 
-def store_series(conn, source: str, series_list: list[Series], *, lenient: bool = False) -> int:
+def store_series(
+    conn: sqlite3.Connection, source: str, series_list: list[Series], *, lenient: bool = False
+) -> int:
     """Persist parsed series; returns obs row count."""
     rows = 0
     for s in series_list:
@@ -132,7 +135,9 @@ def store_series(conn, source: str, series_list: list[Series], *, lenient: bool 
 
 # --------------------------------------------------------------- parse ----
 
-def sync_payloads(conn, source: str, items: list[tuple[str, bytes | str]]) -> dict:
+def sync_payloads(
+    conn: sqlite3.Connection, source: str, items: list[tuple[str, bytes | str]]
+) -> dict:
     """Parse + store a batch of fetched payloads. items = [(key, payload)].
 
     CBC datasets are isolated per-dataset: one bad dataset is recorded in the
@@ -210,7 +215,7 @@ def fetch_source(source: str) -> list[tuple[str, bytes]]:
 
 # ----------------------------------------------------------------- run ----
 
-def sync_source(conn, source: str) -> dict:
+def sync_source(conn: sqlite3.Connection, source: str) -> dict:
     """Fetch + parse + store one source; records a sync_log row. Never raises
     for source-level failures (per-source isolation); returns a report dict."""
     started = datetime.now(UTC).isoformat(timespec="seconds")
@@ -237,7 +242,7 @@ def sync_source(conn, source: str) -> dict:
     return {"source": source, "status": status, "rows": rows, "message": message}
 
 
-def sync_all(conn, sources: list[str] | None = None) -> list[dict]:
+def sync_all(conn: sqlite3.Connection, sources: list[str] | None = None) -> list[dict]:
     reports = []
     for source in sources or SOURCES:
         reports.append(sync_source(conn, source))

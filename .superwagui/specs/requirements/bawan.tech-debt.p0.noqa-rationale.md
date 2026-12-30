@@ -11,12 +11,12 @@ sources:
   - path: bawan/market_data/mops/health_check.py
     startLine: 110
     endLine: 144
-    digest: sha256:f3aeda18901c40811b510d74b4533a2569e6a011742b964ca7429dfed16d1300
+    digest: sha256:d2ec18eb0df12cba9c349dd8cecef364372c56a281f7edd48a4823f0eb06fb31
     certainty: static
   - path: bawan/market_data/mops/health_check.py
     startLine: 147
     endLine: 157
-    digest: sha256:3791c154107dffb309afd85590e69c7a5b8cee98311c1a32a922b6f85594659a
+    digest: sha256:d2ec18eb0df12cba9c349dd8cecef364372c56a281f7edd48a4823f0eb06fb31
     certainty: static
 edges: []
 review:
