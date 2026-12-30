@@ -20,8 +20,10 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import httpx
 
@@ -136,14 +138,14 @@ def store_series(
 # --------------------------------------------------------------- parse ----
 
 def sync_payloads(
-    conn: sqlite3.Connection, source: str, items: list[tuple[str, bytes | str]]
+    conn: sqlite3.Connection, source: str, items: Sequence[tuple[str, bytes | str]]
 ) -> dict:
     """Parse + store a batch of fetched payloads. items = [(key, payload)].
 
     CBC datasets are isolated per-dataset: one bad dataset is recorded in the
     returned 'errors' list without aborting the other 199.
     """
-    result = {"rows": 0, "errors": []}
+    result: dict[str, Any] = {"rows": 0, "errors": []}
     for key, payload in items:
         try:
             if source == "cbc":

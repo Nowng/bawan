@@ -23,6 +23,7 @@ manager; the registered closures keep their twei-verbatim signatures/docstrings
 from __future__ import annotations
 
 from pathlib import Path
+from typing import cast
 
 from fastmcp import FastMCP
 
@@ -75,7 +76,11 @@ def _macro_get_series(
         ind = queries.get_indicator(conn, source, code)
         if ind is None:
             return []
-        dim_tuple = tuple((dims or {}).get(d) for d in ("Table1", "Table2", "Table3", "Table4"))
+        # the literal has exactly 4 table names, so this is a fixed 4-tuple
+        dim_tuple = cast(
+            "tuple[str | None, str | None, str | None, str | None]",
+            tuple((dims or {}).get(d) for d in ("Table1", "Table2", "Table3", "Table4")),
+        )
         if dims and not any(v is not None for v in dim_tuple):
             return []
         return queries.get_observations(
@@ -95,7 +100,11 @@ def _macro_compare(
             if ind is None:
                 continue
             dims = spec.get("dims") or {}
-            dim_tuple = tuple(dims.get(d) for d in ("Table1", "Table2", "Table3", "Table4"))
+            # the literal has exactly 4 table names, so this is a fixed 4-tuple
+            dim_tuple = cast(
+                "tuple[str | None, str | None, str | None, str | None]",
+                tuple(dims.get(d) for d in ("Table1", "Table2", "Table3", "Table4")),
+            )
             rows = queries.get_observations(
                 conn, ind["id"], start=start, end=end, limit=100_000,
                 dims=dim_tuple if any(v is not None for v in dim_tuple) else None,

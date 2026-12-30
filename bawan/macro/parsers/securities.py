@@ -21,7 +21,7 @@ import re
 from functools import cache
 
 from bawan.macro.normalize import parse_date
-from bawan.macro.parsers.common import ParseError, Series
+from bawan.macro.parsers.common import ObsRow, ParseError, Series
 
 _VALUE_RE = re.compile(r"^-?\d+(?:,\d{3})*(?:\.\d+)?$")
 _TOLERANCE = 1.0  # free band: one order of magnitude around the column median
@@ -43,7 +43,9 @@ def _log_cost(value: float | None, median: float | None) -> float:
     return max(0.0, dev - _TOLERANCE)
 
 
-def _split_row(fields: list[str], n_cols: int, medians: list[float | None] | None = None):
+def _split_row(
+    fields: list[str], n_cols: int, medians: list[float | None] | None = None
+) -> list[str | None]:
     """DP partitioning fields[1:] into exactly n_cols comma-mergeable values.
 
     With medians=None: merge-first, first valid parse wins (pass 1).
@@ -55,10 +57,8 @@ def _split_row(fields: list[str], n_cols: int, medians: list[float | None] | Non
     if m < n_cols:
         raise ParseError(f"row has {m} value fields, expected {n_cols}")
 
-    scored = medians is not None
-
     @cache
-    def dp(i: int, k: int):
+    def dp(i: int, k: int) -> tuple[float, tuple[str | None, ...]] | None:
         """Returns (cost, values tuple) or None."""
         if k == 0:
             if all(not fields[1 + j].strip() for j in range(i, m)):
@@ -71,7 +71,11 @@ def _split_row(fields: list[str], n_cols: int, medians: list[float | None] | Non
 
         def col_cost(val):
             col = n_cols - k  # k counts REMAINING values; column index grows
-            return _log_cost(_to_float(val), medians[col]) if scored and col < len(medians) else 0.0
+            return (
+                _log_cost(_to_float(val), medians[col])
+                if medians is not None and col < len(medians)
+                else 0.0
+            )
 
         # option B: merge with following ,ddd groups
         joined = f
@@ -147,7 +151,7 @@ def parse_securities(payload: str) -> list[Series]:
 
     series: list[Series] = []
     for col_idx in range(1, n_cols):
-        obs = []
+        obs: list[ObsRow] = []
         for raw_date, values in parsed:
             period = parse_date(raw_date)
             if period is None:

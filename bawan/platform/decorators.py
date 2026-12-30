@@ -73,7 +73,7 @@ def handle_api_errors(
         else:
 
             @wraps(func)
-            def wrapper(*args: Any, **kwargs: Any) -> Any:  # type: ignore[misc]
+            def wrapper(*args: Any, **kwargs: Any) -> Any:
                 try:
                     return func(*args, **kwargs)
                 except ToolError:

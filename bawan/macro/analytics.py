@@ -15,6 +15,8 @@ Design contract (design.analytics.*):
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Callable
+from typing import Any, cast
 
 from bawan.macro import queries
 
@@ -25,13 +27,16 @@ def _fetch(
     conn: sqlite3.Connection,
     source: str,
     code: str,
-    dims: tuple[str | None, str | None, str | None, str | None] | None = None,
+    dims: tuple[str | None, ...] | None = None,
 ) -> dict:
     """One indicator + its numeric observations. Never raises for missing data."""
     ind = queries.get_indicator(conn, source, code)
     if ind is None:
         return {"source": source, "code": code, "indicator": None, "obs": []}
-    obs = list(queries.get_observations(conn, ind["id"], limit=100_000, dims=dims))
+    # queries.get_observations declares a fixed 4-slot dims tuple but zips it with
+    # strict=False, so shorter tuples are runtime-equivalent; cast is a no-op.
+    dims4 = cast("tuple[str | None, str | None, str | None, str | None] | None", dims)
+    obs = list(queries.get_observations(conn, ind["id"], limit=100_000, dims=dims4))
     return {"source": source, "code": code, "indicator": ind, "obs": obs}
 
 
@@ -120,7 +125,7 @@ def _asof(*legs: dict) -> str | None:
     return max(dates) if dates else None
 
 
-def _result(errors: list[str], as_of: str | None, signals: list[str], **rest) -> dict:
+def _result(errors: list[str], as_of: str | None, signals: list[str], **rest: Any) -> dict:
     return {"as_of": as_of, "signals": signals, "errors": errors, **rest}
 
 
@@ -164,7 +169,7 @@ def business_cycle(conn: sqlite3.Connection) -> dict:
         s = _numeric(leg["obs"])
         if not s:
             return None
-        last = _latest(s)
+        last = cast(dict, _latest(s))
         return {
             **last,
             "name": leg["indicator"]["name"],
@@ -251,7 +256,7 @@ def export_momentum(conn: sqlite3.Connection) -> dict:
         s = _numeric(leg["obs"])
         if not s:
             continue
-        last = _latest(s)
+        last = cast(dict, _latest(s))
         yoy = _yoy(s)
         # 3-month rolling sum vs same 3 months a year earlier
         roll = roll_prev = None
@@ -261,7 +266,7 @@ def export_momentum(conn: sqlite3.Connection) -> dict:
             last_date = s[-1][0]
             p3 = [series_map.get(_months_ago(last_date, k)) for k in (14, 13, 12)]
             if all(v is not None for v in p3):
-                roll_prev = sum(p3)
+                roll_prev = sum(cast(list[float], p3))
         roll_yoy = _pct_change(roll_prev, roll)
         all_time_high = bool(s) and s[-1][1] >= max(v for _, v in s)
         # yoy trend: latest yoy vs the yoy 3 months ago
@@ -352,7 +357,7 @@ _CURVE_LEGS = (
 def term_structure(conn: sqlite3.Connection) -> dict:
     """利率期限結構儀表板＋長短利差倒挂旗標（design.analytics.term-structure）。"""
     errors: list[str] = []
-    legs = {}
+    legs: dict[str, dict] = {}
     for label, source, code, dims, role in _CURVE_LEGS:
         legs[label] = {"source": source, "code": code, "dims": dims, "role": role,
                        "leg": _fetch(conn, source, code, dims)}
@@ -367,7 +372,7 @@ def term_structure(conn: sqlite3.Connection) -> dict:
         s = _numeric(item["leg"]["obs"])
         if not s:
             continue
-        last = _latest(s)
+        last = cast(dict, _latest(s))
         yoy = _yoy(s)
         curve.append({
             "label": label, "role": role, "source": source, "code": code,
@@ -430,7 +435,7 @@ _CREDIT_LEGS = (
 def credit_conditions(conn: sqlite3.Connection) -> dict:
     """信用環境儀表板：放款/消費貸/建築貸/M1B/M2 年增率＋劃撥貢獻率（design.analytics.credit-conditions）。"""
     errors: list[str] = []
-    legs = {}
+    legs: dict[str, dict] = {}
     for label, source, code, dims in _CREDIT_LEGS:
         legs[label] = {"source": source, "code": code, "dims": dims,
                        "leg": _fetch(conn, source, code, dims)}
@@ -445,7 +450,7 @@ def credit_conditions(conn: sqlite3.Connection) -> dict:
         s = _numeric(item["leg"]["obs"])
         if not s:
             continue
-        last = _latest(s)
+        last = cast(dict, _latest(s))
         blocks[label] = {
             "label": label, "source": source, "code": code,
             "dims": list(dims) if dims else [],
@@ -516,7 +521,7 @@ def _valuation_market(conn: sqlite3.Connection, market: str) -> tuple[dict, list
     def block(s, label, **extra):
         if not s:
             return None
-        last = _latest(s)
+        last = cast(dict, _latest(s))
         return {"label": label, **last, **extra}
 
     cap_rank = _pct_rank(cap_s) if cap_s else None
@@ -618,7 +623,7 @@ def market_sentiment(conn: sqlite3.Connection) -> dict:
     def blk(label, s, **extra):
         if not s:
             return None
-        return {"label": label, **_latest(s), **extra}
+        return {"label": label, **cast(dict, _latest(s)), **extra}
 
     return _result(
         errors,
@@ -679,7 +684,7 @@ def global_environment(conn: sqlite3.Connection) -> dict:
         s = _numeric(legs[label]["obs"])
         if not s:
             continue
-        blocks[label] = {"source": source, "code": code, **_latest(s),
+        blocks[label] = {"source": source, "code": code, **cast(dict, _latest(s)),
                          "yoy_change_pp": _yoy_abs(s), "direction": _direction(s)}
 
     # 臺美利差：bot 為年頻（date=YYYY-01-01）；央行重貼現率取该年最后一个观测值对齐到年
@@ -724,7 +729,8 @@ def global_environment(conn: sqlite3.Connection) -> dict:
     fx_s = _numeric(fx_leg["obs"])
     if fx_s:
         blocks["usd_twd"] = {"source": "cbc", "code": "EG51M01 (美元即期匯率-日平均)",
-                             **_latest(fx_s), "mom_pct": _mom(fx_s), "yoy_pct": _yoy(fx_s)}
+                             **cast(dict, _latest(fx_s)),
+                             "mom_pct": _mom(fx_s), "yoy_pct": _yoy(fx_s)}
 
     return _result(
         errors,
@@ -741,7 +747,7 @@ def global_environment(conn: sqlite3.Connection) -> dict:
 
 # ------------------------------------------------------------------ derive ----
 
-_TOOL_LEG_REGISTRY = {
+_TOOL_LEG_REGISTRY: dict[tuple[str, str], tuple[str, str, tuple[str, ...] | None]] = {
     # (tool, series_key) -> (source, code, dims) for raw series behind batch-1/2 tools
     ("business_cycle", "score"): ("ndc", SCORE, None),
     ("business_cycle", "leading"): ("ndc", LEADING, None),
@@ -753,12 +759,13 @@ _TOOL_LEG_REGISTRY = {
 }
 for _label, _src, _code, _dims, _role in _CURVE_LEGS:
     _TOOL_LEG_REGISTRY[("term_structure", _label)] = (_src, _code, _dims)
-for _label, _src, _code, _dims in _CREDIT_LEGS:
-    _TOOL_LEG_REGISTRY.setdefault(("credit_conditions", _label), (_src, _code, _dims))
+for _label, _src, _code, _cdims in _CREDIT_LEGS:
+    _TOOL_LEG_REGISTRY.setdefault(("credit_conditions", _label), (_src, _code, _cdims))
 
 
 def _leg_spec(leg: dict) -> tuple[str, str, tuple | None, str]:
     """Normalize a derive leg dict → (source, code, dims_tuple, label)."""
+    dims: tuple | None
     if "tool" in leg:
         key = (leg["tool"], leg.get("series_key", ""))
         if key not in _TOOL_LEG_REGISTRY:
@@ -775,8 +782,10 @@ def _leg_spec(leg: dict) -> tuple[str, str, tuple | None, str]:
     return src, code, dims, label
 
 
-def _aligned_series(a: list[tuple[str, float]], b: list[tuple[str, float]],
-                    combine) -> list[tuple[str, float]]:
+def _aligned_series(
+    a: list[tuple[str, float]], b: list[tuple[str, float]],
+    combine: Callable[[float, float], float | None],
+) -> list[tuple[str, float | None]]:
     b_map = dict(b)
     return [(d, combine(v, b_map[d])) for d, v in a if d in b_map]
 
@@ -802,8 +811,8 @@ def derive(
     for leg in legs or []:
         try:
             spec = _leg_spec(leg)
-        except (KeyError, ValueError) as e:
-            errors.append(str(e))
+        except (KeyError, ValueError) as exc:
+            errors.append(str(exc))
             continue
         src, code, dims, label = spec
         f = _fetch(conn, src, code, dims)

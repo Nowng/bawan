@@ -27,7 +27,7 @@ import logging
 import math
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 import requests
@@ -72,7 +72,8 @@ def failure_of_exception(exc: BaseException) -> Failure | None:
     return None
 
 
-def failure_of_response(status: int, content: bytes, expect_json: bool, headers=None) -> Failure | None:
+def failure_of_response(status: int, content: bytes, expect_json: bool,
+                        headers: Mapping[str, str] | None = None) -> Failure | None:
     """The failure a received response stands for; None when the site answered normally."""
     if status in BLOCKED_STATUSES:
         return Failure(f"HTTP {status}", blocked=True, retry_after=_retry_after(headers))
@@ -92,7 +93,7 @@ def failure_of_response(status: int, content: bytes, expect_json: bool, headers=
     return None
 
 
-def _retry_after(headers) -> float:
+def _retry_after(headers: Mapping[str, str] | None) -> float:
     value = (headers or {}).get("Retry-After")
     try:
         return max(0.0, float(value)) if value is not None else 0.0

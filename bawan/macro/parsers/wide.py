@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 
 from bawan.macro.normalize import clean_dim, is_missing, parse_date, parse_number
-from bawan.macro.parsers.common import ParseError, Series
+from bawan.macro.parsers.common import ObsRow, ParseError, Series
 
 _UNIT_RE = re.compile(r"[（(]([^（）()]+)[）)]\s*$")
 
@@ -43,7 +43,7 @@ def series_from_records(
     columns = [k for k in records[0] if k != date_key and k not in skip_keys]
     if not columns:
         raise ParseError(f"no value columns besides date key {date_key!r}")
-    dates: list[str | None] = []
+    dates: list[str] = []
     for i, r in enumerate(records):
         d = parse_date(r.get(date_key))
         if d is None:
@@ -52,7 +52,7 @@ def series_from_records(
 
     out: list[Series] = []
     for col in columns:
-        obs: list[tuple[str, tuple, str | None]] = []
+        obs: list[ObsRow] = []
         for r, d in zip(records, dates, strict=True):
             v = r.get(col)
             v = clean_dim(v if isinstance(v, str) else None)

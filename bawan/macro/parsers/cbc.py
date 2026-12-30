@@ -17,9 +17,10 @@ from __future__ import annotations
 import itertools
 import json
 import re
+from typing import cast
 
 from bawan.macro.normalize import parse_date
-from bawan.macro.parsers.common import ParseError, Series
+from bawan.macro.parsers.common import ObsRow, ParseError, Series
 
 _MAX_DIMS = 4
 _FREQ_CHARS = {"M": "M", "D": "D", "Q": "Q", "Y": "Y"}
@@ -73,14 +74,16 @@ def parse_cbc(payload: str) -> Series:
                     f"{code}: row {i} has {len(row)} cols, expected {expected_cols}"
                 )
 
-    obs = []
+    obs: list[ObsRow] = []
     for row in rows:
         period = parse_date(str(row[0]).strip())
         if period is None:
             raise ParseError(f"{code}: unparseable period {row[0]!r}")
         for combo, raw in zip(combos, row[1:], strict=False):
-            dims = tuple(
-                (combo[j] if j < len(combo) else None) for j in range(_MAX_DIMS)
+            # range(_MAX_DIMS) always yields exactly _MAX_DIMS == 4 items
+            dims = cast(
+                "tuple[str | None, str | None, str | None, str | None]",
+                tuple((combo[j] if j < len(combo) else None) for j in range(_MAX_DIMS)),
             )
             obs.append((period, dims, str(raw).strip()))
 

@@ -5,6 +5,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+# One observation row: (date_iso, 4-slot dims tuple, raw value text).
+# raw is None when the source cell is a missing marker ("…", "-", …).
+ObsRow = tuple[str, tuple[str | None, str | None, str | None, str | None], str | None]
+
 
 @dataclass
 class Series:
@@ -14,7 +18,7 @@ class Series:
     name: human-readable (Chinese) name
     unit / frequency: best-effort metadata (raw strings from the source)
     dims: dimension names in column order (Cartesian product axes)
-    obs: list of (date_iso, dims tuple, raw value string)
+    obs: list of (date_iso, dims tuple, raw value string or None)
     """
 
     code: str
@@ -22,9 +26,7 @@ class Series:
     unit: str | None = None
     frequency: str | None = None
     dims: list[str] = field(default_factory=list)
-    obs: list[tuple[str, tuple[str | None, str | None, str | None, str | None], str]] = field(
-        default_factory=list
-    )
+    obs: list[ObsRow] = field(default_factory=list)
 
 
 class ParseError(ValueError):

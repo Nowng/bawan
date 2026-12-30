@@ -5,8 +5,9 @@ fastmcp ToolResult carrying both human-readable text and machine-readable
 structured content.
 """
 
+from collections.abc import Hashable
 from functools import cache
-from typing import Any
+from typing import Any, cast
 
 from fastmcp.tools import ToolResult
 from fastmcp.utilities.json_schema import compress_schema
@@ -29,7 +30,9 @@ def output_schema(result_type: type) -> dict[str, Any]:
 
 def structured_reply(text: str, result: Any) -> ToolResult:
     """Wrap *result* as a ToolResult with *text* content and structured payload."""
+    # cast: the @cache wrapper's args are typed Hashable; classes are hashable at runtime.
+    adapter = _adapter(cast(Hashable, type(result)))
     return ToolResult(
         content=text,
-        structured_content=_adapter(type(result)).dump_python(result, mode="json"),
+        structured_content=adapter.dump_python(result, mode="json"),
     )

@@ -24,6 +24,10 @@ review:
     by: Nowng
     action: create
     note: 來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P4-3）
+  - at: 2026-12-30
+    by: agent
+    action: edit
+    note: T14 解析：上游查證（delegate 2026-12-30）——vectorbt 最新 1.2.3（2026-12-24 _release）與 master 同行未修（vectorbt/records/base.py:614 `df.rename(columns=new_columns, inplace=True)`）；GitHub 0 issues/PRs 追蹤 Pandas4Warning/inplace 弃用→upgrade 無效。採文件化 suppression：pyproject.toml [tool.pytest.ini_options] 加 filterwarnings（ignore:The inplace keyword in DataFrame.rename is deprecated:pandas.errors.Pandas4Warning）。觸發路徑：bawan/backtest/engine.py:241,286,426→portfolio.trades.records_readable；~1960 warnings 全源此單行（5 測試檔）。實證：tests/backtest+tests/technical 482 passed 0 warnings；本 repo test_engine.py 21 passed 無警告段。未改上游原始碼、無 monkey-patch、vectorbt>=1.1.0 pin 維持（upgrade 為獨立決策）。
 ---
 
 測試套件 Pandas4Warning 總數（現 ~1960/1969，上游 vectorbt 1.2.2 × pandas 3.1.2 的 `inplace` 弃用）shall 清零或文件化：先查上游修復版（upgrade vectorbt）；無解則 pytest `filterwarnings` 文件化 suppression（理由：上游未修、非我方代码、pinned extra）；不改上游原始碼、不 monkey-patch。

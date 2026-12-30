@@ -31,7 +31,7 @@ dependencies = [
 [project.optional-dependencies]
 # P4d: jev.py (TypeSafe judge) imports httpx directly (maverick pin maverick-mcp/pyproject.toml:13).
 # Dev-only: evals is an INFRA package no MCP tool imports; base installs stay lean.
-dev = ["pytest", "pytest-asyncio>=1.3.0", "import-linter>=2.13", "ruff==0.17.1", "pytest-timeout>=2.4.0", "psycopg2-binary"]
+dev = ["pytest", "pytest-asyncio>=1.3.0", "import-linter>=2.13", "ruff==0.17.1", "pytest-timeout>=2.4.0", "psycopg2-binary", "mypy>=2.5"]
 # P3a: backtest engine + ML strategies (maverick pins, see maverick-mcp/pyproject.toml).
 # Optional by design: bawan.backtest.tools keeps maverick's availability contract —
 # zero backtesting tools registered (with one clear warning) when this extra is absent.
@@ -76,6 +76,13 @@ markers = [
 addopts = "-m 'not integration'"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # T14（P4-3）：vectorbt 1.2.2 records_readable 呼叫 DataFrame.rename(inplace=True)
+    # （vectorbt/records/base.py:614），pandas 3.1 起弃用（PDEP-8）。上游 1.2.3/master
+    # 未修（2026-12-30 查證：無 issue 追蹤、wheel 與 master 同行）；非我方代码、pinned extra。
+    # 文件化 suppression；不改上游原始碼、不 monkey-patch。
+    "ignore:The inplace keyword in DataFrame.rename is deprecated:pandas.errors.Pandas4Warning",
+]
 
 [tool.importlinter]
 root_packages = ["bawan"]
@@ -223,9 +230,26 @@ type = "forbidden"
 source_modules = ["bawan.research_loop.db"]
 forbidden_modules = ["bawan.market_data", "bawan.technical", "bawan.backtest", "bawan.portfolio", "bawan.screening"]
 
+# T12（P4-1）：首批 strict-ish scope＝platform/＋macro/（tech-debt design doc 4.1）。
+# 目标：零行为变更；只加型别标注与必要修正。扩大 scope 待首批 green 后评估。
+[tool.mypy]
+python_version = "3.12"
+files = ["bawan/platform", "bawan/macro"]
+check_untyped_defs = true
+disallow_incomplete_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unused_configs = true
+strict_equality = true
+no_implicit_optional = true
+# 第三方库（fastmcp/pandas/msgpack 等）无 type stubs 时不报 import 错。
+ignore_missing_imports = true
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# docs/scripts/＝遷移期一次性腳本（9ad940d），產物已入 docs/；歷史檔案不參與 lint 治理。
+extend-exclude = ["docs/scripts"]
 
 [tool.ruff.lint]
 select = [

@@ -42,7 +42,7 @@ def parse_date(s: str | None) -> str | None:
     so monthly indicators sort correctly; `raw` in obs keeps the original text.
     Raises ValueError on unparseable non-missing input (fail loud, per gate rules).
     """
-    if is_missing(s):
+    if s is None or is_missing(s):
         return None
     t = s.strip()
     m = re.match(r"^(\d{2,3})/(\d{1,2})(?:/(\d{1,2}))?$", t)
@@ -96,7 +96,7 @@ def parse_number(s: str | None) -> float | None:
     ("4.25-4.50", e.g. BoT 利率目標區間) parse to the midpoint (4.375);
     negative numbers and mixed text never match the range pattern.
     """
-    if is_missing(s):
+    if s is None or is_missing(s):
         return None
     t = _REVISION_RE.sub("", s.strip()).replace(",", "")
     if _NUM_RE.match(t):
@@ -109,6 +109,6 @@ def parse_number(s: str | None) -> float | None:
 
 def clean_dim(s: str | None) -> str | None:
     """Normalize a dimension label; missing markers become None (stored as '')."""
-    if is_missing(s):
+    if s is None or is_missing(s):
         return None
     return s.strip()

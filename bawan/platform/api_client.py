@@ -177,7 +177,7 @@ class TWSEAPIClient:
             timeout, cut_by_budget = request_timeout(timeout)
             logger.info(f"Fetching {method} {url} params={params}")
             own = session is None
-            if own:
+            if session is None:  # same condition as `own`; direct test so mypy narrows `session`
                 session = self._sessions.get(site) or self._sessions.setdefault(
                     site, new_site_session(site, verify=self.verify_ssl))
             try:

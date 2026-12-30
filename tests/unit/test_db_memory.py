@@ -53,6 +53,13 @@ def test_ci_selected_memory_database_survives_sessions(monkeypatch):
         ("sqlite:///ordinary.db?mode=memory", False),
     ],
 )
+# The `?mode=memory` case intentionally feeds an invalid URL (URI-only param
+# without uri=true) to verify the param is ignored and the URL is not
+# classified as memory. SQLAlchemy's SAWarning about the same condition is
+# expected here; suppress it for this test only (guard in db.py stays).
+@pytest.mark.filterwarnings(
+    "ignore:Query string argument:sqlalchemy.exc.SAWarning"
+)
 def test_memory_pool_selection(url, memory, use_pooling):
     settings = DatabaseSettings(url=url, use_pooling=use_pooling)
     for engine in (

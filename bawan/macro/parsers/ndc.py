@@ -18,7 +18,7 @@ import io
 import zipfile
 
 from bawan.macro.normalize import parse_date
-from bawan.macro.parsers.common import ParseError, Series
+from bawan.macro.parsers.common import ObsRow, ParseError, Series
 
 SKIP_PREFIXES = ("schema-",)
 SKIP_NAMES = {"manifest.csv"}
@@ -35,7 +35,7 @@ def _parse_csv(text: str, code_prefix: str) -> list:
     out: list[Series] = []
     for i in value_cols:
         name = header[i]
-        obs: list[tuple[str, tuple, str | None]] = []
+        obs: list[ObsRow] = []
         for r in rows[1:]:
             d = parse_date(r[0].strip())
             if d is None:

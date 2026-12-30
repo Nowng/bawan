@@ -100,7 +100,7 @@ class _SerializedStaticPool(StaticPool):
                 # Cancellation during reset can skip SQLAlchemy's checkin.
                 # Retire this record so a later stale checkin cannot release
                 # the lock belonging to a replacement connection.
-                record.dbapi_connection = None  # ty: ignore[missing-slot]  # the runtime _ConnectionRecord has the attribute
+                record.dbapi_connection = None  # type: ignore[misc]  # ty: ignore[missing-slot]  # the runtime _ConnectionRecord has the attribute
                 if self.__dict__.get("connection") is record:
                     del self.__dict__["connection"]
                 self._do_return_conn(record)
@@ -221,7 +221,10 @@ def _async_url(url: str) -> str:
     return url
 
 
-def _enable_sqlite_foreign_keys(dbapi_connection, connection_record) -> None:
+def _enable_sqlite_foreign_keys(
+    dbapi_connection: DBAPIConnection,
+    connection_record: ConnectionPoolEntry,
+) -> None:
     """``connect``-event handler: turn on FK enforcement for a SQLite connection.
 
     Registered per-engine (via ``event.listen(engine, "connect", ...)``) on

@@ -11,7 +11,7 @@ import csv
 import io
 
 from bawan.macro.normalize import parse_date
-from bawan.macro.parsers.common import ParseError, Series
+from bawan.macro.parsers.common import ObsRow, ParseError, Series
 
 SKIP = {"年度", "月份", "備註"}
 
@@ -29,7 +29,7 @@ def parse_customs(payload: str) -> list:
     out: list[Series] = []
     for i in value_cols:
         name = header[i]
-        obs: list[tuple[str, tuple, str | None]] = []
+        obs: list[ObsRow] = []
         for r in rows[1:]:
             if i >= len(r):
                 raise ParseError(f"customs row short: {r}")

@@ -101,7 +101,7 @@ def create_list_tool(
     """Register ``spec`` as a list tool and return the registered function."""
     _client = client or TWSEAPIClient.get_instance()
 
-    def _render(data, filter_value: str, limit: int, offset: int) -> str:
+    def _render(data: list[TWSEDataItem], filter_value: str, limit: int, offset: int) -> str:
         if not data:
             return MSG_NO_DATA.format(data_type=spec.empty_data_type)
         if spec.normalize:

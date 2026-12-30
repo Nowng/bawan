@@ -9,11 +9,11 @@ zero — sorting by volume, adding amounts up — the caller says so: ``int_or_n
 from decimal import Decimal, InvalidOperation
 
 
-def _clean(value) -> str:
+def _clean(value: object) -> str:
     return str(value).replace(",", "").strip()
 
 
-def decimal_or_none(value) -> Decimal | None:
+def decimal_or_none(value: object) -> Decimal | None:
     """'2,440.00' → Decimal('2440.00') keeping the printed digits; None for '--', '', 'N/A'."""
     try:
         return Decimal(_clean(value))
@@ -21,7 +21,7 @@ def decimal_or_none(value) -> Decimal | None:
         return None
 
 
-def int_or_none(value) -> int | None:
+def int_or_none(value: object) -> int | None:
     """'31,855,287' → 31855287; None for '--', '', 'N/A' or anything that is not a whole number."""
     try:
         return int(_clean(value))
@@ -29,7 +29,7 @@ def int_or_none(value) -> int | None:
         return None
 
 
-def float_or_none(value) -> float | None:
+def float_or_none(value: object) -> float | None:
     """'2,440.00' → 2440.0, '14.5%' → 14.5 (the percentage as printed), 106.64 → 106.64,
     Decimal('2480.00') → 2480.0 (as float(Decimal) gives it); None for '--', '-', '', 'N/A', None."""
     try:
