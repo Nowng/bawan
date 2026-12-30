@@ -20,8 +20,8 @@ sources:
     certainty: static
   - path: README.md
     startLine: 1
-    endLine: 279
-    digest: sha256:9a517973066f26256eaac4139cba076322bf401e78ccb8510669d1b98e71807d
+    endLine: 285
+    digest: sha256:e27d0054b6f77c956165a7c1861cd824d407bc4689bc412aab28a52257b02f36
     certainty: static
   - path: skills/bawan-macro-analysis.md
     startLine: 1
