@@ -235,20 +235,3 @@ def commit_history_snapshot(
         return False
     write_price_bars(session, symbol, frame)
     return True
-
-
-def cached_date_range(session: Session, symbol: str) -> tuple[date, date] | None:
-    """Return the ``(min, max)`` cached date span for ``symbol``, or ``None``."""
-    stock_id = _find_stock_id(session, symbol)
-    if stock_id is None:
-        return None
-
-    min_date, max_date = session.execute(
-        select(func.min(MD_PRICE_BARS.c.date), func.max(MD_PRICE_BARS.c.date)).where(
-            MD_PRICE_BARS.c.stock_id == stock_id
-        )
-    ).one()
-
-    if min_date is None or max_date is None:
-        return None
-    return (min_date, max_date)

@@ -55,7 +55,7 @@ than invent a blending formula the legacy code never had.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 from urllib.parse import urlparse
 
@@ -391,7 +391,3 @@ def format_research_report(
         search_queries_used=search_queries_used,
         source_diversity=source_diversity,
     )
-
-
-def utc_now() -> datetime:
-    return datetime.now(UTC)

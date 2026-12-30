@@ -153,9 +153,3 @@ def build(state: str, path: Path) -> Path:
     finally:
         engine.dispose()
     return path
-
-
-def build_all(directory: Path) -> dict[str, Path]:
-    """Build every data state's database under `directory`."""
-    directory.mkdir(parents=True, exist_ok=True)
-    return {state: build(state, directory / f"{state}.db") for state in STATES}

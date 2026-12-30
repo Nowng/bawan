@@ -209,24 +209,13 @@ class ToolRegistrar:
         return self._mcp.tool(fn, **kwargs)
 
 
-# Registration order is the tools/list order, and a client's regex tool search returns its matches in that
-# order. OpenAPI pass-through packages are registered last so they no longer push the hand-written tools
-# out of the first results. bawan has no OpenAPI pass-through tool packages in P1; this is populated in
-# P2/P3 as they land.
-OPENAPI_PACKAGES: tuple = ()
-
-
-def _is_openapi_module(module_path: str) -> bool:
-    return any(module_path == p or module_path.startswith(p + ".") for p in OPENAPI_PACKAGES)
-
-
 # Packages under bawan/ that are infrastructure rather than tool domains, so discover_tool_modules skips them.
 _INFRASTRUCTURE_PACKAGES = frozenset({"platform", "sources", "server", "prompts", "evals", "_meta"})
 
 
 def discover_tool_modules() -> list[str]:
     """Dotted names of every bawan tool-domain package (``bawan/<domain>/``) in registration order:
-    sorted, with the OpenAPI pass-through packages (``OPENAPI_PACKAGES``) after the rest.
+    sorted.
 
     Infrastructure packages (platform, sources, server, prompts, evals) are not tool domains. In P1
     no tool-domain packages exist yet, so this returns an empty list.
@@ -243,7 +232,7 @@ def discover_tool_modules() -> list[str]:
         and d.name not in _INFRASTRUCTURE_PACKAGES
         and not d.name.startswith("_")
     ]
-    return sorted(modules, key=lambda m: (_is_openapi_module(m), m))
+    return sorted(modules)
 
 
 def register_all_tools(mcp: "FastMCP", client: Optional["TWSEAPIClient"] = None) -> RegisteredTools:
@@ -279,7 +268,6 @@ def register_all_tools(mcp: "FastMCP", client: Optional["TWSEAPIClient"] = None)
 
 
 __all__ = [
-    "OPENAPI_PACKAGES",
     "READ_ONLY",
     "SOURCES",
     "SOURCE_TAGS",
