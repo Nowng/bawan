@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: noqa 補 rationale comment
-sources: []
+sources:
+  - path: bawan/market_data/mops/health_check.py
+    startLine: 121
+    endLine: 121
+    digest: sha256:433f443501bdcea256e1bc679e8bd9567e2dce982876ab21754e0b9f359d2039
+    certainty: static
+  - path: bawan/market_data/mops/health_check.py
+    startLine: 151
+    endLine: 151
+    digest: sha256:433f443501bdcea256e1bc679e8bd9567e2dce982876ab21754e0b9f359d2039
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

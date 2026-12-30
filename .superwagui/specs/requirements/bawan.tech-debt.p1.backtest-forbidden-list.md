@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: backtest layering 契約補真實 forbidden 清單
-sources: []
+sources:
+  - path: pyproject.toml
+    startLine: 110
+    endLine: 114
+    digest: sha256:9b0e316ec9cce5b5795314bf3ebfed34eb5dea1cf9b952b09cc0e7783ea584ba
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 啟用 mypy（platform/＋macro/）
-sources: []
+sources:
+  - path: pyproject.toml
+    startLine: 34
+    endLine: 34
+    digest: sha256:fae5985d6759aea3cef4988de26ad6bd6ff56cadb9bb01605c59eecb68953b3c
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

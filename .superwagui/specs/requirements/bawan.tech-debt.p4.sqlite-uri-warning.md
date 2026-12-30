@@ -7,7 +7,22 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: SQLite URI SAWarning 消除
-sources: []
+sources:
+  - path: bawan/platform/db.py
+    startLine: 171
+    endLine: 171
+    digest: sha256:3bc16f309201ed9087db133970b09665540b8a2ab276d6845e6f96656ad462a8
+    certainty: static
+  - path: bawan/platform/db.py
+    startLine: 248
+    endLine: 248
+    digest: sha256:763c43447cb87b1ba2a1a5cecd69c858e5aafc1c69980197d8caeabbf4be1af4
+    certainty: static
+  - path: bawan/platform/db.py
+    startLine: 293
+    endLine: 293
+    digest: sha256:5764216524bd0f9d0dad70b8dc3642230e5d73f9a615679bb24608ddc6419a53
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

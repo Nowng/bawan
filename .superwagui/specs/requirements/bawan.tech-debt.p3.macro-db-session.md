@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: macro tools db_session 重構
-sources: []
+sources:
+  - path: bawan/macro/tools.py
+    startLine: 30
+    endLine: 30
+    digest: sha256:0f7f5eaaf193e43fdbf204616650631ff71cfe687157d7ccc555067a4f924314
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

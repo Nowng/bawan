@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: msgpack 失敗改 log at debug
-sources: []
+sources:
+  - path: bawan/platform/serde.py
+    startLine: 208
+    endLine: 211
+    digest: sha256:b885f9c6508a5e54bf6a1687c44c605c2dcb69cf5439143b0858806fd41a6b65
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

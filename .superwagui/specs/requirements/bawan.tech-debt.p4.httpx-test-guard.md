@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 測試守衛補 httpx 覆蓋
-sources: []
+sources:
+  - path: tests/conftest.py
+    startLine: 16
+    endLine: 27
+    digest: sha256:cdc11524d2131757e827c5768ec3ccba5750a542500236001c0db8ac60d3fa98
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

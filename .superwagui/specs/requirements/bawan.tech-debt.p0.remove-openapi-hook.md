@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 移除 vestigial OPENAPI_PACKAGES hook
-sources: []
+sources:
+  - path: docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md
+    startLine: 67
+    endLine: 67
+    digest: sha256:2d7056edbfdcf5de2d9db0ee64c7b790b9fb84422c7f00da6bb51df1f812b4b0
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

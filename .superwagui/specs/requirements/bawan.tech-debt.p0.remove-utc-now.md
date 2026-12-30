@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 移除死函數 utc_now
-sources: []
+sources:
+  - path: docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md
+    startLine: 66
+    endLine: 66
+    digest: sha256:f381410a7f398e30ac2dd58305dfcc7077dd992716eb4345f67deaed0187fb7c
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

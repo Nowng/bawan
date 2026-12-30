@@ -7,7 +7,22 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: package 內 .md 搬遷 docs/（33 個，runtime 資產例外）
-sources: []
+sources:
+  - path: docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md
+    startLine: 70
+    endLine: 70
+    digest: sha256:3f62e46f0237f56190aef875f36b5c704a8eb0e992b448c67bcd29c1753dce95
+    certainty: static
+  - path: bawan/evals/tool_surface/agent_trace.py
+    startLine: 25
+    endLine: 25
+    digest: sha256:31701891196b39cb92e11d9535a06f3b340f6562de3d14af1369aac47f8a1823
+    certainty: static
+  - path: bawan/evals/tool_surface/agent_trace.py
+    startLine: 177
+    endLine: 177
+    digest: sha256:879da161c736850531dcb7f28cde2bfcfdbb3d7e1a3d959359113daa4f9a5e62
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

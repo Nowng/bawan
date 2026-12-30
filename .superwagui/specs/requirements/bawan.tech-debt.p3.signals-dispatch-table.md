@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: signals dispatch table 重構
-sources: []
+sources:
+  - path: bawan/backtest/strategies/signals.py
+    startLine: 63
+    endLine: 63
+    digest: sha256:a0bd2baea595ad22375761774e01412f4c7a493445b702bc30f5048ef3550a7d
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

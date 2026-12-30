@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 合并 FINMIND token resolver
-sources: []
+sources:
+  - path: bawan/research/config.py
+    startLine: 105
+    endLine: 105
+    digest: sha256:2e4e2c9634e4e3002505c2562d98b2fd3a49cfe77b1205d02969f795cd01495b
+    certainty: static
+  - path: bawan/derivatives/options/live_source.py
+    startLine: 155
+    endLine: 155
+    digest: sha256:2e4e2c9634e4e3002505c2562d98b2fd3a49cfe77b1205d02969f795cd01495b
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30

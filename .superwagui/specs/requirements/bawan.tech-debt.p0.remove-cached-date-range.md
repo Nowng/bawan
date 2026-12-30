@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 移除死函數 cached_date_range
-sources: []
+sources:
+  - path: docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md
+    startLine: 64
+    endLine: 64
+    digest: sha256:d94d04feee8a6fcb2d8938d38628b0766a1bd3876993f76ac8e4223c676e3d65
+    certainty: static
 edges: []
 review:
   - at: 2026-12-30
