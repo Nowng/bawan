@@ -1968,3 +1968,23 @@
 {"at":"2026-12-30","specId":"bawan.macro.twei-merge.storage-sync","action":"update","by":"agent","note":"A 類 citation 重錨定（3 條）：行號/digest 對齊至現行程式（scanner drift 修復），EARS 本文不變","from":"confirmed","to":"confirmed"}
 {"at":"2026-12-30","specId":"bawan.portfolio.tools","action":"update","by":"agent","note":"A 類 citation 重錨定（8 條）：行號/digest 對齊至現行程式（scanner drift 修復），EARS 本文不變","from":"confirmed","to":"confirmed"}
 {"at":"2026-12-30","specId":"bawan.technical.pattern-tool.impl-1","action":"update","by":"agent","note":"A 類 citation 重錨定（1 條）：行號/digest 對齊至現行程式（scanner drift 修復），EARS 本文不變","from":"confirmed","to":"confirmed"}
+{"at":"2026-12-30T06:07:56.329Z","specId":"bawan.tech-debt.p0.remove-cached-date-range","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-1）"}
+{"at":"2026-12-30T06:08:53.323Z","specId":"bawan.tech-debt.p0.remove-build-all","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-2）"}
+{"at":"2026-12-30T06:08:53.333Z","specId":"bawan.tech-debt.p0.remove-utc-now","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-3）"}
+{"at":"2026-12-30T06:08:53.342Z","specId":"bawan.tech-debt.p0.remove-openapi-hook","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-4）"}
+{"at":"2026-12-30T06:08:53.350Z","specId":"bawan.tech-debt.p0.trim-harness-all","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-5）"}
+{"at":"2026-12-30T06:08:53.359Z","specId":"bawan.tech-debt.p0.unify-finmind-resolver","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-6）"}
+{"at":"2026-12-30T06:08:53.368Z","specId":"bawan.tech-debt.p0.move-package-md","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-7）"}
+{"at":"2026-12-30T06:08:53.377Z","specId":"bawan.tech-debt.p0.noqa-rationale","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-8）"}
+{"at":"2026-12-30T06:08:53.385Z","specId":"bawan.tech-debt.p0.msgpack-failure-log","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-9）"}
+{"at":"2026-12-30T06:08:53.394Z","specId":"bawan.tech-debt.p0.type-annotations","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-10）"}
+{"at":"2026-12-30T06:08:53.402Z","specId":"bawan.tech-debt.p0.infer-freq-warning","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-11）"}
+{"at":"2026-12-30T06:08:53.414Z","specId":"bawan.tech-debt.p1.backtest-forbidden-list","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P1-1）"}
+{"at":"2026-12-30T06:08:53.423Z","specId":"bawan.tech-debt.p2.tool-error-unification","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P2-1）"}
+{"at":"2026-12-30T06:08:53.431Z","specId":"bawan.tech-debt.p3.macro-db-session","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P3-1）"}
+{"at":"2026-12-30T06:08:53.441Z","specId":"bawan.tech-debt.p3.signals-dispatch-table","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P3-2）"}
+{"at":"2026-12-30T06:08:53.451Z","specId":"bawan.tech-debt.p4.mypy-enablement","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P4-1）"}
+{"at":"2026-12-30T06:08:53.461Z","specId":"bawan.tech-debt.p4.sqlite-uri-warning","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P4-2）"}
+{"at":"2026-12-30T06:08:53.469Z","specId":"bawan.tech-debt.p4.vectorbt-warning-policy","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P4-3）"}
+{"at":"2026-12-30T06:08:53.479Z","specId":"bawan.tech-debt.p4.httpx-test-guard","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P4-4）"}
+{"at":"2026-12-30T06:08:53.488Z","specId":"bawan.tech-debt.p5.monthly-fetch-robustness","action":"create","by":"Nowng","note":"來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P5-1）"}
