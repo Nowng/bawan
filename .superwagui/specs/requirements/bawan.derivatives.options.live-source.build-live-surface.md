@@ -9,8 +9,8 @@ confidence: 0.9
 title: Build the live IV surface with provenance
 sources:
   - path: bawan/derivatives/options/live_source.py
-    startLine: 328
-    endLine: 396
+    startLine: 326
+    endLine: 394
     digest: sha256:04ccc5f0d20ea360003e0091e7fd1d07365aee75dcc69015464fa4cdfe713a92
     certainty: static
 edges: []

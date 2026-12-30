@@ -9,9 +9,9 @@ confidence: 0.9
 title: Fetch FinMind TXO settlement rows
 sources:
   - path: bawan/derivatives/options/live_source.py
-    startLine: 159
-    endLine: 238
-    digest: sha256:38b676456420bed886ebf98ef197f58538037bc8155aa73d6d38e758642615d0
+    startLine: 154
+    endLine: 236
+    digest: sha256:6511bafa5f0dfd6438efe3c990500ac5e14dec64a6d58307a4fe32e50b8f6fc9
     certainty: static
 edges: []
 review:

@@ -9,8 +9,8 @@ confidence: 0.85
 title: Normalize the SearXNG base URL
 sources:
   - path: bawan/research/config.py
-    startLine: 131
-    endLine: 137
+    startLine: 124
+    endLine: 130
     digest: sha256:301fef732528599d0b115ddecaaf7bf040d0582a610572f87b5443dab5f456c5
     certainty: static
 edges: []

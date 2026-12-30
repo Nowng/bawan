@@ -9,8 +9,8 @@ confidence: 0.9
 title: Fetch the TAIFEX futures settlement price
 sources:
   - path: bawan/derivatives/options/live_source.py
-    startLine: 241
-    endLine: 271
+    startLine: 239
+    endLine: 269
     digest: sha256:d00df2900b3ec97629dcff8c47c2b6c6e57a4205f4e31e6d455ecb5c563a1be1
     certainty: static
 edges: []

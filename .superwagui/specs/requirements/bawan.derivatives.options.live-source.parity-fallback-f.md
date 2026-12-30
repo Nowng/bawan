@@ -9,8 +9,8 @@ confidence: 0.9
 title: Fallback futures price via put-call parity median
 sources:
   - path: bawan/derivatives/options/live_source.py
-    startLine: 274
-    endLine: 325
+    startLine: 272
+    endLine: 323
     digest: sha256:43498edbb028b12bf170c4365b48ee53e4dde9bc4a1c716a237d705e948d9444
     certainty: static
 edges: []
