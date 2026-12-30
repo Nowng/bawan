@@ -9,9 +9,9 @@ confidence: 0.9
 title: 月級 fetch 失敗處理（retry/backoff＋diagnose-first）
 sources:
   - path: bawan/sources/twse/stock_day.py
-    startLine: 51
-    endLine: 84
-    digest: sha256:c7c4853c416855d5b80171e351b90b283e30af4253d85773cea8b8c483d920d0
+    startLine: 64
+    endLine: 90
+    digest: sha256:31eb013fa3606626a3e50b8a0341a2896e00a4773cc346b06ae3a0a0a44e3cc3
     certainty: static
   - path: bawan/market_data/services/price_history.py
     startLine: 61
