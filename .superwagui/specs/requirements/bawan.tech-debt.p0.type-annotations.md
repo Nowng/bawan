@@ -16,17 +16,17 @@ sources:
   - path: bawan/macro/sync.py
     startLine: 111
     endLine: 133
-    digest: sha256:dcc241eae2117f012e61520ae71f0ddd2b72cd16b38e195b3e54ad9683004a34
+    digest: sha256:7e95ebd5b46963b935eb502a85073693bc5e9f765290ce42d3cfff9da98c145f
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 138
     endLine: 181
-    digest: sha256:dcc241eae2117f012e61520ae71f0ddd2b72cd16b38e195b3e54ad9683004a34
+    digest: sha256:db9a529da7c0674679bf3578d43da0a590935310a81501b2cf86497c3a3433c9
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 218
     endLine: 242
-    digest: sha256:dcc241eae2117f012e61520ae71f0ddd2b72cd16b38e195b3e54ad9683004a34
+    digest: sha256:0bb76cb3e8776390fa4236f9c3b3f59cdc68ff267b0dfcdac517283c585e9119
     certainty: static
   - path: bawan/macro/sync.py
     startLine: 245

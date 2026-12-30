@@ -9,9 +9,9 @@ confidence: 0.85
 title: Re-word argument validation errors in Chinese
 sources:
   - path: bawan/platform/validation.py
-    startLine: 91
-    endLine: 98
-    digest: sha256:53e433e5824bb05321b41f13ad07654001f3179081de01592636da486cdf67e6
+    startLine: 93
+    endLine: 104
+    digest: sha256:dacca8b2ed2b8ac50127b6481feb1e8ded4aa780834676fcd8a3a78c7d436ed8
     certainty: static
 edges: []
 review:

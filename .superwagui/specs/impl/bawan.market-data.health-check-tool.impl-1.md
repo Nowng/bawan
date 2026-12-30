@@ -11,7 +11,7 @@ sources:
   - path: bawan/market_data/mops/health_check.py
     startLine: 160
     endLine: 256
-    digest: sha256:8533186d5ec818e11942c1c1085c5cecf2eae2c5c8160f031c6baa8f9e84b50d
+    digest: sha256:60945a2d09f1cc66f4fdd16155080f1fdc1a3ced027c1a9ac250745cdc444379
     certainty: static
   - path: bawan/market_data/services/health_check.py
     startLine: 165

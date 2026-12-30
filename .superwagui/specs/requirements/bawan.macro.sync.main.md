@@ -9,8 +9,8 @@ confidence: 0.9
 title: Run the macro sync CLI
 sources:
   - path: bawan/macro/sync.py
-    startLine: 247
-    endLine: 257
+    startLine: 252
+    endLine: 262
     digest: sha256:fa35e0424db70425fd677a3268aed17925efaf1d38d9d89e3099467143ec855d
     certainty: static
 edges: []

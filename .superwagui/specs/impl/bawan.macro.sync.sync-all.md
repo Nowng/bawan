@@ -9,9 +9,9 @@ confidence: 0.9
 title: Sync all requested sources in order
 sources:
   - path: bawan/macro/sync.py
-    startLine: 240
-    endLine: 244
-    digest: sha256:e67cb7f42bf4f1c53a1875c177167492605f7e8fa64d6031ea5c27e9f7412209
+    startLine: 245
+    endLine: 249
+    digest: sha256:dcc241eae2117f012e61520ae71f0ddd2b72cd16b38e195b3e54ad9683004a34
     certainty: static
 edges: []
 review:

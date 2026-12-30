@@ -9,8 +9,8 @@ confidence: 0.9
 title: Download all payloads for one source
 sources:
   - path: bawan/macro/sync.py
-    startLine: 181
-    endLine: 208
+    startLine: 186
+    endLine: 213
     digest: sha256:4cbc8f4e4c0af1a441aedd07ee9c18169dbd9851f71ab37fcfe722d9878f32b6
     certainty: static
 edges: []

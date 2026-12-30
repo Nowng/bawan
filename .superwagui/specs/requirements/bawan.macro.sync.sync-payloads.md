@@ -9,9 +9,9 @@ confidence: 0.9
 title: Parse and store fetched payloads per source
 sources:
   - path: bawan/macro/sync.py
-    startLine: 135
-    endLine: 176
-    digest: sha256:7323be3627809c7e6d87ea282cc0d2288c5bc32337eea20cd8b7cb2dee1ec49e
+    startLine: 138
+    endLine: 181
+    digest: sha256:db9a529da7c0674679bf3578d43da0a590935310a81501b2cf86497c3a3433c9
     certainty: static
 edges: []
 review:

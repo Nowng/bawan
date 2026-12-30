@@ -9,8 +9,8 @@ confidence: 0.85
 title: Lazily resolve extra-only research names
 sources:
   - path: bawan/research/__init__.py
-    startLine: 90
-    endLine: 109
+    startLine: 93
+    endLine: 112
     digest: sha256:3f6f2bf5ef9a58e067e4433dbff4ea9f75f7bb56b5e9d56d0d3987f0c0bc3834
     certainty: static
 edges: []

@@ -9,13 +9,13 @@ confidence: 0.9
 title: twei merge — CBC API 憑證鏈例外（verify=False 限 cpx.cbc.gov.tw）
 sources:
   - path: bawan/macro/sync.py
-    startLine: 91
-    endLine: 94
+    startLine: 92
+    endLine: 95
     digest: sha256:2575321fed4d77034533d03025ba082f36f36f9afcfc4af7629f1d0b44dcc55a
     certainty: static
   - path: bawan/macro/sync.py
-    startLine: 181
-    endLine: 208
+    startLine: 186
+    endLine: 213
     digest: sha256:4cbc8f4e4c0af1a441aedd07ee9c18169dbd9851f71ab37fcfe722d9878f32b6
     certainty: static
 edges: []
