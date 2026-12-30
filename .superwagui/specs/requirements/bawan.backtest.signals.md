@@ -19,19 +19,19 @@ sources:
     digest: sha256:36dbe9f1468e641e35529489ce64ab4dd3c84567604cfd4338ddbb566a00170d
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 201
-    endLine: 216
-    digest: sha256:7a44559afd96fc1372aeedbb6d1e2938eb876e3fc959a1a87d44d60fb2dd38b6
+    startLine: 190
+    endLine: 202
+    digest: sha256:7aad529c7c3ab80da5d59fe5a488f34816de5e9e309289d3344d4b11e01c5466
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 359
-    endLine: 402
-    digest: sha256:f48a7039a98041bb868659189ceeb23f690ada3c555a3b2738a8fb6a869e973d
+    startLine: 321
+    endLine: 360
+    digest: sha256:c413ba2342013a46597c52e31dbfee139603290528fc3f60b756eda435ff8f6d
     certainty: static
   - path: bawan/backtest/strategies/signals.py
     startLine: 63
-    endLine: 107
-    digest: sha256:606168f898476c89c9a55f5c5aaec1a79e9d4e82c960021c32542ec460cec4cb
+    endLine: 111
+    digest: sha256:7d4ce53fcbfb7c6eac24948b6418dbbca2bedadf67e917c012c6d4887ee310f0
     certainty: static
   - path: bawan/backtest/strategies/signals.py
     startLine: 145
@@ -39,29 +39,29 @@ sources:
     digest: sha256:ff164621ff14373d9a590a24d4a32e01f58321e56f2f86db05876961300a6fcd
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 219
-    endLine: 240
-    digest: sha256:cfa6fac8d71d9562195538f72b6cbc3c97e9e53f4368f29e02ddd8a1c43bc62f
+    startLine: 205
+    endLine: 220
+    digest: sha256:932cae67c6f00088289deac38c31013e9c7a81ec744b7c4b0568fde60e59a9de
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 186
-    endLine: 198
-    digest: sha256:7b550d13f55ae4f6d131199a240a8fef507417136042c3e4ed4fce07bf180710
+    startLine: 173
+    endLine: 187
+    digest: sha256:30e4d106c64acab18f13e6c1fef7a151b5eb25cfc10f5959051c723903481930
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 287
-    endLine: 314
-    digest: sha256:266d383e40e9b0c206ebe5fe609ca321a6b49e413235a56feff235c5dec85936
+    startLine: 263
+    endLine: 288
+    digest: sha256:8ed684eee4acf46df12811353d527a6d0bdfec8a2dfb3e1ffcc3c11f286b9a66
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 317
-    endLine: 356
-    digest: sha256:2cdeea0cc3424451a038daad7308f44ef5ee2d08b488fcc454709f8eb082318f
+    startLine: 291
+    endLine: 318
+    digest: sha256:150a97d4bb1dceb6266770daf13ba4757cddf34e4a28091838ccfeccc9b986e4
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 128
-    endLine: 142
-    digest: sha256:d28d57ace148c23fe342c1725df700e7d214a18d4ebfe12e173f27e089d9d185
+    startLine: 114
+    endLine: 129
+    digest: sha256:966dfa34fa898fc97316f0cc18bfdb2078bb9d4f6ebc31677695d81c78fd2b56
     certainty: static
   - path: bawan/backtest/strategies/signals.py
     startLine: 110

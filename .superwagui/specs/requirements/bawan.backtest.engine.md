@@ -9,19 +9,19 @@ confidence: 0.85
 title: Backtest Engine
 sources:
   - path: bawan/backtest/engine.py
-    startLine: 233
-    endLine: 272
-    digest: sha256:02a0eaa305e3eab8eda31c5bc0324eb0ea187870b0a1e04f2f50a3a7cfe186e6
+    startLine: 234
+    endLine: 273
+    digest: sha256:410859ea5c069c9ef05347d94054aefe7fa412f4cd39a3e3d2d32da01eadfa2a
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 275
-    endLine: 300
-    digest: sha256:369ac34c6886a305424ba40eeea3a5db16c6841deefc1957c897badd19bf9741
+    startLine: 276
+    endLine: 301
+    digest: sha256:eaca2e8dc595d364ac39f38bc801d7ff2b6a65e1f7d6c69964f432feb47dea87
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 137
-    endLine: 161
-    digest: sha256:d108006b3ec98666cfdc8a68d1f593a3b2927101ee0049a5e932da51985baaef
+    startLine: 138
+    endLine: 162
+    digest: sha256:0a4e6c8170414f8606971b93b28766cb7865f80fc0df7d6266f5a26b94450eaf
     certainty: static
   - path: bawan/backtest/engine.py
     startLine: 371
@@ -29,29 +29,29 @@ sources:
     digest: sha256:e947fdfb8c68956690e07f8dc5e9a82e9fd207387d866e928bf019d9dd87901b
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 213
-    endLine: 222
-    digest: sha256:db16ffaeb53d520206a0f752c808e316b0c87d154f7e8b080fee27886b2511c4
+    startLine: 214
+    endLine: 223
+    digest: sha256:678529dffc6fe61f929872b936c8ce82b57497dea4891af23027028abd63e19c
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 164
-    endLine: 183
-    digest: sha256:8a896100ba43e878c3b25ac533be892a5f0b20a0b102e6bd639fd879b9a66bab
+    startLine: 165
+    endLine: 184
+    digest: sha256:a2a945fc568c7d04887acb266e9506c0abac2153b84ae7cbcbdc5898a0d5fbbb
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 186
-    endLine: 210
-    digest: sha256:e15d7761c30f302f178497cd53c49d7799fc99d4731576b0f38f41a7391b0bdb
+    startLine: 187
+    endLine: 211
+    digest: sha256:c200800e313bf69d284a12977b15ee50ebfae9a1db877377dc39310afd567247
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 303
-    endLine: 359
-    digest: sha256:3c7dcbf8d112b6192c11ffd204aba2aaea63a378a5d21192906d727434acaee8
+    startLine: 304
+    endLine: 360
+    digest: sha256:17ac781074eb9dfc1a21e045a071b419e86cf292390af0209f1e8e7050bd26da
     certainty: static
   - path: bawan/backtest/engine.py
-    startLine: 97
-    endLine: 114
-    digest: sha256:ace66252a8a6e10572070ed35a0195cef9ab3c241b4f652de546afe611816254
+    startLine: 98
+    endLine: 115
+    digest: sha256:0541481f6ef24c4fa8404f67e04c9104b8c2d80caaae5a2c345bc82d7812fc55
     certainty: static
 edges: []
 review:

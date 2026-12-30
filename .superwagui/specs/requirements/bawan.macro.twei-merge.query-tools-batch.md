@@ -16,8 +16,8 @@ sources:
     certainty: static
   - path: bawan/macro/queries.py
     startLine: 16
-    endLine: 22
-    digest: sha256:bd3682313fc77635fb5f50700d4f7f21c5e88ceb19e0c442bca148871724ec1c
+    endLine: 20
+    digest: sha256:e195ac543e7362c0917f631172e155411f2730a93b7d672ffb35dd7d82b63a88
     certainty: static
 edges: []
 review:

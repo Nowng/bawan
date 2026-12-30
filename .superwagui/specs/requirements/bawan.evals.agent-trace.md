@@ -14,14 +14,14 @@ sources:
     digest: sha256:2f560d0c84c1120b82c8b11d2ad892b82b5d304f5dd2524d725a28d7c29cd101
     certainty: static
   - path: bawan/evals/tool_surface/agent_trace.py
-    startLine: 162
-    endLine: 195
-    digest: sha256:25bfe9692c1b1cb837eda59bb8f3215a67f7b0882a0c221b160a4465ff1d7914
+    startLine: 160
+    endLine: 193
+    digest: sha256:cd170a283e567636ff59fa3d248c5c3b2680c73a8f7dea5c4a140f9e8699c1cd
     certainty: static
   - path: bawan/evals/tool_surface/agent_trace.py
     startLine: 141
-    endLine: 151
-    digest: sha256:db0f0fc9fe9333098366715f19c4dadeb75fd95a9719de0e986d21bfc0465469
+    endLine: 149
+    digest: sha256:154e8313b2b4a70143525d3822d672f0150ffa8a39b5d2b19a36c0f2fa18f6b7
     certainty: static
 edges: []
 review:

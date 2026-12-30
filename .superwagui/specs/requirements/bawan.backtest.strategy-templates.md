@@ -9,9 +9,9 @@ confidence: 0.85
 title: Strategy Templates
 sources:
   - path: bawan/backtest/strategies/templates.py
-    startLine: 349
-    endLine: 365
-    digest: sha256:47b3b6c44f5f198b30d85afe430858d8ee689b83677440526cf3b0622e473eca
+    startLine: 365
+    endLine: 382
+    digest: sha256:d8b5d65923786370f9067019fbad64e7d2ac6e33e7059879ebd0dcdac50659c7
     certainty: static
   - path: bawan/backtest/strategies/templates.py
     startLine: 320

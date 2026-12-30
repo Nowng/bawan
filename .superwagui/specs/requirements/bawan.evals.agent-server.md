@@ -9,14 +9,14 @@ confidence: 0.85
 title: Agent Server
 sources:
   - path: bawan/evals/tool_surface/agent_server.py
-    startLine: 39
-    endLine: 66
-    digest: sha256:8675d6ad213b6b38e65c24a57729af0b6e7ae9ed242bee5ef3c710ec16bcccaf
+    startLine: 37
+    endLine: 62
+    digest: sha256:2f88e31c51c245d5d188b530d853b909209693db6c2bc277e712d8ea0999af4a
     certainty: static
   - path: bawan/evals/tool_surface/agent_server.py
     startLine: 29
-    endLine: 36
-    digest: sha256:433fae5639f138867763200ac63250a80a3d674502671582ea8d601d75cb3cb0
+    endLine: 34
+    digest: sha256:ab0315de35aff2b378b226cc5467d6feb6d9e696705dbce3163c38384cbc97a9
     certainty: static
 edges: []
 review:

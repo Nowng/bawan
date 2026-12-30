@@ -15,8 +15,8 @@ sources:
     certainty: static
   - path: bawan/technical/ta_tools.py
     startLine: 122
-    endLine: 171
-    digest: sha256:618e22dc6bb0c7443d5eb284139e31db9be81e236033c8ad4843b009deadf3aa
+    endLine: 170
+    digest: sha256:a647d16f2ad853f13c7cff0be339084c67727cb49bfb8179a79a4ce1476badb5
     certainty: static
 edges:
   - type: related_to
