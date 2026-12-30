@@ -8,15 +8,10 @@ origin: explicit
 confidence: 0.9
 title: 合并 FINMIND token resolver
 sources:
-  - path: bawan/research/config.py
-    startLine: 102
-    endLine: 106
-    digest: sha256:3071f11b46b9f8cbdc6c52a36a0a15479bd1c2aa2eaec729b03a525de9be6f4f
-    certainty: static
-  - path: bawan/derivatives/options/live_source.py
-    startLine: 154
-    endLine: 156
-    digest: sha256:22e2c2e8c6fa2a8cbb8e476b5554dc01861188ccb1197b65e5871a7dcace70a5
+  - path: bawan/platform/finmind_token.py
+    startLine: 21
+    endLine: 28
+    digest: sha256:12036b9d829ab30813a959329e23b71a3fd488fad2fb91438e4219bc2c9222aa
     certainty: static
 edges: []
 review:
@@ -24,6 +19,16 @@ review:
     by: Nowng
     action: create
     note: 來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-6）
+  - at: 2026-12-30
+    by: agent
+    action: edit
+    note: "2026-12-30: T3 implemented — removed duplicate resolvers
+      (research/config.py _resolve_finmind_api_token @102-106,
+      derivatives/options/live_source.py _resolve_finmind_token @154-156);
+      shared bawan/platform/finmind_token.py resolve_finmind_token()
+      -> SecretStr|None added (config.py finmind_api_token default_factory;
+      live_source.py unwraps at call site). Citations re-anchored to the
+      shared resolver. Behavior unchanged."
 ---
 
 WHERE research config 與 derivatives options live_source 需解析 FINMIND API token，THE SYSTEM SHALL 使用單一共享 resolver（bawan/research/config.py:105 `_resolve_finmind_api_token() -> SecretStr|None` 與 bawan/derivatives/options/live_source.py:155 `_resolve_finmind_token() -> str|None` 合并），回傳 `SecretStr`、call site 自行 unwrap——消除重複實作，解析行為不變。

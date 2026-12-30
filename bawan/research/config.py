@@ -77,13 +77,13 @@ bawan/p4e-porting-contract.md.
 # P4a port: verbatim from maverick-mcp/maverick/research/config.py (spec node bawan.research.config).
 # Import adaptations per bawan/p4-porting-contract.md §1; all other lines identical.
 
-import os  # P4e addition (R6)
 from functools import lru_cache
 from typing import Literal
 
 from pydantic import BaseModel, Field, SecretStr, field_validator
 
 from bawan.platform.config import _clean_env, _env_float, _env_int, _env_str
+from bawan.platform.finmind_token import resolve_finmind_token
 from bawan.research.types import ResearchDepth
 
 _DEPTH_TIMEOUT_SECONDS: dict[ResearchDepth, float] = {
@@ -99,13 +99,6 @@ def _resolve_exa_api_key() -> SecretStr | None:
     return SecretStr(value) if value is not None else None
 
 
-def _resolve_finmind_api_token() -> SecretStr | None:
-    """P4e addition (impl-map R6): FINMIND_API_TOKEN wiring for the additive
-    FinMind TW-news provider."""
-    raw = os.environ.get("FINMIND_API_TOKEN", "").strip()
-    return SecretStr(raw) if raw else None
-
-
 SearchBackend = Literal["exa", "searxng"]
 """Which web search provider backs the research tools. `exa` needs `EXA_API_KEY`;
 `searxng` needs `SEARXNG_BASE_URL` (a self-hosted instance with the JSON format
@@ -114,8 +107,8 @@ enabled) and no key."""
 
 class ResearchSettings(BaseModel):
     exa_api_key: SecretStr | None = Field(default_factory=_resolve_exa_api_key)
-    finmind_api_token: SecretStr | None = Field(  # P4e addition (R6)
-        default_factory=_resolve_finmind_api_token
+    finmind_api_token: SecretStr | None = Field(  # P4e addition (R6); tech-debt 0.6 共享 resolver
+        default_factory=resolve_finmind_token
     )
     search_backend: SearchBackend = Field(
         default_factory=lambda: _env_str("RESEARCH_SEARCH_BACKEND", "exa"),

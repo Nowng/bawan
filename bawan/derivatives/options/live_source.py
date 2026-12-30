@@ -25,13 +25,13 @@ import asyncio
 import calendar
 import logging
 import math
-import os
 import re
 import statistics
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
 from bawan.platform.config import HttpSettings, get_platform_settings
+from bawan.platform.finmind_token import resolve_finmind_token
 from bawan.platform.http_async import create_client, request_resilient
 
 if TYPE_CHECKING:
@@ -151,11 +151,6 @@ def _positive_float(value: Any) -> float | None:
     return f if math.isfinite(f) and f > 0 else None
 
 
-def _resolve_finmind_token() -> str | None:
-    raw = os.environ.get("FINMIND_API_TOKEN", "").strip()
-    return raw or None
-
-
 async def fetch_txo_settlements(
     trade_date: date,
     contract_month: str,
@@ -174,7 +169,10 @@ async def fetch_txo_settlements(
     FinMind token 缺席或回非 200 時擲 ``RuntimeError``。
     """
     match = _token_matcher(contract_month)  # 先驗證 token 形状（ValueError）
-    tok = token if token is not None else _resolve_finmind_token()
+    tok = token  # tech-debt 0.6：共享 resolver 回 SecretStr，call site 自行 unwrap
+    if tok is None:
+        secret = resolve_finmind_token()
+        tok = secret.get_secret_value() if secret is not None else None
     if not tok:
         raise RuntimeError("FINMIND_API_TOKEN is not set; cannot fetch live option settlements")
     settings = http_settings or get_platform_settings().http
