@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit regime-switched trend and reversion signals
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 321
-    endLine: 360
+    startLine: 307
+    endLine: 346
     digest: sha256:c413ba2342013a46597c52e31dbfee139603290528fc3f60b756eda435ff8f6d
     certainty: static
 edges: []

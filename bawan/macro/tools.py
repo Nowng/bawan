@@ -13,6 +13,11 @@ specs ``bawan.macro.twei-merge.{query,analytics}-tools-batch``.
 Division of labour vs ``bawan.market_data.macro``: that sub-domain wraps LIVE HTTP
 APIs (NDC signal table, exchange rates); this domain reads the LOCAL SQLite cache —
 7 official feeds with long/rolling history, refreshed via ``macro_sync``.
+
+T10 (bawan.tech-debt.p3.macro-db-session): each tool body lives in a module-level
+``_macro_*`` function using the shared :func:`bawan.macro.db.db_session` context
+manager; the registered closures keep their twei-verbatim signatures/docstrings
+(fastmcp derives schemas from them) and delegate in one line. Zero behavior change.
 """
 
 from __future__ import annotations
@@ -26,6 +31,143 @@ from ..platform.decorators import handle_api_errors
 from . import analytics, db, queries
 from . import sync as sync_mod
 
+# ------------------------------------------------- per-tool bodies (15)
+
+def _macro_sync(db_path: Path, sources: list[str] | None = None) -> list[dict]:
+    with db.db_session(db_path) as conn:
+        return sync_mod.sync_all(conn, sources)
+
+
+def _macro_sync_status(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return queries.sync_status(conn)
+
+
+def _macro_search_indicators(db_path: Path, query: str, limit: int = 20) -> list[dict]:
+    with db.db_session(db_path) as conn:
+        return queries.search_indicators(conn, query, limit)
+
+
+def _macro_describe_indicator(db_path: Path, source: str, code: str) -> dict | None:
+    with db.db_session(db_path) as conn:
+        ind = queries.get_indicator(conn, source, code)
+        if ind is None:
+            return None
+        n = conn.execute(
+            "SELECT COUNT(*) AS n, COUNT(value) AS nv FROM obs WHERE indicator_id = ?",
+            (ind["id"],),
+        ).fetchone()
+        ind["obs_count"] = n["n"]
+        ind["obs_non_null"] = n["nv"]
+        return ind
+
+
+def _macro_get_series(
+    db_path: Path,
+    source: str,
+    code: str,
+    start: str | None = None,
+    end: str | None = None,
+    dims: dict | None = None,
+    limit: int = 1000,
+) -> list[dict]:
+    with db.db_session(db_path) as conn:
+        ind = queries.get_indicator(conn, source, code)
+        if ind is None:
+            return []
+        dim_tuple = tuple((dims or {}).get(d) for d in ("Table1", "Table2", "Table3", "Table4"))
+        if dims and not any(v is not None for v in dim_tuple):
+            return []
+        return queries.get_observations(
+            conn, ind["id"], start=start, end=end, limit=limit, dims=dim_tuple
+        )
+
+
+def _macro_compare(
+    db_path: Path, series: list[dict], start: str | None = None, end: str | None = None
+) -> list[dict]:
+    import pandas as pd
+
+    with db.db_session(db_path) as conn:
+        frames: dict[str, pd.Series] = {}
+        for spec in series:
+            ind = queries.get_indicator(conn, spec["source"], spec["code"])
+            if ind is None:
+                continue
+            dims = spec.get("dims") or {}
+            dim_tuple = tuple(dims.get(d) for d in ("Table1", "Table2", "Table3", "Table4"))
+            rows = queries.get_observations(
+                conn, ind["id"], start=start, end=end, limit=100_000,
+                dims=dim_tuple if any(v is not None for v in dim_tuple) else None,
+            )
+            key = f"{spec['source']}:{spec['code']}"
+            if dims:
+                key += ":" + ",".join(f"{k}={v}" for k, v in sorted(dims.items()))
+            frames[key] = pd.Series(
+                {r["date"]: r["value"] for r in rows}, dtype=float
+            )
+        if not frames:
+            return []
+        df = pd.DataFrame(frames).sort_index()
+        out = [{"date": idx, **{c: (None if pd.isna(v) else v) for c, v in row.items()}}
+               for idx, row in df.iterrows()]
+        out.append({"_columns": list(frames)})
+        return out
+
+
+def _macro_latest(db_path: Path, source: str | None = None, limit: int = 50) -> list[dict]:
+    with db.db_session(db_path) as conn:
+        return queries.latest_values(conn, source=source, limit=limit)
+
+
+def _macro_business_cycle(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.business_cycle(conn)
+
+
+def _macro_export_momentum(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.export_momentum(conn)
+
+
+def _macro_term_structure(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.term_structure(conn)
+
+
+def _macro_credit_conditions(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.credit_conditions(conn)
+
+
+def _macro_market_valuation(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.market_valuation(conn)
+
+
+def _macro_market_sentiment(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.market_sentiment(conn)
+
+
+def _macro_global_environment(db_path: Path) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.global_environment(conn)
+
+
+def _macro_derive(
+    db_path: Path,
+    legs: list[dict],
+    op: str,
+    window: int | None = None,
+    weights: dict | None = None,
+    threshold: float | None = None,
+) -> dict:
+    with db.db_session(db_path) as conn:
+        return analytics.derive(conn, legs, op, window=window, weights=weights, threshold=threshold)
+
+
+# ------------------------------------------------- registration (thin closures)
 
 def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
     """Register the 15 macro-cache tools.
@@ -50,11 +192,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
         Args:
             sources: 要同步的來源代號列表；預設 None＝全部 7 個
         """
-        conn = db.connect(db_path)
-        try:
-            return sync_mod.sync_all(conn, sources)
-        finally:
-            conn.close()
+        return _macro_sync(db_path, sources)
 
     @mcp.tool
     @handle_api_errors()
@@ -63,11 +201,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：各來源狀態列（來源、最後成功時間、列數等）
         """
-        conn = db.connect(db_path)
-        try:
-            return queries.sync_status(conn)
-        finally:
-            conn.close()
+        return _macro_sync_status(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -80,11 +214,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
             query: 關鍵字（如「出口」「本益比」「燈號」）
             limit: 回傳筆數上限（預設 20）
         """
-        conn = db.connect(db_path)
-        try:
-            return queries.search_indicators(conn, query, limit)
-        finally:
-            conn.close()
+        return _macro_search_indicators(db_path, query, limit)
 
     @mcp.tool
     @handle_api_errors()
@@ -97,20 +227,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
             source: 來源代號（如 cbc、ndc、customs）
             code: 指標代碼（如 EG43M01）
         """
-        conn = db.connect(db_path)
-        try:
-            ind = queries.get_indicator(conn, source, code)
-            if ind is None:
-                return None
-            n = conn.execute(
-                "SELECT COUNT(*) AS n, COUNT(value) AS nv FROM obs WHERE indicator_id = ?",
-                (ind["id"],),
-            ).fetchone()
-            ind["obs_count"] = n["n"]
-            ind["obs_non_null"] = n["nv"]
-            return ind
-        finally:
-            conn.close()
+        return _macro_describe_indicator(db_path, source, code)
 
     @mcp.tool
     @handle_api_errors()
@@ -134,19 +251,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
             dims: 維度名→值（如 {"Table1": "業務證"}）；多維度來源需指定
             limit: 回傳筆數上限（預設 1000）
         """
-        conn = db.connect(db_path)
-        try:
-            ind = queries.get_indicator(conn, source, code)
-            if ind is None:
-                return []
-            dim_tuple = tuple((dims or {}).get(d) for d in ("Table1", "Table2", "Table3", "Table4"))
-            if dims and not any(v is not None for v in dim_tuple):
-                return []
-            return queries.get_observations(
-                conn, ind["id"], start=start, end=end, limit=limit, dims=dim_tuple
-            )
-        finally:
-            conn.close()
+        return _macro_get_series(db_path, source, code, start, end, dims, limit)
 
     @mcp.tool
     @handle_api_errors()
@@ -160,36 +265,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
             start: 起始日期（含），預設 None＝不限
             end: 截止日期（含），預設 None＝不限
         """
-        import pandas as pd
-
-        conn = db.connect(db_path)
-        try:
-            frames: dict[str, pd.Series] = {}
-            for spec in series:
-                ind = queries.get_indicator(conn, spec["source"], spec["code"])
-                if ind is None:
-                    continue
-                dims = spec.get("dims") or {}
-                dim_tuple = tuple(dims.get(d) for d in ("Table1", "Table2", "Table3", "Table4"))
-                rows = queries.get_observations(
-                    conn, ind["id"], start=start, end=end, limit=100_000,
-                    dims=dim_tuple if any(v is not None for v in dim_tuple) else None,
-                )
-                key = f"{spec['source']}:{spec['code']}"
-                if dims:
-                    key += ":" + ",".join(f"{k}={v}" for k, v in sorted(dims.items()))
-                frames[key] = pd.Series(
-                    {r["date"]: r["value"] for r in rows}, dtype=float
-                )
-            if not frames:
-                return []
-            df = pd.DataFrame(frames).sort_index()
-            out = [{"date": idx, **{c: (None if pd.isna(v) else v) for c, v in row.items()}}
-                   for idx, row in df.iterrows()]
-            out.append({"_columns": list(frames)})
-            return out
-        finally:
-            conn.close()
+        return _macro_compare(db_path, series, start, end)
 
     @mcp.tool
     @handle_api_errors()
@@ -202,11 +278,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
             source: 限定來源代號；預設 None＝全部來源
             limit: 回傳筆數上限（預設 50）
         """
-        conn = db.connect(db_path)
-        try:
-            return queries.latest_values(conn, source=source, limit=limit)
-        finally:
-            conn.close()
+        return _macro_latest(db_path, source, limit)
 
     # ------------------------------------------------- analysis tools (8)
 
@@ -222,11 +294,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：儀表板 dict（燈號、分數、各指標群、相位、signals）
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.business_cycle(conn)
-        finally:
-            conn.close()
+        return _macro_business_cycle(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -235,11 +303,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：動能結構化證據 dict 與 signals 旗標（非投資建議）
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.export_momentum(conn)
-        finally:
-            conn.close()
+        return _macro_export_momentum(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -249,11 +313,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：曲線結構化證據 dict 與 signals 旗標（非投資建議）
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.term_structure(conn)
-        finally:
-            conn.close()
+        return _macro_term_structure(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -263,11 +323,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：信用環境結構化證據 dict 與 signals 旗標（非投資建議）
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.credit_conditions(conn)
-        finally:
-            conn.close()
+        return _macro_credit_conditions(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -280,11 +336,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：listed／otc 各自的估值指標 dict（含 pct_rank）與 signals
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.market_valuation(conn)
-        finally:
-            conn.close()
+        return _macro_market_valuation(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -297,11 +349,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：情緒儀表板 dict 與 signals
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.market_sentiment(conn)
-        finally:
-            conn.close()
+        return _macro_market_sentiment(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -311,11 +359,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
 
         回傳：國際環境結構化證據 dict 與 signals 旗標（非投資建議）
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.global_environment(conn)
-        finally:
-            conn.close()
+        return _macro_global_environment(db_path)
 
     @mcp.tool
     @handle_api_errors()
@@ -338,8 +382,4 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
             weights: composite 專用：{leg_label: weight}
             threshold: composite 專用：偵測穿越的門檻值
         """
-        conn = db.connect(db_path)
-        try:
-            return analytics.derive(conn, legs, op, window=window, weights=weights, threshold=threshold)
-        finally:
-            conn.close()
+        return _macro_derive(db_path, legs, op, window, weights, threshold)

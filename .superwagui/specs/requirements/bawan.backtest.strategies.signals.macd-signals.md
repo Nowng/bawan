@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit MACD signal-line crossover entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 149
-    endLine: 170
+    startLine: 135
+    endLine: 156
     digest: sha256:a52589235ffb50e7ad1607c8c121d6c1ed23114e2d0de4e7690d0279175385fd
     certainty: static
 edges: []

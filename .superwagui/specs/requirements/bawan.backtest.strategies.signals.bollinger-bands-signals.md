@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit Bollinger band entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 173
-    endLine: 187
+    startLine: 159
+    endLine: 173
     digest: sha256:30e4d106c64acab18f13e6c1fef7a151b5eb25cfc10f5959051c723903481930
     certainty: static
 edges: []

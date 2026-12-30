@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit momentum threshold entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 190
-    endLine: 202
+    startLine: 176
+    endLine: 188
     digest: sha256:7aad529c7c3ab80da5d59fe5a488f34816de5e9e309289d3344d4b11e01c5466
     certainty: static
 edges: []

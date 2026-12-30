@@ -9,8 +9,8 @@ confidence: 0.9
 title: Detect strict upward series crossings
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 414
-    endLine: 420
+    startLine: 400
+    endLine: 406
     digest: sha256:60e88ce79bccbf567a7e1b45fa0a9529aef03a5273000d9fac495154e0219613
     certainty: static
 edges: []

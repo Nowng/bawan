@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit stochastic %K/%D cross signals
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 479
-    endLine: 515
+    startLine: 465
+    endLine: 501
     digest: sha256:c65f05fe9167ac71b4e79b990fc3dfbb2c135dfbc48fc7aede5e35ebecf7e027
     certainty: static
 edges: []

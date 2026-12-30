@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit Bollinger breakout hold-state signals
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 456
-    endLine: 476
+    startLine: 442
+    endLine: 462
     digest: sha256:e49dba8fc88c69c91af3b83167e43b764508f4a782fd9f946e6e91c2acc32784
     certainty: static
 edges: []

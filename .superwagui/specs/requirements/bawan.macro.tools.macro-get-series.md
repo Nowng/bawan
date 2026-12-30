@@ -9,9 +9,9 @@ confidence: 0.9
 title: Fetch cached observations for one indicator
 sources:
   - path: bawan/macro/tools.py
-    startLine: 117
-    endLine: 149
-    digest: sha256:ddab77627a00f7c0f733f41c1d0f2e953eb0371de4a616f9baaa53adfde931f4
+    startLine: 234
+    endLine: 254
+    digest: sha256:33ad13c7bf6af0d9c618b3e3030f943800fbdaaa066fabaeab1613d3cbd84d3f
     certainty: static
 edges: []
 review:

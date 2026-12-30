@@ -9,8 +9,8 @@ confidence: 0.9
 title: Convert entry/exit events to held state
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 431
-    endLine: 442
+    startLine: 417
+    endLine: 428
     digest: sha256:c1770b57c7d6319dbfc7d83b7454abd81c7d02320351a78c2e2487d953f719de
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit volume-confirmed momentum entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 263
-    endLine: 288
+    startLine: 249
+    endLine: 274
     digest: sha256:8ed684eee4acf46df12811353d527a6d0bdfec8a2dfb3e1ffcc3c11f286b9a66
     certainty: static
 edges: []

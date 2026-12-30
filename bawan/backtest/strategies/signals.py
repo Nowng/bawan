@@ -53,6 +53,7 @@ unambiguous positional lookups -- identical numeric output, no warning.
 # (spec node bawan.p3.backtest-strategy).
 # Import adaptations per docs/porting/p3a-porting-contract.md §1; all other lines identical.
 
+from collections.abc import Callable
 from typing import Any
 
 import numpy as np
@@ -69,6 +70,11 @@ def generate_signals(
     `sma_crossover` are accepted as aliases for the same branch, matching
     the legacy `strategy_type in ["sma_cross", "sma_crossover"]` check.
 
+    T11 (bawan.tech-debt.p3.signals-dispatch-table): the 14-branch if/elif
+    chain became a `_DISPATCH` table lookup (defined at module bottom, after
+    the helpers). The signal math in the helpers is untouched — P3a
+    verbatim-port contract still holds.
+
     Raises:
         ValueError: `frame` has no `close` column, or `strategy_type` is
             not one of the known types.
@@ -79,36 +85,16 @@ def generate_signals(
         )
     close = frame["close"]
 
-    if strategy_type in ("sma_cross", "sma_crossover"):
-        return _sma_crossover_signals(close, params)
-    elif strategy_type == "rsi":
-        return _rsi_signals(close, params)
-    elif strategy_type == "macd":
-        return _macd_signals(close, params)
-    elif strategy_type == "bollinger":
-        return _bollinger_bands_signals(close, params)
-    elif strategy_type == "momentum":
-        return _momentum_signals(close, params)
-    elif strategy_type == "ema_cross":
-        return _ema_crossover_signals(close, params)
-    elif strategy_type == "mean_reversion":
-        return _mean_reversion_signals(close, params)
-    elif strategy_type == "breakout":
-        return _breakout_signals(close, params)
-    elif strategy_type == "volume_momentum":
-        return _volume_momentum_signals(frame, params)
-    elif strategy_type == "online_learning":
-        return _online_learning_signals(frame, params)
-    elif strategy_type == "regime_aware":
-        return _regime_aware_signals(frame, params)
-    elif strategy_type == "ensemble":
-        return _ensemble_signals(frame, params)
-    elif strategy_type == "bbands_breakout":
-        return _bbands_breakout_signals(close, params)
-    elif strategy_type == "stochastic_cross":
-        return _stochastic_cross_signals(frame, params)
-    else:
+    handler = _DISPATCH.get(strategy_type)
+    if handler is None:
         raise ValueError(f"Unknown strategy type: {strategy_type}")
+
+    # Strategies listed in _FRAME_INPUT_STRATEGIES consume the full frame;
+    # every other handler receives just the close column (as before).
+    data: pd.Series | pd.DataFrame = (
+        frame if strategy_type in _FRAME_INPUT_STRATEGIES else close
+    )
+    return handler(data, params)
 
 
 def _sma_crossover_signals(
@@ -513,3 +499,42 @@ def _stochastic_cross_signals(
     exit_ = _crossed_below(percent_k, percent_d) & (percent_k > overbought)
     state = _hold_state(entry, exit_)
     return _state_transitions(state)
+
+
+# ---------------------------------------------------------------------------
+# T11 (bawan.tech-debt.p3.signals-dispatch-table): dispatch table replacing
+# the 14-branch if/elif chain in `generate_signals`. Keys match the legacy
+# `strategy_type` strings verbatim (including the `sma_cross` alias).
+# Strategies in _FRAME_INPUT_STRATEGIES consume the full frame; every other
+# handler receives just the close column.
+# ---------------------------------------------------------------------------
+
+_FRAME_INPUT_STRATEGIES: frozenset[str] = frozenset(
+    {
+        "volume_momentum",
+        "online_learning",
+        "regime_aware",
+        "ensemble",
+        "stochastic_cross",
+    }
+)
+
+_DispatchHandler = Callable[..., tuple[pd.Series, pd.Series]]
+
+_DISPATCH: dict[str, _DispatchHandler] = {
+    "sma_cross": _sma_crossover_signals,
+    "sma_crossover": _sma_crossover_signals,
+    "rsi": _rsi_signals,
+    "macd": _macd_signals,
+    "bollinger": _bollinger_bands_signals,
+    "momentum": _momentum_signals,
+    "ema_cross": _ema_crossover_signals,
+    "mean_reversion": _mean_reversion_signals,
+    "breakout": _breakout_signals,
+    "bbands_breakout": _bbands_breakout_signals,
+    "volume_momentum": _volume_momentum_signals,
+    "online_learning": _online_learning_signals,
+    "regime_aware": _regime_aware_signals,
+    "ensemble": _ensemble_signals,
+    "stochastic_cross": _stochastic_cross_signals,
+}

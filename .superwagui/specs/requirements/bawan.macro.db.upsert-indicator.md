@@ -9,8 +9,8 @@ confidence: 0.9
 title: Upsert an indicator catalogue row
 sources:
   - path: bawan/macro/db.py
-    startLine: 101
-    endLine: 142
+    startLine: 117
+    endLine: 158
     digest: sha256:6d64595a8f87b5a4bc2e3d3b3faa0717bf28fdecc6f517c5cc2f8b1a671debf3
     certainty: static
 edges: []

@@ -9,9 +9,9 @@ confidence: 0.9
 title: Return latest observations per indicator
 sources:
   - path: bawan/macro/tools.py
-    startLine: 196
-    endLine: 209
-    digest: sha256:3fd951d199b027f4858f1cd926784dbdb831833e6c30dc74c83b778194165b87
+    startLine: 272
+    endLine: 281
+    digest: sha256:b4ea2809b037065b184af471ba46f7d8d39c234d1d87b75043fe0505dad7dc06
     certainty: static
 edges: []
 review:

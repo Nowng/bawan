@@ -9,8 +9,8 @@ confidence: 0.9
 title: Upsert one macro observation
 sources:
   - path: bawan/macro/db.py
-    startLine: 145
-    endLine: 164
+    startLine: 161
+    endLine: 180
     digest: sha256:b60bd26ab041b58aa426b27c12f36152f9d2de4d1f74df64e524d8bb8e64dea3
     certainty: static
 edges: []

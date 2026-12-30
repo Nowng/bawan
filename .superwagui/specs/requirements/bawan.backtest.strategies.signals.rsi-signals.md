@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit RSI oversold entries and overbought exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 132
-    endLine: 146
+    startLine: 118
+    endLine: 132
     digest: sha256:e7a6b071e0ca123900d9d230212849443c86080fb32795d0f993a369e143f207
     certainty: static
 edges: []

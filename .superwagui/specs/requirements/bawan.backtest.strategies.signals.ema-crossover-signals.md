@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit EMA crossover entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 205
-    endLine: 220
+    startLine: 191
+    endLine: 206
     digest: sha256:932cae67c6f00088289deac38c31013e9c7a81ec744b7c4b0568fde60e59a9de
     certainty: static
 edges: []

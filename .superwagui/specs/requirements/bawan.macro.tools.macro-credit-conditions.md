@@ -9,9 +9,9 @@ confidence: 0.9
 title: Report the credit-conditions dashboard
 sources:
   - path: bawan/macro/tools.py
-    startLine: 260
-    endLine: 270
-    digest: sha256:28fc581240dcbc791a913c0a90f2e3841b967b4099d42adf1d605fea1288ebcd
+    startLine: 320
+    endLine: 326
+    digest: sha256:175bb8a84cc29835224396ba46a634b8af74b27500531a28ec6d25399bda9076
     certainty: static
 edges: []
 review:

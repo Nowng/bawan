@@ -9,9 +9,9 @@ confidence: 0.9
 title: signals dispatch table 重構
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 63
-    endLine: 111
-    digest: sha256:7d4ce53fcbfb7c6eac24948b6418dbbca2bedadf67e917c012c6d4887ee310f0
+    startLine: 64
+    endLine: 97
+    digest: sha256:ee0ddfa02fab10d9d77fbf6555e5f55e751054ad41edcfafca98a62d1507a6b4
     certainty: static
 edges: []
 review:

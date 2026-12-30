@@ -9,8 +9,8 @@ confidence: 0.9
 title: Read a metadata value
 sources:
   - path: bawan/macro/db.py
-    startLine: 190
-    endLine: 192
+    startLine: 206
+    endLine: 208
     digest: sha256:799e8cc9e7e434b50d14065d8fd4cb9fb5b1d1f5fec18687fe13093322b07b13
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit majority-vote ensemble signals
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 363
-    endLine: 406
+    startLine: 349
+    endLine: 392
     digest: sha256:0f9e6869356a76e3bc660ef2e0fdbbbb477235056d786c2483c665fe4f9d3319
     certainty: static
 edges: []

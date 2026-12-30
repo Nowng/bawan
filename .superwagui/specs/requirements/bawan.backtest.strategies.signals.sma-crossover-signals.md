@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit SMA crossover entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 114
-    endLine: 129
+    startLine: 100
+    endLine: 115
     digest: sha256:966dfa34fa898fc97316f0cc18bfdb2078bb9d4f6ebc31677695d81c78fd2b56
     certainty: static
 edges: []

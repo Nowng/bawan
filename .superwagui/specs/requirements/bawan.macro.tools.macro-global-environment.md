@@ -9,9 +9,9 @@ confidence: 0.9
 title: Report the global macro environment
 sources:
   - path: bawan/macro/tools.py
-    startLine: 308
-    endLine: 318
-    digest: sha256:03b6b66e1493c17a1a7f173cdbd39b8af63a91f380dd00d8a72e723c6ab18fa8
+    startLine: 356
+    endLine: 362
+    digest: sha256:193fe6aadcd3398b271c5ce418c753bf07518b736d8e607df287fd8276acf3e7
     certainty: static
 edges: []
 review:

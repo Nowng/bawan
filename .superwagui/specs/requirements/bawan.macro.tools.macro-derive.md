@@ -9,9 +9,9 @@ confidence: 0.9
 title: Compute custom derived series from the cache
 sources:
   - path: bawan/macro/tools.py
-    startLine: 322
-    endLine: 345
-    digest: sha256:9c5e59ea8ff99d07df7ef422b33921f1fa5b6e7c4439514e2c16704eb0ddbb88
+    startLine: 366
+    endLine: 385
+    digest: sha256:755380cfa857ff71d5d50c4d5e9da3bf0723595a55713e2d34e4e80958a71065
     certainty: static
 edges: []
 review:

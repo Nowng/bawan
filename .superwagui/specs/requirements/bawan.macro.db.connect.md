@@ -9,8 +9,8 @@ confidence: 0.9
 title: Open the macro database and ensure its schema
 sources:
   - path: bawan/macro/db.py
-    startLine: 92
-    endLine: 98
+    startLine: 94
+    endLine: 100
     digest: sha256:692c5f6400d825a51b9ee13a19efe92874ff84001dcdcdfcf252dde91d602a4b
     certainty: static
 edges: []

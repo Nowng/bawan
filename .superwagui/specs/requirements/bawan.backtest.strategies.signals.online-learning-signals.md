@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit adaptive-threshold online learning signals
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 291
-    endLine: 318
+    startLine: 277
+    endLine: 304
     digest: sha256:150a97d4bb1dceb6266770daf13ba4757cddf34e4a28091838ccfeccc9b986e4
     certainty: static
 edges: []

@@ -9,8 +9,8 @@ confidence: 0.9
 title: Emit rolling channel breakout entries and exits
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 247
-    endLine: 260
+    startLine: 233
+    endLine: 246
     digest: sha256:0f30c356685e573d63590aad710a7d75fb29dbbadf4314059ddc1cd8e2624fd1
     certainty: static
 edges: []

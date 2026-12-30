@@ -11,6 +11,8 @@
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = """
@@ -96,6 +98,20 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
     return conn
+
+
+@contextmanager
+def db_session(path: str | Path) -> Iterator[sqlite3.Connection]:
+    """Shared session helper: yield an open connection, always close on exit.
+
+    Eliminates the per-tool ``conn = connect(...); try/finally: conn.close()``
+    boilerplate (T10 / bawan.tech-debt.p3.macro-db-session).
+    """
+    conn = connect(path)
+    try:
+        yield conn
+    finally:
+        conn.close()
 
 
 def upsert_indicator(

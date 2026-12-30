@@ -9,68 +9,68 @@ confidence: 0.85
 title: Backtest Signal Generation
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 173
-    endLine: 187
+    startLine: 159
+    endLine: 173
     digest: sha256:30e4d106c64acab18f13e6c1fef7a151b5eb25cfc10f5959051c723903481930
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 247
-    endLine: 260
+    startLine: 233
+    endLine: 246
     digest: sha256:0f30c356685e573d63590aad710a7d75fb29dbbadf4314059ddc1cd8e2624fd1
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 190
-    endLine: 202
+    startLine: 176
+    endLine: 188
     digest: sha256:7aad529c7c3ab80da5d59fe5a488f34816de5e9e309289d3344d4b11e01c5466
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 321
-    endLine: 360
+    startLine: 307
+    endLine: 346
     digest: sha256:c413ba2342013a46597c52e31dbfee139603290528fc3f60b756eda435ff8f6d
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 63
-    endLine: 111
-    digest: sha256:7d4ce53fcbfb7c6eac24948b6418dbbca2bedadf67e917c012c6d4887ee310f0
+    startLine: 64
+    endLine: 97
+    digest: sha256:ee0ddfa02fab10d9d77fbf6555e5f55e751054ad41edcfafca98a62d1507a6b4
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 149
-    endLine: 170
+    startLine: 135
+    endLine: 156
     digest: sha256:a52589235ffb50e7ad1607c8c121d6c1ed23114e2d0de4e7690d0279175385fd
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 205
-    endLine: 220
+    startLine: 191
+    endLine: 206
     digest: sha256:932cae67c6f00088289deac38c31013e9c7a81ec744b7c4b0568fde60e59a9de
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 173
-    endLine: 187
+    startLine: 159
+    endLine: 173
     digest: sha256:30e4d106c64acab18f13e6c1fef7a151b5eb25cfc10f5959051c723903481930
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 263
-    endLine: 288
+    startLine: 249
+    endLine: 274
     digest: sha256:8ed684eee4acf46df12811353d527a6d0bdfec8a2dfb3e1ffcc3c11f286b9a66
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 291
-    endLine: 318
+    startLine: 277
+    endLine: 304
     digest: sha256:150a97d4bb1dceb6266770daf13ba4757cddf34e4a28091838ccfeccc9b986e4
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 114
-    endLine: 129
+    startLine: 100
+    endLine: 115
     digest: sha256:966dfa34fa898fc97316f0cc18bfdb2078bb9d4f6ebc31677695d81c78fd2b56
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 114
-    endLine: 129
+    startLine: 100
+    endLine: 115
     digest: sha256:966dfa34fa898fc97316f0cc18bfdb2078bb9d4f6ebc31677695d81c78fd2b56
     certainty: static
   - path: bawan/backtest/strategies/signals.py
-    startLine: 263
-    endLine: 288
+    startLine: 249
+    endLine: 274
     digest: sha256:8ed684eee4acf46df12811353d527a6d0bdfec8a2dfb3e1ffcc3c11f286b9a66
     certainty: static
 edges: []

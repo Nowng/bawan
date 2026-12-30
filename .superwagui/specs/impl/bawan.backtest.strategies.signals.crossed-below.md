@@ -9,8 +9,8 @@ confidence: 0.9
 title: Detect strict downward series crossings
 sources:
   - path: bawan/backtest/strategies/signals.py
-    startLine: 423
-    endLine: 428
+    startLine: 409
+    endLine: 414
     digest: sha256:e6e5db23a507c3efa996a97d7298a18378be19dce6714e5f0d7f41bf1a0734b4
     certainty: static
 edges: []
