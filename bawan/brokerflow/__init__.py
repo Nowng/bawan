@@ -38,7 +38,7 @@ def register_tools(registrar: ToolRegistrar, client: BsrClient | None = None) ->
 
     dddocr 缺席：零註冊＋一行 warning，永不 raise；存在：lazy wiring（沿
     ``bawan/market_data/history/__init__.py`` 前例——settings→engine→schema→
-    service→configure，函式內解析、import 此包永不触 DB）後委派 ``tools.register_tools``。
+    service→configure，函式內解析、import 此包永不觸 DB）後委派 ``tools.register_tools``。
     """
     if not brokerflow_extra_available():
         logger.warning(
@@ -60,8 +60,8 @@ def register_tools(registrar: ToolRegistrar, client: BsrClient | None = None) ->
     # offload（price_history 的 asyncio.to_thread 前例適用 async service；brokerflow
     # service 為 sync def、由 FastMCP thread-offload）。
     ensure_schema(engine, BROKER_FLOW_METADATA)
-    # registry 传入的 ``client`` 是 TWSEAPIClient（此域不使用、原样转给 tools 层）；
-    # BSR client 在 wiring 时构建——ddddocr 由 BsrClient 內部 lazy import（OCR 實例
+    # registry 傳入的 ``client`` 是 TWSEAPIClient（此域不使用、原樣轉給 tools 層）；
+    # BSR client 在 wiring 時構建——ddddocr 由 BsrClient 內部 lazy import（OCR 實例
     # process 級 cache）。
     tools.configure(BrokerFlowService(engine, BsrClient()))
     tools.register_tools(registrar, client)

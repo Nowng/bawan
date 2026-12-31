@@ -59,6 +59,10 @@ class FakeResponse:
         self.status_code = status
         self.headers = headers or {}
 
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"HTTP {self.status_code} for response", response=self)
+
     @property
     def text(self) -> str:
         return self.content.decode("utf-8", errors="ignore")
@@ -224,6 +228,23 @@ def test_network_transient_is_retryable(monkeypatch):
     mod, client, factory, delays = make_client(monkeypatch, [boom, SUCCESS_SCRIPT])
     assert client.fetch_normal_csv("2330") == CSV_TEXT
     assert len(factory.sessions) == 2
+
+
+def test_csv_download_http_error_is_retryable(monkeypatch):
+    # Non-2xx on the CSV download must not silently yield error-body bytes as "CSV"
+    # (m4): raise_for_status → HTTPError (⊂ RequestException) → retryable, fresh session.
+    bad_csv_script = {
+        "get": [
+            ("bsMenu.aspx", MENU_RESP),
+            ("CaptchaImage", CAPTCHA_RESP),
+            (CSV_URL_MARK, FakeResponse(b"<html>500 Internal Server Error</html>", status=500)),
+        ],
+        "post": [("bsMenu.aspx", FakeResponse(SUCCESS_POST_HTML.encode("utf-8")))],
+    }
+    mod, client, factory, delays = make_client(monkeypatch, [bad_csv_script, SUCCESS_SCRIPT])
+    assert client.fetch_normal_csv("2330") == CSV_TEXT
+    assert len(factory.sessions) == 2  # brand-new session per attempt
+    assert delays == [1.0]
 
 
 def test_budget_exhaustion_raises_with_attempts_and_last_reason(monkeypatch):

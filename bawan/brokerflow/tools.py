@@ -63,7 +63,8 @@ def get_broker_branch_ranking(
     """券商分點買賣排行（BSR 分點日報表；集中市場上市 4 碼代號、上櫃尚未支援）。
 
     未指定 ``trade_date`` 時取今日歸屬日（16:00 Asia/Taipei cutoff）按需抓取入庫；
-    explicit 過去日僅供 store——BSR 無歷史查詢，未覆蓋日明確報錯、不靜默 fallback。
+    explicit 日＝歸屬日時亦按需抓取入庫；真實過去日僅供 store——BSR 無歷史查詢，
+    未覆蓋日明確報錯、不靜默 fallback。
 
     Args:
         stock_id: 4 碼數字代號（上市）
@@ -85,8 +86,9 @@ def get_broker_branch_ranking(
 def get_broker_branch_summary(
     stock_id: str,
     days: int = 5,
+    top_n: int = 30,
 ) -> dict[str, Any]:
-    """券商分點 N 日買賣摘要（跨日彙總；先确保今日歸屬日資料入庫）。
+    """券商分點 N 日買賣摘要（跨日彙總；先確保今日歸屬日資料入庫）。
 
     今日抓取失敗但 store 有歷史資料 → 降級服務＋note「今日資料更新失敗」；
     store 完全無資料 → 明確報錯。``coverage_note`` 誠實標注實際覆蓋日數
@@ -95,6 +97,7 @@ def get_broker_branch_summary(
     Args:
         stock_id: 4 碼數字代號（上市）
         days: 摘要視窗日數（1..60、預設 5）
+        top_n: 取前幾名分點（1..100、預設 30）
 
     Returns:
         {"status": "success", "stock_id",
@@ -105,7 +108,7 @@ def get_broker_branch_summary(
         冷啟動無資料：{"status": "no_data", "stock_id", "window", "coverage_note",
         "rows": []}
     """
-    return _require_service().summary(stock_id, days=days)
+    return _require_service().summary(stock_id, days=days, top_n=top_n)
 
 
 def register_tools(registrar: ToolRegistrar, client: BsrClient | None = None) -> None:

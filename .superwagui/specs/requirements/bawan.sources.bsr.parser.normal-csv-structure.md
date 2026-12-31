@@ -9,13 +9,13 @@ confidence: 0.9
 title: BSR Normal CSV Parsing
 sources:
   - path: bawan/sources/bsr/parser.py
-    startLine: 35
-    endLine: 57
+    startLine: 36
+    endLine: 58
     digest: sha256:813065841c5637d7b27910f6cb40ebc1c11c229a1fead5c7b2186c6a3a017300
     certainty: static
   - path: bawan/sources/bsr/parser.py
-    startLine: 91
-    endLine: 114
+    startLine: 93
+    endLine: 116
     digest: sha256:d2858503e454b7a266172ea6523e77d0ca279d55f6a4c0a011523f6190a99ee7
     certainty: static
 edges: []

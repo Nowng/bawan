@@ -1,7 +1,8 @@
 """Parse BSR 券商分點買賣日報表「一般交易」clause CSV into branch flow rows.
 
-Structure (probed 2026-12-30, 2330 normal): UTF-8 BOM + CRLF; line 1 company
-title; line 2 ``公司代號,="NNNN"``; line 3 header — two parallel 5-column groups
+Structure (probed 2026-12-30/31, 2330 normal): UTF-8 BOM + CRLF; line 1 company
+title; line 2 stock-code marker row — ``股票代碼,="NNNN"`` (real BSR file) or
+``公司代號,="NNNN"`` (design C3); line 3 header — two parallel 5-column groups
 (序號,券商,價格,買進股數,賣出股數) separated by an empty column; data rows
 fully quoted. One data row yields up to two records (left group cols 0-4,
 right group cols 6-10) — the same branch may appear at several price levels.
@@ -22,7 +23,7 @@ from bawan.platform.errors import UpstreamFormatError
 
 logger = logging.getLogger(__name__)
 
-_SECTION_MARKER = "公司代號"
+_SECTION_MARKERS = ("股票代碼", "公司代號")  # real BSR file vs design-C3 fixture — accept both
 _BRANCH_FIELD_RE = re.compile(r"^([0-9A-Za-z]+)\s*(.*)$")
 _STOCK_CODE_RE = re.compile(r"\d{4}")
 _FULLWIDTH_RUN_RE = re.compile(r"\u3000+")
@@ -67,14 +68,15 @@ def _cell(cells: list[str], idx: int) -> str:
 
 
 def _extract_stock_id(rows: list[list[str]], expected_stock_id: str) -> str:
-    markers = [row for row in rows if row and row[0].strip() == _SECTION_MARKER]
+    markers = [row for row in rows if row and row[0].strip() in _SECTION_MARKERS]
     if not markers:
-        logger.error("BSR CSV 缺少股票代號列（%s）", _SECTION_MARKER)
-        raise UpstreamFormatError(f"BSR CSV 缺少股票代號列（{_SECTION_MARKER}）")
+        marker_names = "/".join(_SECTION_MARKERS)
+        logger.error("BSR CSV 缺少股票代號列（%s）", marker_names)
+        raise UpstreamFormatError(f"BSR CSV 缺少股票代號列（{marker_names}）")
     if len(markers) > 1:
-        logger.error("BSR CSV 出現第二個股票 section（%d 個%s列）", len(markers), _SECTION_MARKER)
+        logger.error("BSR CSV 出現第二個股票 section（%d 個股票代號列）", len(markers))
         raise UpstreamFormatError(
-            f"BSR CSV 出現第二個股票 section（{len(markers)} 個{_SECTION_MARKER}列；v1 僅支援單股單 section）"
+            f"BSR CSV 出現第二個股票 section（{len(markers)} 個股票代號列；v1 僅支援單股單 section）"
         )
     joined = ",".join(cell.strip() for cell in markers[0])
     match = _STOCK_CODE_RE.search(joined)

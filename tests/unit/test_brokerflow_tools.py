@@ -237,6 +237,19 @@ def test_summary_success_shape_and_honest_coverage_note(engine) -> None:
     assert by_code["9B2Z"]["active_days"] == 1
 
 
+def test_summary_forwards_top_n_to_service(engine) -> None:
+    # #2: tool signature exposes top_n (default 30) and forwards it to the service.
+    from inspect import signature
+
+    assert signature(get_broker_branch_summary).parameters["top_n"].default == 30
+    _seed_summary_day(engine)
+    _configure_ranking_fixture(engine)
+
+    result = get_broker_branch_summary("2330", days=5, top_n=1)
+
+    assert len(result["rows"]) == 1  # 2 branches in store; top_n=1 truncates
+
+
 def test_summary_degrades_when_ensure_fails_but_store_has_data(engine) -> None:
     _seed_summary_day(engine)
     _configure_ranking_fixture(

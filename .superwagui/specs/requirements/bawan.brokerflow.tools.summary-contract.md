@@ -9,9 +9,9 @@ confidence: 0.9
 title: Broker Branch N-Day Summary Tool
 sources:
   - path: bawan/brokerflow/tools.py
-    startLine: 85
-    endLine: 108
-    digest: sha256:f4268bea0b01f059d585e782daca7d42ea1b74001243d2668a02901917f9fc6b
+    startLine: 86
+    endLine: 111
+    digest: sha256:09c8db67f40f98bdcfcf61184deb72fe16b5cc48e71d1e30275621b6fbe82375
     certainty: static
 edges: []
 review:

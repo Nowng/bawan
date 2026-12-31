@@ -10,8 +10,8 @@ title: BSR Retry Budget and Exhaustion
 sources:
   - path: bawan/sources/bsr/client.py
     startLine: 109
-    endLine: 169
-    digest: sha256:43496b5164043d23fb997bb810058f477b2f5e3761bf0e4a27735ff7409b6c8e
+    endLine: 170
+    digest: sha256:c07ee9c86cfba6603cd735372b1f0c9012fdb9bd377ef61093329acff6ca2429
     certainty: static
 edges: []
 review:

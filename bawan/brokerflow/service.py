@@ -44,7 +44,7 @@ _SORT_FIELDS = ("buy_shares", "sell_shares", "net_shares")
 _AMOUNT_QUANTUM = Decimal("0.01")
 
 _NO_DATA_MESSAGE = (
-    "查無該日分點資料：(1) 代號无效或不存在；(2) 該日無分點成交；"
+    "查無該日分點資料：(1) 代號無效或不存在；(2) 該日無分點成交；"
     "(3) 該日資料尚未發布。BSR 僅涵蓋集中市場（上市）、限 4 碼代號，上櫃尚未支援。"
 )
 
@@ -56,7 +56,7 @@ def _parse_trade_date(value: str) -> date:
             return datetime.strptime(text, fmt).date()
         except ValueError:
             continue
-    raise InvalidArgument(f"trade_date 格式须为 YYYY-MM-DD 或 YYYYMMDD，收到：{value!r}")
+    raise InvalidArgument(f"trade_date 格式須為 YYYY-MM-DD 或 YYYYMMDD，收到：{value!r}")
 
 
 class BrokerFlowService:
@@ -103,7 +103,7 @@ class BrokerFlowService:
     ) -> dict[str, Any] | None:
         """確保某交易日資料入庫；回傳 ``{"status", "trade_date", "row_count"}``。
 
-        快取命中 → ``status="cached"``（不触 client）；歸屬日且無快取 → 抓取＋解析＋
+        快取命中 → ``status="cached"``（不觸 client）；歸屬日且無快取 → 抓取＋解析＋
         upsert → ``status="fetched"``；BSR 回查無資料 → ``None``（不快取、不 ToolError）；
         explicit 非歸屬日不在 store → ``None``（BSR 無歷史查詢，不觸碰 client）。
         抓取失敗 exception 直接 propagate（由上層決定降級或raise）。
@@ -147,19 +147,27 @@ class BrokerFlowService:
         self._validate_stock_id(stock_id)
         self._validate_top_n(top_n)
         if sort_by not in _SORT_FIELDS:
-            raise InvalidArgument(f"sort_by 须为 {list(_SORT_FIELDS)} 之一，收到：{sort_by!r}")
+            raise InvalidArgument(f"sort_by 須為 {list(_SORT_FIELDS)} 之一，收到：{sort_by!r}")
         if trade_date is None:
-            day = self.attribution_date()
-            if self.ensure_day_data(stock_id, day) is None:
+            ensured = self.ensure_day_data(stock_id)
+            if ensured is None:
+                return {
+                    "status": "no_data",
+                    "stock_id": stock_id,
+                    "trade_date": self.attribution_date().isoformat(),
+                    "message": _NO_DATA_MESSAGE,
+                }
+            day = date.fromisoformat(ensured["trade_date"])
+            note: str | None = None
+        else:
+            day, note = self._resolve_explicit_day(stock_id, trade_date)
+            if day == self.attribution_date() and self.ensure_day_data(stock_id, day) is None:
                 return {
                     "status": "no_data",
                     "stock_id": stock_id,
                     "trade_date": day.isoformat(),
                     "message": _NO_DATA_MESSAGE,
                 }
-            note: str | None = None
-        else:
-            day, note = self._resolve_explicit_day(stock_id, trade_date)
         rows, fetched_at = self._read_day(stock_id, day)
         return {
             "status": "success",
@@ -171,7 +179,9 @@ class BrokerFlowService:
         }
 
     def _resolve_explicit_day(self, stock_id: str, trade_date: str) -> tuple[date, str | None]:
-        """explicit trade_date：僅供 store（BSR 無歷史查詢，explicit 日不觸碰抓取）。"""
+        """explicit trade_date：在 store → 直接用；＝歸屬日且不在 store → 抓取後服務
+        （fetch-then-serve，由 ranking 層執行）；真實過去日未覆蓋 → 明確報錯，
+        不靜默 fallback（design §6.3 matrix）。"""
         day = _parse_trade_date(trade_date)
         today = self._now_provider().date()
         if not self._is_trading_day(day):
@@ -185,6 +195,9 @@ class BrokerFlowService:
         with read_only_session_scope(self._factory) as session:
             if has_day_data(session, stock_id, day):
                 return day, None
+        if day == self.attribution_date():
+            # ＝今日歸屬日且不在 store → ranking 抓取後服務（design §6.3 matrix）。
+            return day, None
         # 明確過去日未覆蓋 → 報錯，不靜默 fallback 到別日（design §6.3／ranking-contract）。
         raise InvalidArgument(
             f"指定日 {day.isoformat()} 未覆蓋——BSR 無歷史查詢，"
@@ -202,10 +215,11 @@ class BrokerFlowService:
 
     def summary(self, stock_id: str, days: int = 5, top_n: int = 30) -> dict[str, Any]:
         self._validate_stock_id(stock_id)
-        if not isinstance(days, int) or days < 1 or days > 60:
-            raise InvalidArgument(f"days 须为 1..60 的整数，收到：{days!r}")
+        if isinstance(days, bool) or not isinstance(days, int) or days < 1 or days > 60:
+            raise InvalidArgument(f"days 須為 1..60 的整數，收到：{days!r}")
         self._validate_top_n(top_n)
         degrade_note = ""
+        covered: list[date] | None = None
         try:
             self.ensure_day_data(stock_id)
         except UpstreamUnavailable as exc:
@@ -214,9 +228,10 @@ class BrokerFlowService:
             if not covered:
                 raise
             degrade_note = "今日資料更新失敗；"
-            logger.warning("brokerflow summary: ensure 失敗但 store 有資料，降級服务：%s", exc)
-        with read_only_session_scope(self._factory) as session:
-            covered = read_recent_trade_dates(session, stock_id, days)
+            logger.warning("brokerflow summary: ensure 失敗但 store 有資料，降級服務：%s", exc)
+        if covered is None:
+            with read_only_session_scope(self._factory) as session:
+                covered = read_recent_trade_dates(session, stock_id, days)
         dates = list(reversed(covered))  # store 回傳降冪；window 以升冪呈現
         if not dates:
             return {
@@ -261,13 +276,13 @@ class BrokerFlowService:
     def _validate_stock_id(stock_id: str) -> None:
         if not _STOCK_ID_RE.fullmatch(stock_id):
             raise InvalidArgument(
-                f"stock_id 须为 4 碼數字代號（上市），收到：{stock_id!r}；上櫃尚未支援"
+                f"stock_id 須為 4 碼數字代號（上市），收到：{stock_id!r}；上櫃尚未支援"
             )
 
     @staticmethod
     def _validate_top_n(top_n: int) -> None:
-        if not isinstance(top_n, int) or top_n < 1 or top_n > 100:
-            raise InvalidArgument(f"top_n 须为 1..100 的整数，收到：{top_n!r}")
+        if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1 or top_n > 100:
+            raise InvalidArgument(f"top_n 須為 1..100 的整數，收到：{top_n!r}")
 
 
 def _aggregate_ranking(rows: list[BranchFlowRow], sort_by: str, top_n: int) -> list[dict[str, Any]]:

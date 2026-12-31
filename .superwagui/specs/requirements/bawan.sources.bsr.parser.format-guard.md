@@ -9,14 +9,14 @@ confidence: 0.9
 title: BSR CSV Format Guard
 sources:
   - path: bawan/sources/bsr/parser.py
-    startLine: 35
-    endLine: 57
+    startLine: 36
+    endLine: 58
     digest: sha256:813065841c5637d7b27910f6cb40ebc1c11c229a1fead5c7b2186c6a3a017300
     certainty: static
   - path: bawan/sources/bsr/parser.py
-    startLine: 69
-    endLine: 88
-    digest: sha256:1a685c33b4718f187a7f273107542c2561662f6044453ea9d9c29839aab5a3b5
+    startLine: 70
+    endLine: 90
+    digest: sha256:d827f1abff9034cf9c9267e477ac87900267173ae1510244bf1ca02a8c814daa
     certainty: static
 edges: []
 review:

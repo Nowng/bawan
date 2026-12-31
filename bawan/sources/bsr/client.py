@@ -1,6 +1,6 @@
-"""BSR 券商分點買賣日報表 client — ASP.NET WebForms＋驗證碼，按需抓当日 CSV。
+"""BSR 券商分點買賣日報表 client — ASP.NET WebForms＋驗證碼，按需抓當日 CSV。
 
-``GET https://bsr.twse.com.tw/bshtm/bsMenu.aspx`` 是查詢表單；每个 attempt 都要全新
+``GET https://bsr.twse.com.tw/bshtm/bsMenu.aspx`` 是查詢表單；每個 attempt 都要全新
 session：解析 hidden ViewState 欄位＋ ``CaptchaImage.aspx?guid=<uuid>``（ddddocr OCR，
 lazy import＋process-level 快取），再 ``POST`` 回去（``TextBox_Stkno``／
 ``CaptchaControl1``／``RadioButton_Normal``／``btnOK=查詢``）。回應四分岐
@@ -80,7 +80,7 @@ class BsrClient:
         self._ocr = ocr
 
     def fetch_normal_csv(self, stock_id: str) -> str | None:
-        """一般交易模式的当日 CSV 文字（BOM 已 stripped）；查無資料 → None。
+        """一般交易模式的當日 CSV 文字（BOM 已 stripped）；查無資料 → None。
 
         Raises:
             UpstreamUnavailable: retry budget（6 attempts）耗盡；訊息含 attempt
@@ -157,6 +157,7 @@ class BsrClient:
         href = _str_attr(link, "href") if link is not None else ""
         if href:
             csv = session.get(urljoin(MENU_URL, href), timeout=_TIMEOUT)
+            csv.raise_for_status()  # non-2xx → HTTPError（⊂ RequestException）→ 上層 retry
             return csv.content.decode("utf-8-sig")  # spec: CSV decoded as utf-8-sig
 
         # find(id=…) — 實站是 <span>、probe fixture 是 <label>，不限 tag。

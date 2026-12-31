@@ -305,6 +305,38 @@ def test_ranking_explicit_past_day_in_store_serves_cached(engine) -> None:
     assert result["trade_date"] == "2026-12-30"
 
 
+def test_ranking_explicit_attribution_day_fetches_then_serves(engine) -> None:
+    client = FakeClient()
+    service = _service(engine, client, now=NOW_AFTER_CUTOFF)
+    result = service.ranking("2330", trade_date="2026-12-31")
+    assert result["status"] == "success"
+    assert result["trade_date"] == "2026-12-31"
+    assert result["coverage"]["note"] is None
+    assert result["rows"]
+    assert client.calls == ["2330"]
+
+
+def test_ranking_explicit_attribution_day_no_data_returns_dict(engine) -> None:
+    client = FakeClient(csv=None)
+    service = _service(engine, client, now=NOW_AFTER_CUTOFF)
+    result = service.ranking("2330", trade_date="2026-12-31")
+    assert result["status"] == "no_data"
+    assert result["trade_date"] == "2026-12-31"
+    assert "rows" not in result
+    assert client.calls == ["2330"]
+
+
+def test_ranking_explicit_previous_trading_day_before_cutoff_fetches(engine) -> None:
+    client = FakeClient()
+    service = _service(engine, client, now=NOW_BEFORE_CUTOFF)
+    result = service.ranking("2330", trade_date="2026-12-30")
+    assert result["status"] == "success"
+    assert result["trade_date"] == "2026-12-30"
+    assert result["coverage"]["note"] is None
+    assert result["rows"]
+    assert client.calls == ["2330"]
+
+
 def test_ranking_future_day_raises(engine) -> None:
     service = _service(engine, FakeClient(), now=NOW_AFTER_CUTOFF)
     with pytest.raises(InvalidArgument, match="晚於今日"):
@@ -318,11 +350,14 @@ def test_ranking_non_trading_day_raises(engine) -> None:
 
 
 def test_ranking_today_before_cutoff_uses_attribution_day_with_note(engine) -> None:
-    service = _service(engine, FakeClient(), now=NOW_BEFORE_CUTOFF)
+    client = FakeClient()
+    service = _service(engine, client, now=NOW_BEFORE_CUTOFF)
     result = service.ranking("2330", trade_date="2026-12-31")
     assert result["status"] == "success"
     assert result["trade_date"] == "2026-12-30"
     assert result["coverage"]["note"] == "指定日尚未發布"
+    assert result["rows"]
+    assert client.calls == ["2330"]
 
 
 def test_ranking_invalid_inputs(engine) -> None:
@@ -339,6 +374,16 @@ def test_ranking_invalid_inputs(engine) -> None:
         service.ranking("2330", sort_by="bogus")
     with pytest.raises(InvalidArgument):
         service.ranking("2330", trade_date="2026/12/31")
+
+
+def test_ranking_and_summary_reject_bools(engine) -> None:
+    service = _service(engine, FakeClient(), now=NOW_AFTER_CUTOFF)
+    with pytest.raises(InvalidArgument):
+        service.ranking("2330", top_n=True)
+    with pytest.raises(InvalidArgument):
+        service.summary("2330", days=True)
+    with pytest.raises(InvalidArgument):
+        service.summary("2330", top_n=True)
 
 
 def test_ranking_coverage_fetched_at_present(engine) -> None:

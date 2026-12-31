@@ -2,16 +2,19 @@
 
 Specs: bawan.sources.bsr.parser.normal-csv-structure / .format-guard
 Design: docs/superwagui/specs/2026-12-31-broker-branch-flow-design.md §6.1
-Real-world structure (probed 2026-12-30, /tmp/bsr_2330_normal.csv): UTF-8 BOM +
-CRLF; line 1 company title; line 2 ``公司代號,="2330"``; line 3 header with two
-parallel 5-column groups (序號,券商,價格,買進股數,賣出股數) separated by an
-empty column; data rows fully quoted; 分點欄 = code + U+3000 fullwidth spaces +
-name (or code directly abutting a CJK name, e.g. ``9B2Z台新安南``).
+Real-world structure (probed 2026-12-31, committed fixture
+tests/fixtures/bsr/branch_normal_2330.csv): UTF-8 BOM + CRLF; line 1 company
+title; line 2 stock-code marker row — real BSR files use ``股票代碼,"NNNN"``
+(the design-C3 inline fixture below uses ``公司代號``; the parser accepts both);
+line 3 header with two parallel 5-column groups (序號,券商,價格,買進股數,賣出股數)
+separated by an empty column; data rows fully quoted; 分點欄 = code + U+3000
+fullwidth spaces + name (or code directly abutting a CJK name, e.g. ``9B2Z台新安南``).
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -105,6 +108,27 @@ def test_missing_stock_code_row_raises_format_error() -> None:
     csv_text = f"{HEADER}\r\n"
     with pytest.raises(UpstreamFormatError):
         parse_normal_csv(csv_text, "2330")
+
+
+def test_real_stock_code_marker_is_accepted() -> None:
+    # Real BSR files (probed 2026-12-31) use 股票代碼 as the line-2 marker;
+    # the design-C3 inline fixture uses 公司代號 — the parser accepts both.
+    csv_text = (
+        f'公司標題\r\n股票代碼,"2330"\r\n{HEADER}\r\n'
+        '"1","1020京A","2130.00","10","20",,\r\n'
+    )
+    rows = parse_normal_csv(csv_text, "2330")
+    assert [(r.branch_code, r.buy_shares) for r in rows] == [("1020", 10)]
+
+
+def test_fixture_real_2330_file_parses() -> None:
+    # design §7: the probed real file is committed as a fixture (R1 baseline).
+    fixture = Path(__file__).resolve().parents[1] / "fixtures" / "bsr" / "branch_normal_2330.csv"
+    rows = parse_normal_csv(fixture.read_text(encoding="utf-8-sig"), "2330")
+    assert len(rows) == 6778
+    assert len({r.branch_code for r in rows}) == 809
+    assert all(r.stock_id == "2330" for r in rows)
+    assert (rows[0].branch_code, rows[0].price) == ("1020", Decimal("2130.00"))
 
 
 def test_second_stock_section_raises_format_error() -> None:

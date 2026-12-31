@@ -8,7 +8,7 @@ Design: docs/superwagui/specs/2026-12-31-broker-branch-flow-design.md §availabi
 
 ddddocr 在本 venv 未安裝——缺席路徑為環境常態；存在路徑以 monkeypatch find_spec
 模擬。wiring 目標（config/db/BsrClient/BrokerFlowService）全以 stub 攔截，測試
-完全離線、不触 DB、不触網路。
+完全離線、不觸 DB、不觸網路。
 """
 
 from __future__ import annotations

@@ -11,7 +11,7 @@ sources:
   - path: bawan/sources/bsr/client.py
     startLine: 82
     endLine: 102
-    digest: sha256:ea40daf75d145b0b36edfc73d4c4e1fc78eb0c60a0b08c1afe4eb4ef62a268a2
+    digest: sha256:12d12a033bd9b9292e554c85a5af1c80885240e12484d2d2fca6993b784426d0
     certainty: static
 edges: []
 review:
