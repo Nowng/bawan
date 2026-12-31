@@ -16,7 +16,9 @@ Specs:
 - bawan.market-data.price-range.suffix-recovery（另一 suffix 重試一次→TWSE fallback→標註；興櫃→查無錯誤）
 - bawan.market-data.price-range.capped-fallback（跨度月數×1.31s＞30s→不 fallback、回錯誤＋note）
 - bawan.market-data.price-range.adjusted-semantics（yfinance 路徑 events_until 延長至今日＋近似標註）
-Design: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md §6.3
+- bawan.market-data.price-range.history-depth（無 12 個月人为上限；請求起點早於最早可得資料日
+  → 既有資料＋範圍註記，缺口 ≥ DEPTH_NOTE_MIN_GAP_DAYS 才標註；完全無資料 → 既有「查無」錯誤）
+Design: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md §6.3、§6.6
 """
 
 from __future__ import annotations
@@ -40,6 +42,9 @@ from bawan.sources.yfinance.daily_bars import RangeBars, YfinanceRangeError, fet
 RANGE_SWITCH_DAYS = 30
 TWSE_MONTH_SECONDS = 1.31
 TWSE_FALLBACK_BUDGET_SECONDS = 30.0
+# history-depth：請求起點與最早可得資料日的缺口 ≥ 此天數才加範圍註記。
+# 休市/連假缺口最長約 10 日曆日，取 31 與 RANGE_SWITCH_DAYS 同級避免假陽性。
+DEPTH_NOTE_MIN_GAP_DAYS = 31
 
 Market = Literal["上市", "上櫃", "興櫃", "unknown"]
 
@@ -175,6 +180,19 @@ def _yfinance_result(
         ExRightEvent(day=e.day, close_before=e.close_before, reference=e.reference, kind=e.kind)
         for e in span.events
     ]
+    notes = [
+        f"來源：yfinance（{symbol}，跨度 {(end - start).days + 1} 日）",
+        "調整因子為事件合成之近似值（非 TWSE 公告參考價），"
+        "與 TWSE 復權因子存在來源差異，未做等價性校正",
+    ]
+    # history-depth：請求起點早於最早可得資料日（缺口 ≥ 門檻）→ 範圍註記；
+    # 小缺口（休市/連假）不標註，避免節假日假陽性。
+    if bars and (bars[0].day - start).days >= DEPTH_NOTE_MIN_GAP_DAYS:
+        gap = (bars[0].day - start).days
+        notes.append(
+            f"請求起點 {start.isoformat()} 早於最早可得資料日 {bars[0].day.isoformat()}"
+            f"（缺口 {gap} 日），僅回傳既有深度資料"
+        )
     return AdjustedRange(
         source="yfinance",
         market=entry.market if entry is not None else "unknown",
@@ -182,11 +200,7 @@ def _yfinance_result(
         bars=bars,
         adjusted=adjusted,
         events=events,
-        notes=[
-            f"來源：yfinance（{symbol}，跨度 {(end - start).days + 1} 日）",
-            "調整因子為事件合成之近似值（非 TWSE 公告參考價），"
-            "與 TWSE 復權因子存在來源差異，未做等價性校正",
-        ],
+        notes=notes,
     )
 
 
