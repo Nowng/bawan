@@ -17,6 +17,11 @@ from __future__ import annotations
 
 import importlib.util
 import logging
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from bawan.platform.registry import ToolRegistrar
+    from bawan.sources.bsr.client import BsrClient
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +33,7 @@ def brokerflow_extra_available() -> bool:
     return importlib.util.find_spec("ddddocr") is not None
 
 
-def register_tools(registrar, client=None) -> None:
+def register_tools(registrar: ToolRegistrar, client: BsrClient | None = None) -> None:
     """Register brokerflow tools — availability-gated（設計文件 §availability）。
 
     dddocr 缺席：零註冊＋一行 warning，永不 raise；存在：委派 ``tools.register_tools``。
