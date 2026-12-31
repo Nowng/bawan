@@ -1,0 +1,138 @@
+{
+  "state": "DONE",
+  "ctx": {
+    "designApproved": true,
+    "specIds": [
+      "bawan.sources.bsr.client.normal-day-fetch",
+      "bawan.sources.bsr.client.response-classification",
+      "bawan.sources.bsr.client.retry-budget",
+      "bawan.sources.bsr.parser.normal-csv-structure",
+      "bawan.sources.bsr.parser.format-guard",
+      "bawan.brokerflow.store.broker-branch-flow",
+      "bawan.brokerflow.service.attribution-date",
+      "bawan.brokerflow.service.ensure-day-data",
+      "bawan.brokerflow.tools.ranking-contract",
+      "bawan.brokerflow.tools.no-data-semantics",
+      "bawan.brokerflow.tools.summary-contract",
+      "bawan.brokerflow.availability-contract",
+      "bawan.brokerflow.wiring-layers"
+    ],
+    "tasks": [
+      {
+        "task_id": "T1",
+        "title": "brokerflow 包骨架＋pyproject [brokerflow] extra＋importlinter contract 14（forward-only layers）",
+        "files": [
+          "pyproject.toml",
+          "bawan/brokerflow/__init__.py",
+          "bawan/brokerflow/types.py",
+          "bawan/brokerflow/store.py",
+          "bawan/brokerflow/service.py",
+          "bawan/brokerflow/tools.py"
+        ],
+        "spec_ids": [
+          "bawan.brokerflow.wiring-layers"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/lint-imports"
+        ]
+      },
+      {
+        "task_id": "T2",
+        "title": "BSR client：normal-day fetch（hidden fields＋OCR captcha＋POST＋CSV download）＋四分支回應分類＋retry budget",
+        "files": [
+          "bawan/sources/bsr/__init__.py",
+          "bawan/sources/bsr/client.py",
+          "tests/unit/test_bsr_client.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.bsr.client.normal-day-fetch",
+          "bawan.sources.bsr.client.response-classification",
+          "bawan.sources.bsr.client.retry-budget"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_bsr_client.py"
+        ]
+      },
+      {
+        "task_id": "T3",
+        "title": "BSR parser：normal CSV 結構解析（左右平行欄）＋格式守衛（代號不符→UpstreamFormatError）",
+        "files": [
+          "bawan/sources/bsr/parser.py",
+          "tests/unit/test_bsr_parser.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.bsr.parser.normal-csv-structure",
+          "bawan.sources.bsr.parser.format-guard"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_bsr_parser.py"
+        ]
+      },
+      {
+        "task_id": "T4",
+        "title": "brokerflow store：broker_branch_flow 表＋UNIQUE/INDEX＋dialect insert savepoint upsert＋覆蓋日查詢",
+        "files": [
+          "bawan/brokerflow/store.py",
+          "tests/unit/test_brokerflow_store.py"
+        ],
+        "spec_ids": [
+          "bawan.brokerflow.store.broker-branch-flow"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_brokerflow_store.py"
+        ]
+      },
+      {
+        "task_id": "T5",
+        "title": "brokerflow service：attribution-date（交易日＋cutoff 16:00 歸屬）＋ensure-day-data（快取命中不重抓、NO_DATA 不寫入）",
+        "files": [
+          "bawan/brokerflow/service.py",
+          "tests/unit/test_brokerflow_service.py"
+        ],
+        "spec_ids": [
+          "bawan.brokerflow.service.attribution-date",
+          "bawan.brokerflow.service.ensure-day-data"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_brokerflow_service.py"
+        ]
+      },
+      {
+        "task_id": "T6",
+        "title": "brokerflow tools：get_broker_branch_ranking＋get_broker_branch_summary＋no-data 語意（正常結果、非 ToolError）",
+        "files": [
+          "bawan/brokerflow/tools.py",
+          "tests/unit/test_brokerflow_tools.py"
+        ],
+        "spec_ids": [
+          "bawan.brokerflow.tools.ranking-contract",
+          "bawan.brokerflow.tools.summary-contract",
+          "bawan.brokerflow.tools.no-data-semantics"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_brokerflow_tools.py"
+        ]
+      },
+      {
+        "task_id": "T7",
+        "title": "availability wiring：ddddocr 缺席→零工具註冊＋one clear warning 永不 raise；register_tools(registrar, client=None) lazy 模式",
+        "files": [
+          "bawan/brokerflow/__init__.py",
+          "tests/unit/test_brokerflow_availability.py"
+        ],
+        "spec_ids": [
+          "bawan.brokerflow.availability-contract",
+          "bawan.brokerflow.wiring-layers"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_brokerflow_availability.py"
+        ]
+      }
+    ],
+    "overrides": [],
+    "testsPassed": true,
+    "citationsPassed": true,
+    "driftPassed": true,
+    "reviewDone": true
+  }
+}
