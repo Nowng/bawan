@@ -1,12 +1,17 @@
 # P2d port: verbatim from TWSEMCPServer/tools/analytics/price_tools.py (spec node bawan.technical.price-tools).
 # Import adaptations per bawan/p2d-porting-contract.md §1; all other lines identical.
-"""還原權息股價 and 技術指標 for one listed or OTC stock, computed from the exchanges' daily
-prices and ex-rights results (see services/price_series.py).
+"""還原權息股價 and 技術指標 for one listed or OTC stock.
+
+Daily prices and ex-rights data are fetched through services/price_range.py, which routes spans of
+at most 30 days to the TWSE/TPEX monthly path (exchange-announced ex-rights references) and longer
+spans to yfinance with event-synthesized approximate adjustment factors; every reply states its
+source.
 
 Both reply with text and with the same data as structured content (``AdjustedPriceHistory``,
-``TechnicalIndicators``; see toolkit/structured.py). Their size is bounded by the 12-month span and
+``TechnicalIndicators``; see toolkit/structured.py). Their size is bounded by the requested span and
 the 60-day list."""
 
+import calendar
 from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING, Annotated, cast
@@ -15,12 +20,7 @@ from fastmcp.exceptions import ToolError
 from fastmcp.tools import ToolResult
 from pydantic import Field
 
-from ..market_data.services.price_series import (
-    adjust_bars,
-    fetch_daily_bars,
-    fetch_exright_events,
-    months_back,
-)
+from ..market_data.services.price_range import RangeUnavailableError, fetch_adjusted_range
 from ..platform.api_client import TWSEAPIClient
 from ..platform.date_helper import taipei_today
 from ..platform.decorators import handle_api_errors
@@ -30,7 +30,6 @@ from .indicators import bollinger, kd, macd, rsi, sma
 if TYPE_CHECKING:
     from ..platform.registry import ToolRegistrar
 
-MAX_MONTHS = 12
 # 60-day MA and MACD(26+9) need ~90 trading days of history before the first shown value.
 INDICATOR_MONTHS = 7
 MA_PERIODS = (5, 10, 20, 60)
@@ -117,9 +116,16 @@ def _fmt(v: float | None, digits: int = 2) -> str:
     return "-" if v is None else f"{v:,.{digits}f}"
 
 
+def _shift_month(y: int, m: int, delta: int) -> tuple[int, int]:
+    """(y, m) shifted by delta months (delta may be negative); derives a range start from its end."""
+    total = y * 12 + (m - 1) + delta
+    return total // 12, total % 12 + 1
+
+
 def parse_months(start_month: str, end_month: str) -> tuple[tuple[int, int] | str | None, int]:
     """(end (y, m), month count) for YYYYMM inputs, defaulting to the last 3 months (end None);
-    (the Chinese error, 0) for a bad span."""
+    (the Chinese error, 0) for a bad span. No upper bound: services/price_range.py routes long
+    spans to yfinance."""
     if not start_month:
         return None, 3
     try:
@@ -135,8 +141,6 @@ def parse_months(start_month: str, end_month: str) -> tuple[tuple[int, int] | st
     count = (ey - sy) * 12 + (em - sm) + 1
     if count < 1:
         return "起始月份不可晚於結束月份", 0
-    if count > MAX_MONTHS:
-        return f"查詢區間最多 {MAX_MONTHS} 個月", 0
     return (ey, em), count
 
 
@@ -147,33 +151,45 @@ def register_tools(mcp: "ToolRegistrar", client: TWSEAPIClient | None = None) ->
     @handle_api_errors(use_code_param=True)
     def get_adjusted_price_history(code: str, start_month: str = "", end_month: str = "") -> ToolResult:
         """查詢上市或上櫃股票的「還原權息」日K（還原股價）：把除權息造成的價格缺口還原，才能正確比較長期漲跌與報酬。
-        以證交所／櫃買中心公告的除權息參考價計算還原因子（參考價÷除權息前收盤價），往前回溯調整。
+        還原因子：30 日以下的區間用證交所／櫃買中心公告的除權息參考價（參考價÷除權息前收盤價）往前回溯調整；
+        更長的區間改走 yfinance，以事件合成之近似因子調整——輸出會標明資料來源與近似說明。
 
         回傳：每個交易日的還原開高低收、原始收盤價、成交量（股），以及期間內套用的除權息事件與還原因子
 
         Args:
             code: 股票代號，例如 "2330"、"6488"（自動判斷上市或上櫃）
             start_month: 起始月份 西元 YYYYMM（選填，預設最近 3 個月）
-            end_month: 結束月份 西元 YYYYMM（選填，預設同 start_month）。區間最多 12 個月
+            end_month: 結束月份 西元 YYYYMM（選填，預設同 start_month）
         """
         end, count = parse_months(start_month.strip(), end_month.strip())
         if isinstance(end, str):
             raise ToolError(end)
-        months = months_back(count, date(*end, 1) if end else None)
-        market, name, bars = fetch_daily_bars(_client, code.strip(), months)
-        if not bars or market is None:  # market is None exactly when there are no bars
-            raise ToolError(f"查無 {code} 在 {months[0][0]}-{months[0][1]:02d}～{months[-1][0]}-{months[-1][1]:02d} "
-                            f"的上市／上櫃交易資料")
+        today = taipei_today().date()
+        if end is None:  # 預設最近 3 個日曆月，結束日＝今天
+            start_d, end_d = date(*_shift_month(today.year, today.month, -2), 1), today
+        else:  # 結束日＝結束月最後一日，但不抓未來日（還原至今天語意）
+            start_d = date(*_shift_month(*end, -(count - 1)), 1)
+            end_d = min(date(*end, calendar.monthrange(*end)[1]), today)
+        try:
+            fetched = fetch_adjusted_range(_client, code.strip(), start_d, end_d)
+        except RangeUnavailableError as e:
+            raise ToolError(f"{e}\n說明：{e.note}" if e.note else str(e)) from e
+        market, name = fetched.market, fetched.name
+        if not fetched.bars or market == "unknown":
+            raise ToolError(f"查無 {code} 在 {start_d}～{end_d} 的上市／上櫃交易資料")
 
         # 還原要考慮查詢區間之後到今天的除權息，否則較早的價格會少乘後面的因子
-        events = fetch_exright_events(_client, market, code.strip(), bars[0].day, taipei_today().date())
+        # （events 與還原序列由 price_range router 計算：TWSE 用公告參考價、yfinance 用事件合成近似因子）
         result = AdjustedPriceHistory(
             code.strip(), name, market,
-            [Adjustment(e.day, e.kind, e.close_before, e.reference, e.factor) for e in events],
+            [Adjustment(e.day, e.kind, e.close_before, e.reference, e.factor) for e in fetched.events],
             [AdjustedBar(adj.day, adj.open, adj.high, adj.low, adj.close, raw.close, raw.volume)
-             for raw, adj in zip(bars, adjust_bars(bars, events), strict=True)],
+             for raw, adj in zip(fetched.bars, fetched.adjusted, strict=True)],
         )
-        lines = [f"【{name}({code}) {market} 還原權息日K {bars[0].day}～{bars[-1].day}】（共 {len(bars)} 個交易日）"]
+        lines = [f"【{name}({code}) {market} 還原權息日K {result.bars[0].day}～{result.bars[-1].day}】"
+                 f"（共 {len(result.bars)} 個交易日）",
+                 f"資料來源: {'TWSE' if fetched.source == 'twse' else 'yfinance'}"]
+        lines.extend(fetched.notes)
         if result.adjustments:
             lines.append("還原事件: " + "；".join(
                 f"{e.day} {e.kind} 前收 {e.close_before:g} → 參考價 {e.reference:g}（因子 {e.factor:.6f}）"
@@ -194,6 +210,7 @@ def register_tools(mcp: "ToolRegistrar", client: TWSEAPIClient | None = None) ->
     def get_technical_indicators(code: str, adjusted: bool = True, days: int = 10) -> ToolResult:
         """計算上市或上櫃股票的技術指標（以最近約半年的日K計算，預設使用還原權息價避免除權息缺口干擾）：
         均線 MA5/10/20/60、KD(9,3,3)、RSI(14)、MACD(12,26,9)、布林通道(20,2)、成交量均量。
+        取數經 price_range router（7 個月跨度＞30 日→ yfinance），輸出會標明資料來源與近似說明。
 
         回傳：最新一日各指標數值與相對位置描述（收盤相對均線、K 與 D、DIF 與 MACD 的高低），
         以及最近 days 個交易日的收盤、MA5/MA20、K/D、RSI、DIF/MACD/OSC
@@ -204,13 +221,18 @@ def register_tools(mcp: "ToolRegistrar", client: TWSEAPIClient | None = None) ->
             days: 列出最近幾個交易日的指標（預設 10，最多 60）
         """
         days = max(1, min(days, 60))
-        months = months_back(INDICATOR_MONTHS)
-        market, name, bars = fetch_daily_bars(_client, code.strip(), months)
-        bars = [b for b in bars if None not in (b.high, b.low, b.close)]
-        if len(bars) < 30 or market is None:  # market is None only when there are no bars
-            raise ToolError(f"查無 {code} 足夠的上市／上櫃交易資料計算技術指標（僅 {len(bars)} 個交易日）")
-        if adjusted:
-            bars = adjust_bars(bars, fetch_exright_events(_client, market, code.strip(), bars[0].day, taipei_today().date()))
+        today = taipei_today().date()
+        start_d = date(*_shift_month(today.year, today.month, -(INDICATOR_MONTHS - 1)), 1)
+        try:
+            fetched = fetch_adjusted_range(_client, code.strip(), start_d, today)
+        except RangeUnavailableError as e:
+            raise ToolError(f"{e}\n說明：{e.note}" if e.note else str(e)) from e
+        market, name = fetched.market, fetched.name
+        pairs = [(raw, adj) for raw, adj in zip(fetched.bars, fetched.adjusted, strict=True)
+                 if None not in (raw.high, raw.low, raw.close)]
+        if len(pairs) < 30 or market == "unknown":
+            raise ToolError(f"查無 {code} 足夠的上市／上櫃交易資料計算技術指標（僅 {len(pairs)} 個交易日）")
+        bars = [adj if adjusted else raw for raw, adj in pairs]
 
         # Days without a high, low or close were dropped above.
         closes = cast(list[float], [b.close for b in bars])
@@ -237,6 +259,10 @@ def register_tools(mcp: "ToolRegistrar", client: TWSEAPIClient | None = None) ->
         lines = [
             f"【{name}({code}) {market} 技術指標 {last.day}】（{'還原權息價' if adjusted else '原始價'}，"
             f"樣本 {len(bars)} 個交易日：{bars[0].day}～{last.day}）",
+            f"資料來源: {'TWSE' if fetched.source == 'twse' else 'yfinance'}",
+        ]
+        lines.extend(fetched.notes)
+        lines += [
             f"收盤: {_fmt(c)} | " + " | ".join(
                 f"MA{n}: {_fmt(ma[n])}（收盤{rel(c, ma[n])}）" if ma[n] is not None else f"MA{n}: -"
                 for n in MA_PERIODS
