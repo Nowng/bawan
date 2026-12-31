@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: 對照表資料檔結構（#11a 用戶裁決）
-sources: []
+sources:
+  - path: bawan/sources/ticker_map/store.py
+    startLine: 62
+    endLine: 97
+    digest: sha256:e1dbe569600e7227399c19595b5a8d00d50483fb9beb3152c34140e122927d06
+    certainty: static
+  - path: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md
+    startLine: 98
+    endLine: 121
+    digest: sha256:1e3f28f12d0cba64194bfadfe5847fadcf882efff82457ce4ea4d26eb86eec21
+    certainty: static
 edges:
   - type: related_to
     to: bawan.sources.ticker-map.store-ops

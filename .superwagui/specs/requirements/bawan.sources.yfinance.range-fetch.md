@@ -7,7 +7,17 @@ nature: technical
 origin: inferred
 confidence: 0.9
 title: yfinance range 抓取模組回傳 bawan 原生型別
-sources: []
+sources:
+  - path: bawan/sources/yfinance/daily_bars.py
+    startLine: 104
+    endLine: 224
+    digest: sha256:06dd95764461a46cf527454ed412839109ac6536584721d8622dc11df65b330f
+    certainty: static
+  - path: bawan/sources/yfinance/daily_bars.py
+    startLine: 77
+    endLine: 90
+    digest: sha256:81dda2c30a13598536ca90427f68fe294269114fb26ddbba8eefb6a34e3845c2
+    certainty: static
 edges:
   - type: related_to
     to: bawan.sources.yfinance.dependency-policy

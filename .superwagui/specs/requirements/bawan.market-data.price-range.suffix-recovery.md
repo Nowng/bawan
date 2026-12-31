@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: yfinance 失敗之 suffix recovery 與 TWSE fallback 標註
-sources: []
+sources:
+  - path: bawan/market_data/services/price_range.py
+    startLine: 151
+    endLine: 158
+    digest: sha256:3c93a7765747f8ffdc6b91e72155f930109e86e52e4a84a90bb6a843cc0a6a1b
+    certainty: static
+  - path: bawan/market_data/services/price_range.py
+    startLine: 121
+    endLine: 148
+    digest: sha256:c10750db85383f7d3d233a0185e1bd1f6a89cf8d2bad9d39175619a29af980b6
+    certainty: static
 edges:
   - type: related_to
     to: bawan.market-data.price-range.span-routing

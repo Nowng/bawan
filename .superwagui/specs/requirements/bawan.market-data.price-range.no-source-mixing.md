@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: 來源整段切換、不逐日混接（anti-goal）
-sources: []
+sources:
+  - path: bawan/market_data/services/price_range.py
+    startLine: 74
+    endLine: 91
+    digest: sha256:988db164707a3245aca44845b26afeff6a39800b5d57cd9406be09bf9b92b9c2
+    certainty: static
+  - path: bawan/market_data/services/price_range.py
+    startLine: 1
+    endLine: 20
+    digest: sha256:b4e253cdff90de09a7ae80f4f89a4a72e5d69c698e2c50098e1107befe1e6fec
+    certainty: static
 edges:
   - type: related_to
     to: bawan.market-data.price-range.span-routing

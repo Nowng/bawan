@@ -7,7 +7,22 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: ISIN 官方對照表同步：三 mode 平行＋cp950 regex 解析
-sources: []
+sources:
+  - path: bawan/sources/ticker_map/sync.py
+    startLine: 97
+    endLine: 125
+    digest: sha256:9448764b6e35b07fb017f92326bfe12b6c480c0183c22c5f0f2dda5a1d2a89f0
+    certainty: static
+  - path: bawan/sources/ticker_map/sync.py
+    startLine: 128
+    endLine: 183
+    digest: sha256:44d68d5087d168a2c0c42f07023b00ee58d74598d583b4dc88f72c566e3827eb
+    certainty: static
+  - path: bawan/sources/ticker_map/sync.py
+    startLine: 230
+    endLine: 243
+    digest: sha256:4e496a47131ef6f7fb9b2c2b30478316878fc5d39a35846ec910d64a17c76084
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

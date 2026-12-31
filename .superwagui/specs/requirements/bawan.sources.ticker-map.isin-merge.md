@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 同步 merge 策略：新上市插入、下市標記、manual 不動
-sources: []
+sources:
+  - path: bawan/sources/ticker_map/sync.py
+    startLine: 186
+    endLine: 227
+    digest: sha256:1a368e5e6fd5d51bab24338fee0bdbf657b6a3972ad3cb3e40fce1bb34e2ddf6
+    certainty: static
+  - path: bawan/sources/ticker_map/sync.py
+    startLine: 55
+    endLine: 61
+    digest: sha256:d6f7b047447b52b549429c6f1c460b1c1820cfb6f924706e1741e426b7d4c4b2
+    certainty: static
 edges:
   - type: derives_from
     to: bawan.sources.ticker-map.isin-sync

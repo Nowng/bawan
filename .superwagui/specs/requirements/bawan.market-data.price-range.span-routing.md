@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: 跨度路由：≤30 日 TWSE、>30 日 yfinance
-sources: []
+sources:
+  - path: bawan/market_data/services/price_range.py
+    startLine: 74
+    endLine: 91
+    digest: sha256:988db164707a3245aca44845b26afeff6a39800b5d57cd9406be09bf9b92b9c2
+    certainty: static
+  - path: bawan/market_data/services/price_range.py
+    startLine: 40
+    endLine: 40
+    digest: sha256:a7d403d38a1743bbc7d3db2899e432dd5e80727a75dbc1eef8f916a53ed5fd7a
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

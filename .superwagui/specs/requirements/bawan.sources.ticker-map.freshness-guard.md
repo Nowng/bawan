@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: 查詢觸發之新鲜度守衛（#12a 用戶裁決：阻擋式內嵌同步）
-sources: []
+sources:
+  - path: bawan/sources/ticker_map/store.py
+    startLine: 173
+    endLine: 210
+    digest: sha256:5e2be185ab86addb80fb4f2a42169ccee1ebf2c4085e7641435e482c4220b8b8
+    certainty: static
+  - path: bawan/sources/ticker_map/store.py
+    startLine: 129
+    endLine: 137
+    digest: sha256:2a452cb89662ff8431a190100955ba7dbda49c09534f7b829f219acde709b8d0
+    certainty: static
 edges:
   - type: related_to
     to: bawan.sources.ticker-map.isin-sync

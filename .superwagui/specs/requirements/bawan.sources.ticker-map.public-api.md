@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: 外部更新 API＋CLI（不暴露 MCP tool）
-sources: []
+sources:
+  - path: bawan/sources/ticker_map/__init__.py
+    startLine: 23
+    endLine: 45
+    digest: sha256:cde16310ebdc547907427dd2bed3ae08cebf53479caeb4f65b80865659255901
+    certainty: static
+  - path: bawan/sources/ticker_map/__main__.py
+    startLine: 25
+    endLine: 58
+    digest: sha256:6de1dd958f262516cf77b304562fb14d063863c42d79593c534bde6183a87258
+    certainty: static
 edges:
   - type: related_to
     to: bawan.sources.ticker-map.freshness-guard

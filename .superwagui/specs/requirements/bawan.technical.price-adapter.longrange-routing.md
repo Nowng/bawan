@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: PriceHistoryAdapter 接線（Path B 快取長區間修復）
-sources: []
+sources:
+  - path: bawan/technical/price_adapter.py
+    startLine: 72
+    endLine: 101
+    digest: sha256:7d1849788d75716c5f26f87943be5b56176ebdc676de1d054e15e58b8b4760a9
+    certainty: static
+  - path: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md
+    startLine: 173
+    endLine: 178
+    digest: sha256:abbf1447e773959a2223197c4ccbfddbaf4c585e4bc19225d9310100994ba848
+    certainty: static
 edges:
   - type: derives_from
     to: bawan.market-data.price-range.span-routing

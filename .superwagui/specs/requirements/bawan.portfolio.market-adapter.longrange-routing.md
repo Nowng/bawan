@@ -7,7 +7,17 @@ nature: technical
 origin: inferred
 confidence: 0.9
 title: portfolio market_adapter 接線
-sources: []
+sources:
+  - path: bawan/portfolio/market_adapter.py
+    startLine: 100
+    endLine: 127
+    digest: sha256:9b6357d05446d999479062dfa6100462dc9b9962fc6d417da9089a0a469dd505
+    certainty: static
+  - path: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md
+    startLine: 173
+    endLine: 178
+    digest: sha256:abbf1447e773959a2223197c4ccbfddbaf4c585e4bc19225d9310100994ba848
+    certainty: static
 edges:
   - type: derives_from
     to: bawan.market-data.price-range.span-routing

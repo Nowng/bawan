@@ -7,7 +7,12 @@ nature: technical
 origin: inferred
 confidence: 0.9
 title: resolve_yf_symbol：表內優先、表外候選清單
-sources: []
+sources:
+  - path: bawan/sources/ticker_map/store.py
+    startLine: 153
+    endLine: 165
+    digest: sha256:29084bf9b91511c6aba1d4cc7b27925b3a03be8de56ef12ec6eee1f1ee2f497e
+    certainty: static
 edges:
   - type: related_to
     to: bawan.sources.ticker-map.store-ops

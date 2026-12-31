@@ -7,7 +7,17 @@ nature: technical
 origin: inferred
 confidence: 0.9
 title: AdjustedRange 輸出契約
-sources: []
+sources:
+  - path: bawan/market_data/services/price_range.py
+    startLine: 59
+    endLine: 71
+    digest: sha256:0f1e03449516b03676d444359188878a46b86356c07e1e28dd09f8240661ec17
+    certainty: static
+  - path: bawan/market_data/services/price_range.py
+    startLine: 74
+    endLine: 91
+    digest: sha256:988db164707a3245aca44845b26afeff6a39800b5d57cd9406be09bf9b92b9c2
+    certainty: static
 edges:
   - type: related_to
     to: bawan.market-data.price-range.span-routing

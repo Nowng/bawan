@@ -7,7 +7,22 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: price_tools 接線：移除 MAX_MONTHS＋來源標註＋指標接線（Q6a）
-sources: []
+sources:
+  - path: bawan/technical/price_tools.py
+    startLine: 148
+    endLine: 190
+    digest: sha256:da4d2b1875a5232549fc6a6fecd7a87b355de9d160809750e62a801fb8c7949b
+    certainty: static
+  - path: bawan/technical/price_tools.py
+    startLine: 194
+    endLine: 261
+    digest: sha256:bf9521b264dd3ec1dd4d9a089ddc10ee0f5f9d503682d762744b72234cc8a270
+    certainty: static
+  - path: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md
+    startLine: 173
+    endLine: 178
+    digest: sha256:abbf1447e773959a2223197c4ccbfddbaf4c585e4bc19225d9310100994ba848
+    certainty: static
 edges:
   - type: derives_from
     to: bawan.market-data.price-range.span-routing

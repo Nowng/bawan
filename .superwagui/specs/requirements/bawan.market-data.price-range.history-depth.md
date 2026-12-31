@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.95
 title: 移除 12 個月人为上限、有資料就回
-sources: []
+sources:
+  - path: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md
+    startLine: 188
+    endLine: 191
+    digest: sha256:b174dcfb2b416e575665438b59a7fe47887dbeda1d5767361b0ecd3ca5be535e
+    certainty: static
+  - path: bawan/sources/yfinance/daily_bars.py
+    startLine: 104
+    endLine: 224
+    digest: sha256:06dd95764461a46cf527454ed412839109ac6536584721d8622dc11df65b330f
+    certainty: static
 edges:
   - type: related_to
     to: bawan.sources.yfinance.range-fetch

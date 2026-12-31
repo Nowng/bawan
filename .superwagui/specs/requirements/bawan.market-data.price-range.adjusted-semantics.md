@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: 還原至今天語意＋近似調整因子（Q1a 用戶裁決）
-sources: []
+sources:
+  - path: bawan/sources/yfinance/daily_bars.py
+    startLine: 104
+    endLine: 224
+    digest: sha256:06dd95764461a46cf527454ed412839109ac6536584721d8622dc11df65b330f
+    certainty: static
+  - path: bawan/market_data/services/price_range.py
+    startLine: 161
+    endLine: 190
+    digest: sha256:61bf9301b6aa677dfa8680319ed55bd3c9d836310523ad0327691035f7bf9386
+    certainty: static
 edges:
   - type: derives_from
     to: bawan.sources.yfinance.range-fetch
