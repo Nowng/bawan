@@ -78,7 +78,7 @@ def scripted_range(monkeypatch):
     """依脚本決定 fetch_range 每次呼叫的結果（Exception→擲出、RangeBars→回傳）。"""
     holder: dict = {"script": [], "calls": []}
 
-    def fake(symbol, start, end):
+    def fake(symbol, start, end, *, events_until=None):
         holder["calls"].append(symbol)
         item = holder["script"].pop(0)
         if isinstance(item, Exception):

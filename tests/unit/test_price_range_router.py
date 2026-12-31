@@ -76,7 +76,7 @@ def yf_monkeypatch(monkeypatch):
     """攔截 yfinance 整段抓取，記錄呼叫參數。"""
     calls: dict = {"range": []}
 
-    def fake_fetch_range(symbol, start, end):
+    def fake_fetch_range(symbol, start, end, *, events_until=None):
         calls["range"].append((symbol, start, end))
         return RangeBars(
             symbol=symbol,

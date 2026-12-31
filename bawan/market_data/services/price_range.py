@@ -15,6 +15,7 @@ Specs:
 - bawan.market-data.price-range.no-source-mixing（不混接、不靜默降級、不 patch 上游）
 - bawan.market-data.price-range.suffix-recovery（另一 suffix 重試一次→TWSE fallback→標註；興櫃→查無錯誤）
 - bawan.market-data.price-range.capped-fallback（跨度月數×1.31s＞30s→不 fallback、回錯誤＋note）
+- bawan.market-data.price-range.adjusted-semantics（yfinance 路徑 events_until 延長至今日＋近似標註）
 Design: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md §6.3
 """
 
@@ -129,6 +130,7 @@ def _fetch_yfinance(
 
     先查 ticker_map 對照表（含 freshness 守衛），未命中試慣例推導；主要 suffix 失敗
     （空結果或上游例外，同等待遇）先以另一候選 suffix 重試一次，仍失敗才評估 fallback。
+    事件窗口以 events_until 延長至今日、bars slice 回請求區間（adjusted-semantics spec）。
     """
     store = store if store is not None else TickerMapStore()
     entry = store.lookup_by_twse(code)
@@ -138,7 +140,7 @@ def _fetch_yfinance(
     errors: list[YfinanceRangeError] = []
     for symbol in _recovery_order(primary):
         try:
-            span = fetch_range(symbol, start, end)
+            span = fetch_range(symbol, start, end, events_until=taipei_today().date())
         except YfinanceRangeError as exc:
             errors.append(exc)
             continue
@@ -180,7 +182,11 @@ def _yfinance_result(
         bars=bars,
         adjusted=adjusted,
         events=events,
-        notes=[f"來源：yfinance（{symbol}，跨度 {(end - start).days + 1} 日）"],
+        notes=[
+            f"來源：yfinance（{symbol}，跨度 {(end - start).days + 1} 日）",
+            "調整因子為事件合成之近似值（非 TWSE 公告參考價），"
+            "與 TWSE 復權因子存在來源差異，未做等價性校正",
+        ],
     )
 
 

@@ -101,13 +101,21 @@ def _as_float(value: Any) -> float | None:
     return None if math.isnan(result) else result
 
 
-def fetch_range(symbol: str, start: date, end: date) -> RangeBars:
+def fetch_range(
+    symbol: str, start: date, end: date, *, events_until: date | None = None
+) -> RangeBars:
     """抓 [start, end] 整段日線（移除 TWSE 月 chunk 的 12 個月上限——design §6.6）。
 
     yfinance history() 的 end 為 exclusive → 內部傳 end+1 日；auto_adjust=False
     取 raw OHLCV＋Adj Close＋Dividends＋Stock Splits，事件由 Adj Close 比率跳躍
     合成（design §6.5）。空結果或上游例外擲 EmptyRangeError/RangeFetchError，
     不得 silently 回空（spec range-fetch 契約）。
+
+    events_until（T10）：晚於 end 時把抓取窗口延長至該日——事件合成需要今日
+    以前的 bar（與 TWSE 路徑 fetch_exright_events(..., taipei_today()) 語意對齊）；
+    Yahoo AdjClose 以最新資料日為基準（實測 2330.TW max |ΔR| = 2.4e-7），bars × R
+    天然還原至今天。回傳 bars/adjustments slice 回請求的 [start, end]，events
+    保留延長窗口，契約 end 仍為請求末日。slice 後為空擲 EmptyRangeError（禁 silent empty）。
     """
     if start > end:
         raise ValueError(f"start ({start}) 不可晚於 end ({end})")
@@ -115,17 +123,20 @@ def fetch_range(symbol: str, start: date, end: date) -> RangeBars:
         import yfinance as yf
     except ImportError as exc:
         raise RangeFetchError(f"yfinance 不可用（{exc}）；請先安裝主依賴") from exc
+    fetch_end = events_until if events_until is not None and events_until > end else end
     try:
         frame = yf.Ticker(symbol).history(
             start=start,
-            end=end + timedelta(days=1),
+            end=fetch_end + timedelta(days=1),
             interval="1d",
             auto_adjust=False,
         )
     except Exception as exc:
         raise RangeFetchError(f"yfinance history({symbol}) 失敗：{exc}") from exc
     if frame is None or len(frame) == 0:
-        raise EmptyRangeError(f"yfinance history({symbol}, {start}..{end}) 回傳無資料")
+        raise EmptyRangeError(
+            f"yfinance history({symbol}, {start}..{fetch_end}) 回傳無資料"
+        )
 
     days = [ts.date() for ts in frame.index]
     opens = [_as_float(v) for v in frame["Open"]]
@@ -192,6 +203,15 @@ def fetch_range(symbol: str, start: date, end: date) -> RangeBars:
                 reference=prev_close * factor,
             )
         )
+
+    # slice 回請求區間（T10）：bars/adjustments 截到 end；events 保留延長窗口（至今天）。
+    keep = [i for i, bar in enumerate(bars) if bar.day <= end]
+    if not keep:
+        raise EmptyRangeError(
+            f"yfinance history({symbol}, {start}..{fetch_end}) 於請求區間 {start}..{end} 內無 bar"
+        )
+    bars = [bars[i] for i in keep]
+    adjustments = [adjustments[i] for i in keep]
 
     return RangeBars(
         symbol=symbol,
