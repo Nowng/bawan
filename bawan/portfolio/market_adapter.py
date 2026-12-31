@@ -1,19 +1,25 @@
 """TWSE-backed market-data seam for the portfolio domain (P3b R3 glue, contract §1C).
 
-This is glue code, not a verbatim port: no spec node cites it (contract §1C/§6).
+This is glue code, not a verbatim port (contract §1C/§6); the
+``bawan.portfolio.market-adapter.longrange-routing`` spec cites
+``get_price_history``. Price history is served by the
+``bawan.market_data.services.price_range`` span router (≤30-day spans →
+TWSE/TPEx monthly fetch; longer spans → yfinance bulk fetch, long-range
+design §6.3/§6.4-3), so the default 365-day lookback automatically rides
+the yfinance path.
 """
 
 import asyncio
+import logging
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Protocol
 
 import pandas as pd
 
 from bawan.market_data.services.market_snapshot import industry_of
+from bawan.market_data.services.price_range import fetch_adjusted_range
 from bawan.market_data.services.price_series import (
-    adjust_bars,
     fetch_daily_bars,
-    fetch_exright_events,
     months_back,
 )
 from bawan.market_data.types import (
@@ -28,6 +34,8 @@ from bawan.sources.mis.stock_info import realtime_quotes
 
 if TYPE_CHECKING:
     from bawan.platform.api_client import TWSEAPIClient
+
+logger = logging.getLogger(__name__)
 
 _DEFAULT_HISTORY_LOOKBACK_DAYS = 365
 _VOLUME_LOTS_TO_SHARES = 1000
@@ -98,32 +106,48 @@ class PortfolioMarketData:
         )
 
     async def get_price_history(self, symbol: str, start: date, end: date | None) -> pd.DataFrame:
-        """Backward-adjusted daily bars over ``[start, end]`` -- mirrors
-        ``bawan/technical/price_adapter.py``'s ``PriceHistoryAdapter.get_price_history``
-        (contract §1C): ``end=None`` resolves to Taipei today, ``start=None`` to
-        end - 365 days; frame columns ``Open/High/Low/Close/Volume`` with a
-        ``DatetimeIndex``, ascending most-recent-last; empty frame when the code
-        trades on neither market.
+        """Backward-adjusted daily bars over ``[start, end]`` -- delegates the whole
+        window to the span router ``fetch_adjusted_range`` (long-range design
+        §6.4-3): ``end=None`` resolves to Taipei today, ``start=None`` to end -
+        365 days (contract §1C), then the resolved window goes to the router
+        verbatim -- span routing (TWSE monthly vs yfinance) is the router's
+        single decision point (design §6.3), so the default 365-day lookback
+        automatically benefits from the yfinance path. Still:
+
+        - frame built from ``result.adjusted`` (the backward-adjusted series),
+          filtered to the resolved window (the router's TWSE path returns
+          unfiltered monthly-fetch bars);
+        - frame columns ``Open/High/Low/Close/Volume`` with a ``DatetimeIndex``,
+          ascending most-recent-last; empty frame when the code trades on
+          neither market (``result.market == "unknown"``) or there are no bars;
+        - source-switch / yfinance notes are logged, not dropped: the DataFrame
+          path has no notes channel (design Q5 decision, same as
+          ``bawan/technical/price_adapter.py``); pure TWSE results stay silent
+          to avoid per-request noise;
+        - ``RangeUnavailableError`` propagates unchanged -- the portfolio
+          services catch per-symbol failures and drop the symbol, never crash
+          the dashboard; translating it into a tool error is not this
+          adapter's job.
         """
         resolved_end = end if end is not None else taipei_today().date()
         resolved_start = start if start is not None else resolved_end - timedelta(days=365)
-        span_months = (resolved_end - resolved_start).days // 30 + 2
-        months = months_back(span_months, resolved_end)
-        market, _name, bars = await asyncio.to_thread(
-            fetch_daily_bars, self._client, symbol, months
+        result = await asyncio.to_thread(
+            fetch_adjusted_range, self._client, symbol, resolved_start, resolved_end
         )
-        if market is None or not bars:
+        if result.notes:
+            logger.info(
+                "market_adapter：%s %s～%s 來源=%s；%s",
+                symbol,
+                resolved_start,
+                resolved_end,
+                result.source,
+                "；".join(result.notes),
+            )
+        if not result.bars or result.market == "unknown":
             return _frame_from_bars([])
-        events = await asyncio.to_thread(
-            fetch_exright_events,
-            self._client,
-            market,
-            symbol,
-            resolved_start,
-            resolved_end,
-        )
-        adjusted = await asyncio.to_thread(adjust_bars, bars, events)
-        rows = [bar for bar in adjusted if resolved_start <= bar.day <= resolved_end]
+        rows = [
+            bar for bar in result.adjusted if resolved_start <= bar.day <= resolved_end
+        ]
         return _frame_from_bars(rows)
 
     async def get_fundamentals(self, symbol: str) -> Fundamentals:
