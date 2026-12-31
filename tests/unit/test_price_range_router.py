@@ -16,7 +16,6 @@ from bawan.market_data.services import price_range as pr
 from bawan.market_data.services.price_series import Bar, ExRightEvent
 from bawan.sources.ticker_map.store import TickerEntry
 from bawan.sources.yfinance.daily_bars import (
-    EmptyRangeError,
     RangeBar,
     RangeBars,
     RangeEvent,
@@ -200,17 +199,6 @@ class TestNoSourceMixing:
         result = pr.fetch_adjusted_range(object(), "2330", _START, _END_31, store=store)
         assert [b.day for b in result.bars] == [date(2026, 1, 2), date(2026, 1, 5)]
         assert result.bars[0].volume == 3000.0
-
-    def test_yfinance_failure_propagates_not_silent(self, monkeypatch):
-        """T8 階段：yfinance 失敗直接上拋（recovery/fallback 為 T9），不得靜默降級。"""
-
-        def boom(symbol, start, end):
-            raise EmptyRangeError(f"{symbol} 無資料")
-
-        monkeypatch.setattr(pr, "fetch_range", boom)
-        store = _FakeStore({"2330": _entry("2330", "上市")})
-        with pytest.raises(EmptyRangeError):
-            pr.fetch_adjusted_range(object(), "2330", _START, _END_31, store=store)
 
     def test_yfinance_notes_mark_source(self, yf_monkeypatch):
         store = _FakeStore({"2330": _entry("2330", "上市")})

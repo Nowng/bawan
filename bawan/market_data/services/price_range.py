@@ -1,14 +1,20 @@
-"""跨度路由器：依請求天數決定資料來源（T8）。
+"""跨度路由器：依請求天數決定資料來源（T8＋T9）。
 
 跨度 ≤ RANGE_SWITCH_DAYS 走 TWSE 月抓既有路徑（fetch_daily_bars ＋ 除權息 ＋ adjust_bars，
 還原語意與 price_tools 一致）；跨度 > 30 日改走 yfinance 整段抓取（fetch_range）。
-來源以「整段」為單位切換、不混接（no-source-mixing）；yfinance 失敗直接上拋，
-降級/重試策略由後續任務（T9）處理。
+來源以「整段」為單位切換、不混接（no-source-mixing）。
+
+yfinance 失敗處理（T9）：先以另一候選 suffix（.TW↔.TWO）重試一次；仍失敗才評估
+TWSE fallback——興櫃無 TWSE 路徑直接回「查無」錯誤（不偽造資料）；跨度月數
+×1.31s 估算超過 30 秒上限亦不執行 fallback；兩者皆擲 RangeUnavailableError（note
+附說明、__cause__ 保留原例外），fallback 成功時在 notes 標註來源切換。
 
 Specs:
 - bawan.market-data.price-range.span-routing（RANGE_SWITCH_DAYS=30；跨度＝日曆日 end-start+1）
 - bawan.market-data.price-range.adjusted-range-contract（AdjustedRange 欄位契約；market 以字面量表達）
 - bawan.market-data.price-range.no-source-mixing（不混接、不靜默降級、不 patch 上游）
+- bawan.market-data.price-range.suffix-recovery（另一 suffix 重試一次→TWSE fallback→標註；興櫃→查無錯誤）
+- bawan.market-data.price-range.capped-fallback（跨度月數×1.31s＞30s→不 fallback、回錯誤＋note）
 Design: docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md §6.3
 """
 
@@ -27,12 +33,25 @@ from bawan.market_data.services.price_series import (
 )
 from bawan.platform.api_client import TWSEAPIClient
 from bawan.platform.date_helper import taipei_today
-from bawan.sources.ticker_map.store import TickerMapStore
-from bawan.sources.yfinance.daily_bars import fetch_range
+from bawan.sources.ticker_map.store import TickerEntry, TickerMapStore
+from bawan.sources.yfinance.daily_bars import RangeBars, YfinanceRangeError, fetch_range
 
 RANGE_SWITCH_DAYS = 30
+TWSE_MONTH_SECONDS = 1.31
+TWSE_FALLBACK_BUDGET_SECONDS = 30.0
 
 Market = Literal["上市", "上櫃", "興櫃", "unknown"]
+
+
+class RangeUnavailableError(Exception):
+    """yfinance 失敗且 TWSE fallback 不可行（興櫃無路徑／超過時間上限）時的服務層錯誤。
+
+    ``note`` 為附帶給上層（tool 層）轉註的使用者說明；原始 yfinance 例外存於 ``__cause__``。
+    """
+
+    def __init__(self, message: str, *, note: str = "") -> None:
+        super().__init__(message)
+        self.note = note
 
 
 @dataclass(frozen=True)
@@ -106,14 +125,45 @@ def _fetch_yfinance(
     *,
     store: TickerMapStore | None = None,
 ) -> AdjustedRange:
-    """yfinance 整段抓取路徑：先查 ticker_map 對照表（含 freshness 守衛），未命中試慣例推導。"""
+    """yfinance 整段抓取路徑（T9）：suffix recovery → capped TWSE fallback → 錯誤附 note。
+
+    先查 ticker_map 對照表（含 freshness 守衛），未命中試慣例推導；主要 suffix 失敗
+    （空結果或上游例外，同等待遇）先以另一候選 suffix 重試一次，仍失敗才評估 fallback。
+    """
     store = store if store is not None else TickerMapStore()
     entry = store.lookup_by_twse(code)
     resolved = store.resolve_yf_symbol(code)
-    symbol = resolved if isinstance(resolved, str) else resolved[0]
+    primary = resolved if isinstance(resolved, str) else resolved[0]
 
-    span = fetch_range(symbol, start, end)
+    errors: list[YfinanceRangeError] = []
+    for symbol in _recovery_order(primary):
+        try:
+            span = fetch_range(symbol, start, end)
+        except YfinanceRangeError as exc:
+            errors.append(exc)
+            continue
+        return _yfinance_result(entry, span, start, end, symbol)
+    return _fallback_or_error(client, code, start, end, entry, errors[-1])
 
+
+def _recovery_order(primary: str) -> list[str]:
+    """主要 suffix 優先；若有互換候選（.TW↔.TWO）則附隨重試一次。"""
+    order = [primary]
+    if primary.endswith(".TW"):
+        order.append(primary[: -len(".TW")] + ".TWO")
+    elif primary.endswith(".TWO"):
+        order.append(primary[: -len(".TWO")] + ".TW")
+    return order
+
+
+def _yfinance_result(
+    entry: TickerEntry | None,
+    span: RangeBars,
+    start: date,
+    end: date,
+    symbol: str,
+) -> AdjustedRange:
+    """yfinance 成功回包→統一契約（raw 逐列×factor 還原、事件映射、來源標註）。"""
     bars = [Bar(b.day, b.open, b.high, b.low, b.close, b.volume) for b in span.bars]
     adjusted = [
         _scaled_bar(b, ratio) if ratio is not None else b
@@ -132,6 +182,38 @@ def _fetch_yfinance(
         events=events,
         notes=[f"來源：yfinance（{symbol}，跨度 {(end - start).days + 1} 日）"],
     )
+
+
+def _fallback_or_error(
+    client: TWSEAPIClient,
+    code: str,
+    start: date,
+    end: date,
+    entry: TickerEntry | None,
+    cause: YfinanceRangeError,
+) -> AdjustedRange:
+    """yfinance 候選 suffix 都失敗後的處置：興櫃→查無錯誤；超時上限→錯誤＋note；否則 TWSE fallback。"""
+    months = _months_between(start, end)
+    y0, m0 = months[0]
+    y1, m1 = months[-1]
+    if entry is not None and entry.market == "興櫃":
+        raise RangeUnavailableError(
+            f"查無 {code} 在 {y0}-{m0:02d}～{y1}-{m1:02d} 的日線資料（興櫃標的無 TWSE 月抓路徑）",
+            note="興櫃無 TWSE 月抓路徑；yfinance 失敗亦不執行 fallback，不偽造資料",
+        ) from cause
+    estimate = len(months) * TWSE_MONTH_SECONDS
+    if estimate > TWSE_FALLBACK_BUDGET_SECONDS:
+        raise RangeUnavailableError(
+            f"抓取 {code} {start.isoformat()}～{end.isoformat()} 失敗（yfinance），"
+            f"TWSE fallback 預估超過 {TWSE_FALLBACK_BUDGET_SECONDS:.0f} 秒上限，不執行",
+            note=(
+                f"跨度 {len(months)} 個月 × {TWSE_MONTH_SECONDS}s ≈ {estimate:.1f}s ＞ "
+                f"{TWSE_FALLBACK_BUDGET_SECONDS:.0f}s fallback 上限；避免 MCP tool timeout 與上游 429 限速"
+            ),
+        ) from cause
+    result = _fetch_twse(client, code, start, end)
+    result.notes.append("來源切換：yfinance 失敗，改用 TWSE 月抓")
+    return result
 
 
 def _scaled_bar(bar: Bar, ratio: float) -> Bar:
