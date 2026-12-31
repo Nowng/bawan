@@ -89,6 +89,11 @@ class TickerMapStore:
         self._cache: dict | None = None
         self._mtime_ns: int | None = None
 
+    @property
+    def meta_path(self) -> Path:
+        """同步 sidecar（sync_meta.json，gitignored）：last_sync 等執行緒狀態。"""
+        return self._path.parent / "sync_meta.json"
+
     # ------------------------------------------------------------------ read
 
     def lookup_by_twse(self, code: str) -> TickerEntry | None:

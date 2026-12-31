@@ -14,13 +14,19 @@ Specs: bawan.sources.ticker-map.isin-sync
 
 from __future__ import annotations
 
+import json
 import logging
+import os
 import re
+import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta, timezone
 
 import requests
 
-from .store import TickerEntry, TickerMapError
+from .store import TickerEntry, TickerMapError, TickerMapStore
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +49,41 @@ class IsinFetchError(TickerMapError):
 
 class IsinParseError(TickerMapError):
     """頁面版面改變或編碼異常；呼叫端應保留舊表並記錄，永不寫入半套結果。"""
+
+
+@dataclass(frozen=True)
+class SyncResult:
+    """merge 結果摘要：added/updated/delisted 筆數＋耗時秒。"""
+
+    added: int
+    updated: int
+    delisted: int
+    duration: float
+
+
+def _now_ts() -> str:
+    """台北時區 ISO8601（秒精度），如 2026-12-31T18:32:00+08:00。"""
+    return datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def _write_meta(store: TickerMapStore, last_sync: str) -> None:
+    """last_sync 寫入 sidecar sync_meta.json（原子落地；绝不寫進主表）。"""
+    meta = store.meta_path
+    meta.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(meta.parent), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump({"last_sync": last_sync}, fh, ensure_ascii=False)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, meta)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def _clean(cell_html: str) -> str:
@@ -140,3 +181,47 @@ def parse_isin_table(text: str | bytes, str_mode: int) -> list[TickerEntry]:
     if not entries:
         raise IsinParseError("沒有解析到任何資料列（頁面版面可能已改變）")
     return entries
+
+
+def merge_isin_entries(store: TickerMapStore, entries: list[TickerEntry]) -> SyncResult:
+    """官方解析結果 merge 進本地對照表（spec bawan.sources.ticker-map.isin-merge）。
+
+    語意：
+    - 新代號 insert（origin=isin_sync、yf_symbol 依市場慣例）
+    - origin=manual 不受同步影響（不更新、不標下市）
+    - isin_sync 且官方表已無 → delisted=True（保留項目，歷史價格仍需）
+    - 已 delisted 且官方表仍無 → 不重標、不重寫（冪等）
+    - delisted 項目重回官方表 → 復活（delisted=False）
+    - isin_sync 名稱/市場隨官方表更新（yf_symbol 重推導）；無變化不重寫
+    - 異動筆更新 updated_at；成功後 last_sync 寫入 sidecar（即使官方表為空）
+    """
+    start = time.monotonic()
+    now = _now_ts()
+    official = {e.twse_code: e for e in entries}
+    existing = {e.twse_code: e for e in store.entries()}
+
+    added = updated = delisted = 0
+    for code, off in official.items():
+        cur = existing.get(code)
+        if cur is None:
+            store.insert(replace(off, updated_at=now))
+            added += 1
+        elif cur.origin == "manual":
+            continue
+        elif cur.delisted or cur.company_name != off.company_name or cur.market != off.market:
+            store.replace(replace(off, updated_at=now))
+            updated += 1
+
+    for code, cur in existing.items():
+        if code in official or cur.origin == "manual" or cur.delisted:
+            continue
+        store.replace(replace(cur, delisted=True, updated_at=now))
+        delisted += 1
+
+    _write_meta(store, now)
+    duration = time.monotonic() - start
+    logger.info(
+        "ISIN sync merge: added=%d updated=%d delisted=%d duration=%.3fs",
+        added, updated, delisted, duration,
+    )
+    return SyncResult(added=added, updated=updated, delisted=delisted, duration=duration)
