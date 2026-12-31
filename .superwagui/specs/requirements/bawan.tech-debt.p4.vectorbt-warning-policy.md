@@ -9,13 +9,13 @@ confidence: 0.9
 title: vectorbt Pandas4Warning 處理
 sources:
   - path: pyproject.toml
-    startLine: 38
-    endLine: 38
+    startLine: 41
+    endLine: 41
     digest: sha256:f212330cf9ded7006df40892f5b3fa749044a10e8b0ce3959cc70630dedc6a3d
     certainty: static
   - path: pyproject.toml
-    startLine: 75
-    endLine: 75
+    startLine: 77
+    endLine: 77
     digest: sha256:4ac5dd2673a95cca51070b5ffb952d9535e8011695659cb25aaf8f2d42b6bb3c
     certainty: static
 edges: []
@@ -45,6 +45,10 @@ review:
     action: transition
     note: 全量驗證綠（pytest 3727 passed、lint-imports 13 KEPT、ruff clean、mypy 0
       errors、citations 808/808、drift 0）；Nowng 裁示 confirm 2026-12-31
+  - at: 2026-12-31
+    by: agent
+    action: edit
+    note: Citation 重錨（longrange-price-yfinance 分支）：yfinance 升主依賴（+3 行）與 market_data extra 移除（−1 行）令 pyproject.toml 行號位移，[38,38]→[41,41]、[75,75]→[77,77]；內容未變、digest 同。
 ---
 
 測試套件 Pandas4Warning 總數（現 ~1960/1969，上游 vectorbt 1.2.2 × pandas 3.1.2 的 `inplace` 弃用）shall 清零或文件化：先查上游修復版（upgrade vectorbt）；無解則 pytest `filterwarnings` 文件化 suppression（理由：上游未修、非我方代码、pinned extra）；不改上游原始碼、不 monkey-patch。
