@@ -10,6 +10,7 @@ Spec: bawan.sources.ticker-map.freshness-guard
 from __future__ import annotations
 
 import json
+import tempfile
 import threading
 from datetime import datetime, timedelta, timezone
 
@@ -203,3 +204,28 @@ class TestQueryEntryGuards:
         # 不傳 sync_fn→ensure_fresh 應使用預設（lazy）管線
         store.ensure_fresh()
         assert called.get("s") is store
+
+
+class TestWriteMetaOSErrorSwallowed:
+    """Review m2：sidecar 寫入 OSError 绝不阻擋查詢（ensure_fresh「never raise」語意）。
+
+    mkdir/mkstemp 原在 try 外→唯讀挂载目錄/磁碟滿時 OSError 直接 propagates，
+    把「同步失敗服務舊資料」升級成查詢錯誤。修复：整段寫入序列入 try、
+    OSError→log warning＋吞掉；非 OSError（程式錯誤）仍 cleanup＋propagate。
+    """
+
+    @staticmethod
+    def _boom(*a, **k):
+        raise PermissionError(13, "read-only file system")
+
+    def test_write_meta_swallows_mkstemp_oserror(self, store, monkeypatch):
+        monkeypatch.setattr(tempfile, "mkstemp", self._boom)
+        store._write_meta({"last_sync_attempt": "x"})  # 不得 raise
+
+    def test_ensure_fresh_returns_false_when_sidecar_write_fails(self, store, monkeypatch, caplog):
+        monkeypatch.setattr(tempfile, "mkstemp", self._boom)
+        fake = FakeSync(fail=True)
+        with caplog.at_level("WARNING"):
+            result = store.ensure_fresh(sync_fn=fake)  # sidecar 失敗不得升級為查詢錯誤
+        assert result is False
+        assert fake.calls == 1

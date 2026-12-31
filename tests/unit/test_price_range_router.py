@@ -16,6 +16,7 @@ from bawan.market_data.services import price_range as pr
 from bawan.market_data.services.price_series import Bar, ExRightEvent
 from bawan.sources.ticker_map.store import TickerEntry
 from bawan.sources.yfinance.daily_bars import (
+    EmptyRangeError,
     RangeBar,
     RangeBars,
     RangeEvent,
@@ -155,10 +156,14 @@ class TestAdjustedRangeContract:
         assert result.market == "上市"
         assert result.name == "2330公司"
 
-    def test_unknown_code_market_is_unknown_literal(self, yf_monkeypatch):
+    def test_offmap_probe_success_infers_market_from_suffix(self, yf_monkeypatch):
+        # Review M1：對照表未命中標的 probes 成功時，market 自成功 suffix 推導（.TW→上市）——
+        # 不得留 "unknown"：下游 consumer gate（market=="unknown" 丟棄檢查）會無聲丟掉 recovered 資料。
+        # 真正查無（TWSE 也無資料）仍回 "unknown" 字面量——見 test_price_range_fallback。
         result = pr.fetch_adjusted_range(object(), "9999", _START, _END_31, store=_FakeStore({}))
-        assert result.market == "unknown"
+        assert result.market == "上市"
         assert result.market is not None
+        assert result.name == ""  # 對照表無 entry → 無公司簡稱
 
     def test_offmap_symbol_uses_first_candidate(self, yf_monkeypatch):
         pr.fetch_adjusted_range(object(), "9999", _START, _END_31, store=_FakeStore({}))
@@ -186,6 +191,99 @@ class TestAdjustedRangeContract:
         assert result.adjusted[0].close == pytest.approx(103.0 * 1.0, abs=1e-4)
         assert result.adjusted[1].close == pytest.approx(106.0 * 0.98, abs=1e-4)
         assert len(result.adjusted) == len(result.bars)
+
+
+class TestAdjustmentUnavailableNote:
+    """Review m3：bars 存在但調整因子全為 None→明確標註調整資料不可用。
+
+    adjusted 會 fallback 成原始（未調整）價格——無註記時 consumer 無從區分
+    「未調整」與「已調整」，可能誤把 raw 價當調整價使用。
+    """
+
+    def test_all_ratios_none_appends_unavailable_note(self, monkeypatch):
+        def fake_fetch_range(symbol, start, end, *, events_until=None):
+            return RangeBars(
+                symbol=symbol,
+                start=start,
+                end=end,
+                bars=[
+                    RangeBar(day=date(2026, 1, 2), open=100.0, high=105.0, low=99.0, close=103.0, volume=3000.0),
+                    RangeBar(day=date(2026, 1, 5), open=103.0, high=108.0, low=102.0, close=106.0, volume=4000.0),
+                ],
+                adjustments=[None, None],
+                events=[],
+                as_of=date(2026, 1, 5),
+            )
+
+        monkeypatch.setattr(pr, "fetch_range", fake_fetch_range)
+        store = _FakeStore({"2330": _entry("2330", "上市")})
+        result = pr.fetch_adjusted_range(object(), "2330", _START, _END_31, store=store)
+        assert result.adjusted == result.bars  # fallback：未調整原價
+        assert any("調整資料不可用" in n for n in result.notes)
+
+    def test_ratios_available_no_unavailable_note(self, yf_monkeypatch):
+        # 對照組：因子存在→不得加此註記（條件是「全 None」而非「任一 None」）
+        store = _FakeStore({"2330": _entry("2330", "上市")})
+        result = pr.fetch_adjusted_range(object(), "2330", _START, _END_31, store=store)
+        assert not any("調整資料不可用" in n for n in result.notes)
+
+
+class TestOffmapMarketInference:
+    """Review M1：對照表未命中標的 probes 成功→market 自成功 suffix 推導。
+
+    背景：下游 consumer gate（price_tools/adapter 以 market=="unknown" 丟棄檢查）在
+    market 滯留 "unknown" 時會無聲丟掉已 recovered 的資料（probe 成功＝有資料）。
+    """
+
+    def test_secondary_candidate_success_infers_otc(self, monkeypatch):
+        # 第一候選 .TW 失敗→.TWO 重試成功→推導「上櫃」
+        def fake_fetch_range(symbol, start, end, *, events_until=None):
+            if symbol.endswith(".TW"):
+                raise EmptyRangeError(f"no data for {symbol}")
+            return RangeBars(
+                symbol=symbol,
+                start=start,
+                end=end,
+                bars=[
+                    RangeBar(day=date(2026, 1, 2), open=10.0, high=11.0, low=9.0, close=10.0, volume=100.0),
+                ],
+                adjustments=[1.0],
+                events=[],
+                as_of=date(2026, 1, 2),
+            )
+
+        monkeypatch.setattr(pr, "fetch_range", fake_fetch_range)
+        result = pr.fetch_adjusted_range(object(), "8473", _START, _END_31, store=_FakeStore({}))
+        assert result.market == "上櫃"
+        assert result.market is not None
+
+    def test_unrecognized_suffix_keeps_unknown_literal(self, monkeypatch):
+        # 防御：suffix 非 .TW/.TWO→保留 "unknown" 字面量
+        # （contract：market 不得為 None；無法推導＝真實未知）
+        class WeirdStore:
+            def lookup_by_twse(self, code, sync_fn=None):
+                return None
+
+            def resolve_yf_symbol(self, code):
+                return [f"{code}.N"]
+
+        def fake_fetch_range(symbol, start, end, *, events_until=None):
+            return RangeBars(
+                symbol=symbol,
+                start=start,
+                end=end,
+                bars=[
+                    RangeBar(day=date(2026, 1, 2), open=10.0, high=11.0, low=9.0, close=10.0, volume=100.0),
+                ],
+                adjustments=[1.0],
+                events=[],
+                as_of=date(2026, 1, 2),
+            )
+
+        monkeypatch.setattr(pr, "fetch_range", fake_fetch_range)
+        result = pr.fetch_adjusted_range(object(), "9999", _START, _END_31, store=WeirdStore())
+        assert result.market == "unknown"
+        assert result.market is not None
 
 
 class TestNoSourceMixing:

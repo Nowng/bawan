@@ -9,9 +9,9 @@ confidence: 0.9
 title: Factor analysis service over records and prices
 sources:
   - path: bawan/factor/service.py
-    startLine: 32
-    endLine: 146
-    digest: sha256:3d9084e96ebe41c6922de7913bd67e134df2280e891a51a88e837ab7e5193878
+    startLine: 33
+    endLine: 151
+    digest: sha256:962de395f7a6983ada0ce5c53ae920a3bfa9da357e4caf24cccd537307ca5332
     certainty: static
 edges: []
 review:

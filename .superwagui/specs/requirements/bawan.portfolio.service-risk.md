@@ -9,28 +9,28 @@ confidence: 0.85
 title: Portfolio Risk Service
 sources:
   - path: bawan/portfolio/service_risk.py
-    startLine: 101
-    endLine: 122
+    startLine: 104
+    endLine: 125
     digest: sha256:ef96c0d84dde14d2b7c989746c38147323481d2a0145d3d5662786a03587158d
     certainty: static
   - path: bawan/portfolio/service_risk.py
-    startLine: 125
-    endLine: 137
+    startLine: 128
+    endLine: 140
     digest: sha256:5ca8395c930f263a4c23276ad876f2769a26bc03ee22179df3c1599df1444543
     certainty: static
   - path: bawan/portfolio/service_risk.py
-    startLine: 140
-    endLine: 147
+    startLine: 143
+    endLine: 150
     digest: sha256:621c266ff3dee502774ea2387db158d82fc2c6d12ca95671862803730ba9b094
     certainty: static
   - path: bawan/portfolio/service_risk.py
-    startLine: 58
-    endLine: 76
+    startLine: 61
+    endLine: 79
     digest: sha256:66339cd89fdb5b1e187f50e9892a9a1b58dc40d9d47d338886c4a39d135c9286
     certainty: static
   - path: bawan/portfolio/service_risk.py
-    startLine: 39
-    endLine: 55
+    startLine: 42
+    endLine: 58
     digest: sha256:024ea8fdc035e2bda2e8011e002f8da4071120ee0bbe4ab1a7671c903ae3592f
     certainty: static
 edges: []

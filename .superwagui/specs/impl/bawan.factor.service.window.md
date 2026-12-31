@@ -9,8 +9,8 @@ confidence: 0.9
 title: Report the panel date window
 sources:
   - path: bawan/factor/service.py
-    startLine: 95
-    endLine: 99
+    startLine: 100
+    endLine: 104
     digest: sha256:e22a545a6ff76be0749294d375cd616622572cc924190da16f5171371acd8a45
     certainty: static
 edges: []

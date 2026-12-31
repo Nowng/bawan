@@ -8,8 +8,10 @@ regime detection and beta calculation) while `PortfolioService` does its own
 position/price reads and passes the results in here, so `risk.py` stays pure
 either way.
 
-Ports `maverick/portfolio/service_risk.py` verbatim (spec node `bawan.portfolio.service-risk`).
-Import adaptations per `docs/porting/p3b-porting-contract.md` §1; all other lines identical.
+Ports `maverick/portfolio/service_risk.py` (spec node `bawan.portfolio.service-risk`).
+Import adaptations per `docs/porting/p3b-porting-contract.md` §1; long-range price guards
+(RangeUnavailableError → skip; active-weights alignment) added 2026-12-31 — see
+docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md.
 """
 
 from datetime import date, timedelta
@@ -18,6 +20,7 @@ from typing import TYPE_CHECKING, Any, Literal
 
 import pandas as pd
 
+from bawan.market_data.services.price_range import RangeUnavailableError
 from bawan.platform.telemetry import get_logger
 from bawan.portfolio import risk
 from bawan.portfolio.config import PortfolioSettings
@@ -185,9 +188,12 @@ async def get_historical_var(
     start_date = end_date - timedelta(days=window_days)
 
     for pos in positions:
-        history = await market_data.get_price_history(
-            pos.ticker, start_date, end_date
-        )
+        try:
+            history = await market_data.get_price_history(
+                pos.ticker, start_date, end_date
+            )
+        except RangeUnavailableError:
+            continue  # 價格歷史不可用（OTC 無路徑／逾時）——同資料不足處理
         if history is None or len(history) < 10:
             continue  # skip if insufficient data
 
@@ -199,8 +205,11 @@ async def get_historical_var(
     if not position_returns:
         return 0.0
 
+    # 對齊 weights 至有報酬的 ticker：compute_historical_var 以 weights 索引 aligned
+    # 欄位，被跳過的 ticker 會 KeyError（對既有 insufficient-data skip 路徑同樣成立）
+    active_weights = {t: w for t, w in weights.items() if t in position_returns}
     # Align returns and compute VaR
-    return risk.compute_historical_var(position_returns, weights, confidence)
+    return risk.compute_historical_var(position_returns, active_weights, confidence)
 
 
 async def get_beta_exposure(
@@ -266,9 +275,12 @@ async def get_beta_exposure(
     # Fetch position histories and compute betas
     position_returns: dict[str, pd.Series] = {}
     for pos in positions:
-        history = await market_data.get_price_history(
-            pos.ticker, start_date, end_date
-        )
+        try:
+            history = await market_data.get_price_history(
+                pos.ticker, start_date, end_date
+            )
+        except RangeUnavailableError:
+            continue  # 價格歷史不可用（OTC 無路徑／逾時）——同資料不足跳過
         if history is None or len(history) < 10:
             continue
 

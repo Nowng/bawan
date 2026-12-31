@@ -21,6 +21,7 @@ from bawan.factor.engine import (
     quantile_returns,
     rank_autocorrelation,
 )
+from bawan.market_data.services.price_range import RangeUnavailableError
 
 logger = logging.getLogger(__name__)
 
@@ -81,7 +82,11 @@ class FactorService:
         frames: dict[str, pd.Series] = {}
         skipped: list[str] = []
         for ticker in panel.columns:
-            frame = await self._market_data.get_price_history(ticker, start, end)
+            try:
+                frame = await self._market_data.get_price_history(ticker, start, end)
+            except RangeUnavailableError:
+                skipped.append(ticker)  # 價格歷史不可用（OTC 無路徑／逾時）——同缺資料處理
+                continue
             if frame is None or frame.empty or "Close" not in getattr(frame, "columns", []):
                 skipped.append(ticker)
                 continue

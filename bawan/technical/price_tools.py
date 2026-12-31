@@ -1,5 +1,6 @@
-# P2d port: verbatim from TWSEMCPServer/tools/analytics/price_tools.py (spec node bawan.technical.price-tools).
-# Import adaptations per bawan/p2d-porting-contract.md §1; all other lines identical.
+# P2d port: adapted from TWSEMCPServer/tools/analytics/price_tools.py (spec node bawan.technical.price-tools).
+# 長 range fetch 改造（委派 price_range router、移除月份上限等）見
+# docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md。
 """還原權息股價 and 技術指標 for one listed or OTC stock.
 
 Daily prices and ex-rights data are fetched through services/price_range.py, which routes spans of
@@ -36,7 +37,7 @@ MA_PERIODS = (5, 10, 20, 60)
 
 Code = Annotated[str, Field(description="股票代號")]
 Name = Annotated[str, Field(description="公司簡稱")]
-MarketName = Annotated[str, Field(description="上市 或 上櫃")]
+MarketName = Annotated[str, Field(description="上市、上櫃或興櫃")]
 Day = Annotated[date, Field(description="交易日（西元）")]
 
 

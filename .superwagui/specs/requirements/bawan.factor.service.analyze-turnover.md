@@ -9,8 +9,8 @@ confidence: 0.9
 title: Analyze factor turnover via rank autocorrelation
 sources:
   - path: bawan/factor/service.py
-    startLine: 136
-    endLine: 146
+    startLine: 141
+    endLine: 151
     digest: sha256:050fc2f8026bcca89961d4e729989916e6a8782565ee8659754e801a6d86177c
     certainty: static
 edges: []

@@ -217,23 +217,38 @@ class TickerMapStore:
         return data if isinstance(data, dict) else {}
 
     def _write_meta(self, patch: dict) -> None:
-        """read-modify-write sidecar（保留 last_sync_attempt 等其他栏位）。"""
+        """read-modify-write sidecar（保留 last_sync_attempt 等其他栏位）。
+
+        Review m2：寫入序列（mkdir/mkstemp/write/replace）全程入 try——sidecar 僅為
+        同步狀態 metadata，OSError（唯讀挂载/磁碟滿）绝不升級為查詢失敗
+        （ensure_fresh「never raise」語意）：failure→log warning＋吞掉；
+        非 OSError（程式錯誤等）仍 cleanup tmp 並 propagates。
+        """
         meta = self._read_meta()
         meta.update(patch)
-        self.meta_path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=str(self.meta_path.parent), suffix=".tmp")
+        tmp: str | None = None
         try:
+            self.meta_path.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(dir=str(self.meta_path.parent), suffix=".tmp")
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
                 json.dump(meta, fh, ensure_ascii=False)
                 fh.write("\n")
                 fh.flush()
                 os.fsync(fh.fileno())
             os.replace(tmp, self.meta_path)
+        except OSError as exc:
+            logger.warning("ticker_map sidecar 寫入失敗（不阻擋查詢）: %s", exc)
+            if tmp is not None:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
         except BaseException:
-            try:
-                os.unlink(tmp)
-            except OSError:
-                pass
+            if tmp is not None:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
             raise
 
     # ----------------------------------------------------------------- write

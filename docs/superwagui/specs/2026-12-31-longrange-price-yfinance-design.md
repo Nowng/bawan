@@ -166,7 +166,7 @@
 - `RANGE_SWITCH_DAYS = 30`（裁示 #2）。
 - `fetch_adjusted_range(client, code: str, start: date, end: date) -> AdjustedRange`：
   - `AdjustedRange`：`source: Literal["twse","yfinance"]`、`market`（**統一語域：上市/上櫃/興櫃/unknown**——r3：entry schema 語域＋查無＝`unknown`；不使用 `None`）、`name`、`bars`（raw）、`adjusted`（還原後）、`events`（除權息事件）、`notes: list[str]`（來源註記，例如「yfinance 來源（TWSE 限速 fallback）」）。tool 輸出標頭【{name}({code}) {market}…】以此語域。
-  - 路由邏輯：`span_days = (end - start).days`；`≤ 30` → TWSE 組合（原 `fetch_daily_bars`＋`fetch_exright_events`＋`adjust_bars`）；`> 30` → 對照表解析 yf_symbol → `fetch_range`；失敗 → recovery（試另一 suffix 一次，§6.1.2）→ 仍失敗 → **capped fallback（my call #13）**：估算 TWSE 時間＝跨度月數×1.31s；**＞30s（≈跨度＞24 個月）→ 不 fallback**，回錯誤＋note「yfinance 失敗且區間過長，TWSE fallback 預計超過 30s，請縮短區間或稍後重試」；否則 → TWSE 組合＋note（興櫃無 TWSE 路徑→既有錯誤）。
+  - 路由邏輯：`span_days = (end - start).days + 1`；`≤ 30` → TWSE 組合（原 `fetch_daily_bars`＋`fetch_exright_events`＋`adjust_bars`）；`> 30` → 對照表解析 yf_symbol → `fetch_range`；失敗 → recovery（試另一 suffix 一次，§6.1.2）→ 仍失敗 → **capped fallback（my call #13）**：估算 TWSE 時間＝跨度月數×1.31s；**＞30s（≈跨度＞24 個月）→ 不 fallback**，回錯誤＋note「yfinance 失敗且區間過長，TWSE fallback 預計超過 30s，請縮短區間或稍後重試」；否則 → TWSE 組合＋note（興櫃無 TWSE 路徑→既有錯誤）。
   - 同步函式（呼叫端既有 `asyncio.to_thread` 模式不變）。
 - 位置於 `market_data/services/`（向下 import `sources/*` 合規；`technical/price_adapter`、`portfolio/market_adapter` 現已 import `market_data`，方向不變；`price_tools.py` 為 tool 層，不在 import-linter forward-only 清單）。
 

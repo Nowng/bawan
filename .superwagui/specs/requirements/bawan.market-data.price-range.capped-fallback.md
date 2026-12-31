@@ -9,8 +9,8 @@ confidence: 0.95
 title: TWSE fallback 時間上限（#13a 用戶裁決）
 sources:
   - path: bawan/market_data/services/price_range.py
-    startLine: 207
-    endLine: 236
+    startLine: 227
+    endLine: 256
     digest: sha256:768c62f6854c46616fd5c0f1b1b42a15291488ae5522661acbbb7f2c03b3f480
     certainty: static
   - path: bawan/market_data/services/price_range.py

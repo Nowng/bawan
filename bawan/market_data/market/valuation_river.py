@@ -21,6 +21,7 @@ from ...platform.decorators import handle_api_errors
 from ...platform.registry import ToolRegistrar
 from ...sources.twse.bwibbu_d import valuation_ratios
 from ...technical.price_adapter import PriceHistoryAdapter
+from ..services.price_range import RangeUnavailableError
 from ..services.valuation_history import compute_river_bands, position_of, sample_every_n
 
 _client: TWSEAPIClient | None = None
@@ -59,7 +60,12 @@ async def _build_river_chart(symbol: str, years: int, client: Any) -> dict[str, 
     end = date.today()
     start = end - timedelta(days=365 * years)
     adapter = PriceHistoryAdapter(client)
-    frame = await adapter.get_price_history(symbol, start, end)
+    try:
+        frame = await adapter.get_price_history(symbol, start, end)
+    except RangeUnavailableError as exc:
+        raise ValueError(
+            f"{symbol} 查無價格歷史（{start.isoformat()} ~ {end.isoformat()}）"
+        ) from exc
     if frame is None or frame.empty:
         raise ValueError(f"{symbol} 查無價格歷史（{start.isoformat()} ~ {end.isoformat()}）")
 

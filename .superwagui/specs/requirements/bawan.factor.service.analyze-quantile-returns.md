@@ -9,8 +9,8 @@ confidence: 0.9
 title: Analyze quantile returns
 sources:
   - path: bawan/factor/service.py
-    startLine: 118
-    endLine: 134
+    startLine: 123
+    endLine: 139
     digest: sha256:8ca0dcd45e9cfc0d6416accf0fe2109f0179534d1785316335541eb6dcd07300
     certainty: static
 edges: []

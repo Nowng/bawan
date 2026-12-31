@@ -9,8 +9,8 @@ confidence: 0.9
 title: Analyze factor information coefficient
 sources:
   - path: bawan/factor/service.py
-    startLine: 103
-    endLine: 116
+    startLine: 108
+    endLine: 121
     digest: sha256:4e35056c14f61143ca6597f7f5b44534bdf5b39f9329550ba9e37841f855d033
     certainty: static
 edges: []

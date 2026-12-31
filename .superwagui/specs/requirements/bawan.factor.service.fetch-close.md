@@ -9,9 +9,9 @@ confidence: 0.9
 title: Fetch Close prices per factor ticker
 sources:
   - path: bawan/factor/service.py
-    startLine: 77
-    endLine: 93
-    digest: sha256:a8331521a5a64898859d926a1f1fecdb4695aa3e79715297fb57462b1e9c21f9
+    startLine: 78
+    endLine: 98
+    digest: sha256:0c372718717c3a37aeec3dcba0f4ed55951ba608fe4b86dfc2274b5ed0f4f70d
     certainty: static
 edges: []
 review:

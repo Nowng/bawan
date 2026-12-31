@@ -16,7 +16,7 @@ sources:
   - path: bawan/market_data/services/price_range.py
     startLine: 1
     endLine: 22
-    digest: sha256:61ee13b52cfe84e0fa1583707827c9f5f86614995961c14f9ce29c10be47eeac
+    digest: sha256:69ed65a235d503389d52bb8dda9a8b1d94776005a94418d4d0ff3e0f78e8b6ed
     certainty: static
 edges:
   - type: related_to
