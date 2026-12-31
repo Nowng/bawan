@@ -2271,7 +2271,7 @@ Run comprehensive web-search-backed research on a financial topic.
 
 7 個官方來源（央行 API、央行經研處月報、國發會、內政部、data.gov.tw 外匯利率、財政部關稅署、上市櫃自結盈餘）同步到本地 SQLite 快取，提供總經查詢與分析儀錶板。**日期一律 `YYYY-MM-DD`（帶連字號）**，與其餘工具的 `YYYYMMDD` 慣例不同。分析流程見 `bawan-macro-analysis.md`。
 
-快取路徑由環境變數 `BAWAN_MACRO_DB` 設定（預設 `<bawan-mcp 根>/macro.db`）；`rows=0` 或資料過舊時先呼叫 `macro_sync`。
+快取路徑由環境變數 `BAWAN_MACRO_DB` 設定（預設 `<bawan 根>/macro.db`）；`rows=0` 或資料過舊時先呼叫 `macro_sync`。
 
 ### macro_sync
 

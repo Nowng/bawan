@@ -25,7 +25,7 @@ researcher 報告全文 `/tmp/acp-delegate/del_mxym4k8t_8sjo.out`（整合衝突
    ＋本設計新增：ledger 4 支＋`backtesting_export_signals` 1 支＋`backtesting_generate_report` 1 支＋`market_data_list_symbols` 1 支。
 
 落點（m01403）：所有設計／規格／程式碼／skills 檔案放進 bawan source tree —
-設計檔案＝`stock/bawan/`（本檔案）；程式碼／測試／skills＝`stock/bawan-mcp/`（git repo，慣例直接 commit master）。
+設計檔案＝`stock/bawan/`（本檔案）；程式碼／測試／skills＝`stock/bawan/`（git repo，慣例直接 commit master）。
 parallel-rtk repo 保留為檔案庫（archive），不搬移、不刪除；本設計以其路徑為移植參照。
 
 ---
@@ -113,7 +113,7 @@ parallel-rtk repo 保留為檔案庫（archive），不搬移、不刪除；本�
 ### A5. 檔案與 skills
 
 - `README.md`：工具數 254→256；依賴表加 jinja2（`[backtesting]` extra）。
-- `skills/bawan-mcp.md`：新增兩支工具條目（`### tool_name` 格式）＋「工具分類索引」計數更新
+- `skills/bawan.md`：新增兩支工具條目（`### tool_name` 格式）＋「工具分類索引」計數更新
   （market_data 個股行情節＋1、backtesting 節＋1）。
 - `FEATURE-MAP.md`：工具清單如有計數/清單段落則同步（實作者確認該檔結構，見 §8）。
 
@@ -221,7 +221,7 @@ B3 prompt 引用 A4 報告工具 → B3 排 A4 之後。建議批次（每批 TD
   base install（無 `[backtesting]`）下 tools.py 可 collect、register 零工具＋warning（既有契約不破壞）。
 - **B**：ledger CRUD＋dedup 測試；`export_signals` records 與 factor 工具消費格式等價；
   `discover_tool_modules()` 含 `bawan.research_loop` 且 `source_tags()` 不 raise；contracts green。
-- **檔案**：設計／plan／ledger 落 `stock/bawan/`；程式碼／測試／skills 落 `stock/bawan-mcp/`。
+- **檔案**：設計／plan／ledger 落 `stock/bawan/`；程式碼／測試／skills 落 `stock/bawan/`。
 
 ## 8. 留給實作者決定的事
 

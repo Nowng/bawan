@@ -42,7 +42,7 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) twei/0.1"}
 
 
 def default_db_path() -> Path:
-    """Macro cache DB location: env ``BAWAN_MACRO_DB``, else ``<bawan-mcp root>/macro.db``.
+    """Macro cache DB location: env ``BAWAN_MACRO_DB``, else ``<bawan root>/macro.db``.
 
     twei deviation D2: twei hardcoded repo-root ``twei.db``; bawan resolves via env first
     (spec bawan.macro.twei-merge.storage-sync; plan §2).

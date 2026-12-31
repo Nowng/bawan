@@ -65,8 +65,8 @@ bawan 反向移植計畫 **P1–P4 全部完成並結案**。規格 store 237 �
 - Store：`../../../.wagui/stores/bawan/specs/{requirements,design,impl}/`（237 nodes，Markdown+YAML frontmatter）
 - Facts：`../../../.wagui/stores/bawan/facts/facts.json`（10,344 facts / 1,025 files，2026-12-15）
 - Dossier：`bawan/dossier/index.html` + `bawan/dossier/dossier/`（44 modules）
-- 實作：`bawan-mcp/`（HEAD `3e065e2`）
-- 計畫/契約：`../../../docs/design/2026-12-12-bawan-implementation-design.md`、`bawan-mcp/bawan/p4e-porting-contract.md`、各 phase plan/impl-map
+- 實作：`bawan/`（HEAD `3e065e2`）
+- 計畫/契約：`../../../docs/design/2026-12-12-bawan-implementation-design.md`、`bawan/bawan/p4e-porting-contract.md`、各 phase plan/impl-map
 - Ledger：p1/p2/p3/p4 四份，P4 以 `=== P4 CLOSED ===` 結尾
 
 ## 6. 殘留事項（非阻塞）

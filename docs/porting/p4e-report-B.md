@@ -155,7 +155,7 @@ Test adaptations (per impl-map R1 "imports → `bawan.*`" / §5 near-verbatim):
 - Module docstrings referencing maverick paths were left untouched ("imports only" adaptation
   scope; consistent with §0's preserve-historical-references rule).
 
-## Gates (tails, run in `bawan-mcp/`)
+## Gates (tails, run in `bawan/`)
 
 1. Scoped: `uv run pytest tests/platform/test_http_async.py tests/platform/test_http_async_recovery.py tests/research/test_searxng.py -q`
    → `36 passed in 0.34s` (0 failed). First attempt errored during collection — see deviation D1.

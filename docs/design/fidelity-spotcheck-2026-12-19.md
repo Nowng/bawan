@@ -8,7 +8,7 @@
 
 ## 1. bawan.technical.integration-gate-b5
 
-- Cited: bawan-mcp/bawan/followup-integration-report-B5.md:1-89
+- Cited: bawan/bawan/followup-integration-report-B5.md:1-89
 - Verdict: **faithful**
 - Note: Spec is an impl-note closure record ("IF-B5 closure record — full live regression 0 failed"). Source is exactly the IF-B5 closure report: Run 2 sweep 179 passed/0 failed (line ~50), IF-B1–B5 delivery complete (conclusion section), CMoney exclusion recorded referencing ledger ../../../docs/design/2026-12-15-bawan-p4-ledger.md Follow-up B section. All title/body claims supported.
 
@@ -26,7 +26,7 @@
 
 ## 4. bawan.research.provider-anue
 
-- Cited: bawan-mcp/bawan/p4e-porting-contract.md:219-291
+- Cited: bawan/bawan/p4e-porting-contract.md:219-291
 - Verdict: **faithful**
 - Note: Node body is empty; claims = title ("Anue (cnyes) news search provider (authored, additive)") + review-note summary. Cited range is exactly contract §7.2 defining this provider: cnyes search endpoint (limit ignored, page size 20), items under items.data[], category feed honors limit, article URL news.cnyes.com/news/id/{newsId}, keyless/public, w-dwdata-hub precedent (pageDelayMs 500, retry 403), AnueProvider class, mapping table, offline tests. All supported. (Review note's "pageLimit 30" detail is not in cited range but is a historical note, not a spec claim.)
 
@@ -44,7 +44,7 @@
 
 ## 7. bawan.taalgo.grid-slippage-fix
 
-- Cited: ../../../docs/design/2026-12-18-bawan-ta-algo-roadmap-plan.md:1-106; bawan-mcp/bawan/backtest/engine.py:454-574
+- Cited: ../../../docs/design/2026-12-18-bawan-ta-algo-roadmap-plan.md:1-106; bawan/bawan/backtest/engine.py:454-574
 - Verdict: **faithful**
 - Note: Body empty; claims = title (Phase 0: grid loop passes slippage) + review note (intentional deviation from maverick parity, user decisions m15351/m15401). Roadmap Phase 0 (§4) mandates exactly this fix + spec node recording the deliberate deviation; §1 item 10 documents the bug. engine.py:454-574 is the current optimize_parameters: grid loop's vbt.Portfolio.from_signals passes slippage=settings.slippage, and the docstring explicitly cites "user decisions m15351/m15401; spec bawan.taalgo.grid-slippage-fix". Fix is present in cited range.
 
@@ -76,13 +76,13 @@
 
 - Cited: maverick-mcp/evals/tool_surface/agent_server.py:26-33,36-63
 - Verdict: **faithful**
-- Note: Every mechanical claim supported by cited code: main() reads pointer file (.agent_case.json), resolves $TMPDIR via tempfile.gettempdir() before clearing env, os.environ.clear() + keep PATH/HOME only, seed.build() fresh SQLite in mkdtemp scratch, os.chdir(scratch), os.execve replacement; server_env() returns exactly PATH, HOME, DATABASE_URL=sqlite:///<db>, CACHE_SQLITE_PATH=<cache>. Spec says "Bawan stdio server" where the cited maverick code execs "maverick.server" — intentional adaptation: bawan's own port (bawan-mcp/bawan/evals/tool_surface/agent_server.py:62-66) execs "bawan.platform.app --transport stdio", and the node's "Derives from maverick..." line acknowledges provenance. Not misleading.
+- Note: Every mechanical claim supported by cited code: main() reads pointer file (.agent_case.json), resolves $TMPDIR via tempfile.gettempdir() before clearing env, os.environ.clear() + keep PATH/HOME only, seed.build() fresh SQLite in mkdtemp scratch, os.chdir(scratch), os.execve replacement; server_env() returns exactly PATH, HOME, DATABASE_URL=sqlite:///<db>, CACHE_SQLITE_PATH=<cache>. Spec says "Bawan stdio server" where the cited maverick code execs "maverick.server" — intentional adaptation: bawan's own port (bawan/bawan/evals/tool_surface/agent_server.py:62-66) execs "bawan.platform.app --transport stdio", and the node's "Derives from maverick..." line acknowledges provenance. Not misleading.
 
 ## 13. bawan.evals.agent-trace
 
 - Cited: maverick-mcp/evals/tool_surface/agent_trace.py:43-135,138-148,159-192
 - Verdict: **drift**
-- Note: build_trace claim fully supported by cited :43-135 (tool_use↔tool_result pairing via tool_use_id; HANDBACK_TOOL="SubagentHandback" as final answer with `del messages[handback_at:]` dropping later text; attachments→injected_context sorted(set()); usage summed once per response id, int fields only; duration from stamps[0]/stamps[-1]; result_subtype success/no_answer). main() claim supported by cited :159-192 (required --transcript/--cases/--case-id/--run; return 2 when first_prompt != case query; system prompt = agent_file.read_text().split("---",2)[2]; git rev-parse HEAD; writes <run>/traces/<case-id>.json; one-line summary; return 1 if stray). BUT the leakage-check claim is contradicted: spec says prefixes "mcp__bawan__" / "mcp__bawan__research_", while cited code has SERVER_NAME="maverick", TOOL_PREFIX="mcp__maverick__" (:24-25), EXCLUDED_PREFIX="research_" (:28), docstring "non-Maverick or research tools" (:137-138). Bawan's own port also keeps mcp__maverick__ (bawan-mcp/bawan/evals/tool_surface/agent_trace.py:26-27) and the agent allowlist (bawan-mcp/bawan/evals/tool_surface/agent/maverick-eval-client.md:9+) lists mcp__maverick__* tools; grep finds zero "mcp__bawan__" in bawan-mcp. Unlike node 12 (where bawan's port actually execs bawan.platform.app), no bawan rename exists here — an implementer following the spec would flag every legitimate call as stray (always exit 1). Misleading.
+- Note: build_trace claim fully supported by cited :43-135 (tool_use↔tool_result pairing via tool_use_id; HANDBACK_TOOL="SubagentHandback" as final answer with `del messages[handback_at:]` dropping later text; attachments→injected_context sorted(set()); usage summed once per response id, int fields only; duration from stamps[0]/stamps[-1]; result_subtype success/no_answer). main() claim supported by cited :159-192 (required --transcript/--cases/--case-id/--run; return 2 when first_prompt != case query; system prompt = agent_file.read_text().split("---",2)[2]; git rev-parse HEAD; writes <run>/traces/<case-id>.json; one-line summary; return 1 if stray). BUT the leakage-check claim is contradicted: spec says prefixes "mcp__bawan__" / "mcp__bawan__research_", while cited code has SERVER_NAME="maverick", TOOL_PREFIX="mcp__maverick__" (:24-25), EXCLUDED_PREFIX="research_" (:28), docstring "non-Maverick or research tools" (:137-138). Bawan's own port also keeps mcp__maverick__ (bawan/bawan/evals/tool_surface/agent_trace.py:26-27) and the agent allowlist (bawan/bawan/evals/tool_surface/agent/maverick-eval-client.md:9+) lists mcp__maverick__* tools; grep finds zero "mcp__bawan__" in bawan. Unlike node 12 (where bawan's port actually execs bawan.platform.app), no bawan rename exists here — an implementer following the spec would flag every legitimate call as stray (always exit 1). Misleading.
 
 ## 14. bawan.evals.jev
 
@@ -144,7 +144,7 @@
 | bawan.research.synthesis-report | faithful | contract 1-95 supports all 6 claims |
 | bawan.evals.review-server | faithful | 16 server.py ranges cover all mechanics incl. constants |
 | bawan.evals.agent-server | faithful | agent_server.py 26-33,36-63 supports all mechanics; bawan port execs "bawan.platform.app --transport stdio" |
-| bawan.evals.agent-trace | drift | cited agent_trace.py:24-28 uses SERVER_NAME="maverick", TOOL_PREFIX="mcp__maverick__", EXCLUDED_PREFIX="research_", but spec claims prefixes "mcp__bawan__"/"mcp__bawan__research_"; zero "mcp__bawan__" hits in bawan-mcp; implementer would flag every legit call as stray |
+| bawan.evals.agent-trace | drift | cited agent_trace.py:24-28 uses SERVER_NAME="maverick", TOOL_PREFIX="mcp__maverick__", EXCLUDED_PREFIX="research_", but spec claims prefixes "mcp__bawan__"/"mcp__bawan__research_"; zero "mcp__bawan__" hits in bawan; implementer would flag every legit call as stray |
 | bawan.evals.jev | faithful | jev.py 70-81,97-147 support all claims incl. TOKEN_CAP=1_000_000, resume, 0.5 threshold |
 | bawan.evals.judge | faithful | judge.py 4 ranges cover all 4 components |
 | bawan.evals.seed | faithful | seed.py 133-152,155-158 support all claims |

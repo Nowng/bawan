@@ -24,7 +24,7 @@
 
 ## TAIFEX openapi 盤點（既有整合，零新增依賴）
 
-`bawan-mcp/bawan/derivatives/taifex/` 現有 10 模組，3c 直接可用的：
+`bawan/bawan/derivatives/taifex/` 現有 10 模組，3c 直接可用的：
 
 | 模組 | 端點/工具 | 3c 用途 |
 |------|-----------|---------|

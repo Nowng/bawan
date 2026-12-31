@@ -44,7 +44,7 @@ Prompts：12 →(T5 B3)→ **13**（9 工具使用＋4 工作流程；run_backte
 - 新網域 `bawan/research_loop/`（types/service/tools/db）：experiment ledger＝signature dedup＋狀態生命週期 proposed|running|completed|abandoned。dedup 簽名＝`sha256(hypothesis|strategy|symbol|start|end|sorted params JSON)`；撞簽名回 `{"duplicate": true, "existing_id"}` 不插入。
 - 4 支工具 `research_loop_{create_experiment,list_experiments,update_experiment,record_finding}`：**always registered**（registry SOURCE_TAGS 空 frozenset＝不讀外部資料源，scheduler 先例）；write annotations（portfolio `_ADD_ANNOTATIONS` 先例）、寫入本地 SQLite bawan.db（runtime 產物、untracked）。
 - `bawan/platform/registry.py`：新增 `"bawan.research_loop": frozenset()`；import-linter 契約 +2（共 13 kept, 0 broken）。
-- 測試 `tests/research_loop/`：85 passed；全量 suite 3399 passed＋5 failed＝**純 PATH 環境問題**（lint-imports 契約測試用 shutil.which——`cd bawan-mcp && PATH="$PWD/.venv/bin:$PATH" .venv/bin/python -m pytest tests/ -q` 即 5 passed），實際 3404 passed 0 failed。
+- 測試 `tests/research_loop/`：85 passed；全量 suite 3399 passed＋5 failed＝**純 PATH 環境問題**（lint-imports 契約測試用 shutil.which——`cd bawan && PATH="$PWD/.venv/bin:$PATH" .venv/bin/python -m pytest tests/ -q` 即 5 passed），實際 3404 passed 0 failed。
 - 【lesson】red 期抓到 double-wrap bug：`session.execute(insert_…())` 把已 execute 的 int 再傳進 session.execute（sqlalchemy ArgumentError "Executable SQL or text() construct expected, got 1"）→ 改直接呼叫＋`session.commit()`。
 
 ## Task 5 — B2 export_signals＋B3 run_research_loop prompt（commit d2fd654）
@@ -61,7 +61,7 @@ Prompts：12 →(T5 B3)→ **13**（9 工具使用＋4 工作流程；run_backte
 `docs: sync tool counts and add research-loop playbook (rtk integration, 261 tools)`（3 files、+138/−11）。
 
 - 新檔 `skills/bawan-research-loop.md`：五步研究迴圈（hypothesis→登記→回測/匯出→factor 橋→finding）、factor 橋配方（export_signals records 格式→factor_* 工具）、dedup 規則、停止條件、export_signals vs run_backtest 對比表。
-- `README.md`（6 處）＋`skills/bawan-mcp.md`（8 處）：計數 254→261／12→13 prompts；市場資料 145→146（＋list_symbols）、回測 12→14（＋generate_report、＋export_signals）、新列「研究迴圈 research_loop 4」；新 §17 研究迴圈工具條目＋backtest 兩新條目。
+- `README.md`（6 處）＋`skills/bawan.md`（8 處）：計數 254→261／12→13 prompts；市場資料 145→146（＋list_symbols）、回測 12→14（＋generate_report、＋export_signals）、新列「研究迴圈 research_loop 4」；新 §17 研究迴圈工具條目＋backtest 兩新條目。
 - 【更正】探查期發現摘要宣稱「ledger/playbook 已寫」不實——兩檔實際皆不存在，已於本 task 補寫（git log 為證：Task 1–5 commits 全在）。
 - Gates（Step 4，全綠證據）：全套件 **3413 passed, 221 deselected, 1 xfailed**（212.73s）；lint-imports **13 contracts kept, 0 broken**。
 

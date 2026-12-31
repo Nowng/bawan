@@ -1,4 +1,4 @@
-# bawan-mcp 功能比對整合審查（2026-12-24）
+# bawan 功能比對整合審查（2026-12-24）
 
 > 本文整合三份審查：
 > 1. `2026-12-24-market-software-landscape.md`（另一 agent：外部軟體景觀，14 維度 A–N 框架）
@@ -18,8 +18,8 @@
 | 宣稱 | 驗證結果 |
 |------|---------|
 | `pyproject.toml:56` 依賴包名錯誤：`pypfopt` 不存在於 PyPI | ✅ **確認**。`pypi.org/pypi/pypfopt/json` → 404；`PyPortfolioOpt` → 200。一行修正。 |
-| 工具手冊宣稱 267 支、實際 `###` 條目 266；缺 `market_data_list_symbols` 條目 | ✅ **確認**。`grep -c '^### ' skills/bawan-mcp.md` = 266；`grep '^### market_data_list_symbols'` 無結果；原始碼 `bawan/market_data/history/symbols.py` 已註冊；`tests/macro/test_tools_registration.py:58` 斷言 267。 |
-| §2 標題「21 支」與索引表計數 22 不一致 | ✅ **確認**。`skills/bawan-mcp.md:250` 為「## 2. 個股行情與交易（21 支）」，但 :34 索引表寫 22 且已含 `market_data_list_symbols`。 |
+| 工具手冊宣稱 267 支、實際 `###` 條目 266；缺 `market_data_list_symbols` 條目 | ✅ **確認**。`grep -c '^### ' skills/bawan.md` = 266；`grep '^### market_data_list_symbols'` 無結果；原始碼 `bawan/market_data/history/symbols.py` 已註冊；`tests/macro/test_tools_registration.py:58` 斷言 267。 |
+| §2 標題「21 支」與索引表計數 22 不一致 | ✅ **確認**。`skills/bawan.md:250` 為「## 2. 個股行情與交易（21 支）」，但 :34 索引表寫 22 且已含 `market_data_list_symbols`。 |
 | `uv.lock` 過期（extras 新增後未 re-lock） | ⚠️ 未獨立重跑（受 #1 阻塞），但與 #1 互為因果，可信度高。 |
 
 ### 1.2 品質評價
@@ -113,12 +113,12 @@ Tick 逐筆/分時（需授權 feed）、籌碼分佈價位量（近似值會誤
 |---|------|------|------|
 | 1 | `pyproject.toml:56` `pypfopt>=1.6,<2` 包名錯誤（PyPI 正名 `PyPortfolioOpt`） | ✅ 本 agent curl 確認 404/200 | ✅ 已修正（2026-12-24） |
 | 2 | `uv.lock` stale（extras 新增後未更新），乾淨環境啟動失敗 | ⚠️ 未重跑，可信 | ✅ 已 re-lock；`uv sync --frozen --all-extras` 透過 |
-| 3 | `skills/bawan-mcp.md` 宣稱 267、實際 `###` 266；缺 `market_data_list_symbols` 條目；§2 標題「21 支」vs 索引 22 | ✅ 本 agent grep 確認 | ✅ 已修正：補條目、§2→22、§9 索引 20→21；`###` 總數 267 |
+| 3 | `skills/bawan.md` 宣稱 267、實際 `###` 266；缺 `market_data_list_symbols` 條目；§2 標題「21 支」vs 索引 22 | ✅ 本 agent grep 確認 | ✅ 已修正：補條目、§2→22、§9 索引 20→21；`###` 總數 267 |
 | 4 | README 探針「267 tools」無法在本環境執行 | 受 #1/#2 阻塞 | ✅ 修 #1/#2 後 `pytest tests/macro/test_tools_registration.py` 18 passed（含 267 斷言）；portfolio 測試 531 passed |
 
 ## 6. 結論（整合版）
 
-- **資料面**：bawan-mcp 覆蓋主流盤後軟體約 85–90% 資料查詢功能，基本面/籌碼/期權/總經/治理/ESG 六面向超越多數零售軟體；唯一結構性缺口是**分點/分支籌碼與 Tick 級資料**（主流付費模組地帶，E 維度）。
+- **資料面**：bawan 覆蓋主流盤後軟體約 85–90% 資料查詢功能，基本面/籌碼/期權/總經/治理/ESG 六面向超越多數零售軟體；唯一結構性缺口是**分點/分支籌碼與 Tick 級資料**（主流付費模組地帶，E 維度）。
 - **工具面**：選股→回測→因子→組合→排程→研究迴圈構成完整策略研究工廠，超越 AmiBroker 以外所有臺股零售軟體。
 - **體驗面**：圖表/推播/公式編輯器/一鍵日報是看盤軟體的留存價值；bawan 把這層交給宿主 LLM 方向正確，但 **P1 五項（日報、期權損益、型態、選股回測橋接、檔案修正）以極小工量補上「盤後分析體驗」最後一公里**。
 - **倉庫健康**：#1（包名 bug）與 #3（檔案計數）已驗證屬實且都是一行級修正，建議儘速處理以維持「267 支工具」的可重現性。

@@ -46,5 +46,5 @@ def register_tools(registrar: "ToolRegistrar", client: Optional["TWSEAPIClient"]
         logger.warning(
             "TA-Lib not installed: technical indicator engine tools "
             "(technical_indicator_info, technical_compute_indicator) not registered; "
-            "install the 'indicators' extra: pip install 'bawan-mcp[indicators]'"
+            "install the 'indicators' extra: pip install 'bawan[indicators]'"
         )

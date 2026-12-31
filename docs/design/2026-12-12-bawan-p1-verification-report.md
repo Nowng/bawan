@@ -1,7 +1,7 @@
 # bawan P1 (platform) — implementation verification report
 
 **Date:** 2026-12-12 · **Plan:** `../../../docs/design/2026-12-12-bawan-p1-platform-plan.md` · **Ledger:** `../../../docs/design/2026-12-12-bawan-p1-platform-ledger.md`
-**Repo:** `bawan-mcp/` (local git, no remote) · **Spec authority:** bawan spec store (223 confirmed nodes) + `../../../docs/design/2026-12-12-bawan-implementation-design.md`
+**Repo:** `bawan/` (local git, no remote) · **Spec authority:** bawan spec store (223 confirmed nodes) + `../../../docs/design/2026-12-12-bawan-implementation-design.md`
 
 ## 1. Result: GATE GREEN — P1 complete
 

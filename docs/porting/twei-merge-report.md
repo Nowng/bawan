@@ -60,7 +60,7 @@ twei 15 支 MCP tool → `bawan/macro/tools.py`（fastmcp 4.1.3 + ToolRegistrar 
 - `README.md`：工具計數 222→237、功能域表加 `macro`、分類總覽加總經列、資料來源表加 5 個新源
   （securities/mol/bot/customs/stocks）＋cbc/ndc 描述擴充、環境變數加 `BAWAN_MACRO_DB`、
   故障排除加快取同步列、階段史加 twei 合併、版權章加 twei attribution。
-- `skills/bawan-mcp.md`：新增 **§14 總經資料（twei 合併快取）（15 支）**完整工具型錄（引數＋範例）、
+- `skills/bawan.md`：新增 **§14 總經資料（twei 合併快取）（15 支）**完整工具型錄（引數＋範例）、
   索引表第 14 列、playbooks 清單、日期慣例例外（macro 用 `YYYY-MM-DD`）。
 - `skills/bawan-macro-analysis.md`（新）：自 twei playbook 移植，工具名全換新字首、
   加「資料前提」（sync_status 查 freshness）與 cross-ref 分工（本 playbook 管總經位置、
@@ -75,7 +75,7 @@ twei 15 支 MCP tool → `bawan/macro/tools.py`（fastmcp 4.1.3 + ToolRegistrar 
 原 repo（`stock/twei/`）加凍存宣告後保留 git history 歸檔；程式碼以 copy＋attribution 進入
 `bawan/macro`（上游著作權宣告見 README §6）。凍存後不再維護，後續總經演化只在 bawan 進行。
 
-## 6. Commits（bawan-mcp）
+## 6. Commits（bawan）
 
 | commit | 內容 |
 |---|---|
@@ -83,11 +83,11 @@ twei 15 支 MCP tool → `bawan/macro/tools.py`（fastmcp 4.1.3 + ToolRegistrar 
 | `4f4a4fb` | feat(macro): register 15 bawan_twei/bawan macro tools via ToolRegistrar |
 | `d28e8f3` | test(macro): port twei test suite (105) + fastmcp registration contract (18) |
 | `17748ec` | chore(skills): typo fixes |
-| `378245b` | docs: README 237 tools, bawan-mcp.md §14, bawan-macro-analysis playbook, market-overview cross-refs |
+| `378245b` | docs: README 237 tools, bawan.md §14, bawan-macro-analysis playbook, market-overview cross-refs |
 
 ## 7. 殘留與後續
 
-- `BAWAN_MACRO_DB` 未設定時預設 `<bawan-mcp 根>/macro.db`；正式使用請先 `macro_sync` 初始化
+- `BAWAN_MACRO_DB` 未設定時預設 `<bawan 根>/macro.db`；正式使用請先 `macro_sync` 初始化
   （或 `uv run python -m bawan.macro.sync`）。580MB 快取不入 git（gitignore 已含）。
 - pydantic UserWarning（sync 回傳型別註解）未修（零行為變更原則，待裁示）。
 - 凍存 repo 內的舊 skills/twei.md、taiwan-macro-analysis.md 隨 repo 歸檔，不再更新。

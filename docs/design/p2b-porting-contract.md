@@ -1,20 +1,20 @@
 # P2b TAIFEX Tool-Cluster Porting Contract
 
-You are porting ONE tool cluster (5 modules) of the **TAIFEX derivatives** domain from the **TWSEMCPServer** reference codebase into the **bawan-mcp** project as a **faithful port**. The orchestrator dispatches two agents in parallel (Cluster A / Cluster B); you own exactly your 5 tool modules. The sources layer (`bawan/sources/taifex/`) and both package `__init__.py` skeletons are ALREADY BUILT (foundation) — you consume them, never modify them.
+You are porting ONE tool cluster (5 modules) of the **TAIFEX derivatives** domain from the **TWSEMCPServer** reference codebase into the **bawan** project as a **faithful port**. The orchestrator dispatches two agents in parallel (Cluster A / Cluster B); you own exactly your 5 tool modules. The sources layer (`bawan/sources/taifex/`) and both package `__init__.py` skeletons are ALREADY BUILT (foundation) — you consume them, never modify them.
 
 ## Paths (repo root = `/mnt/md0/raid0_home/sensei/works/stock`)
 - Reference codebase: `TWSEMCPServer/` — your cluster's tools under `TWSEMCPServer/tools/taifex/` (READ-ONLY ground truth).
-- Target project: `bawan-mcp/` (own git repo — run all bawan/pytest commands from here; tests via `uv run pytest`).
+- Target project: `bawan/` (own git repo — run all bawan/pytest commands from here; tests via `uv run pytest`).
 - Impl map: `bawan/p2b-impl-map.md` — APPENDIX has YOUR modules' exact imports, constants, helper signatures, tool names + reference line ranges. Find your cluster's section.
 - Plan: `../../../docs/design/2026-12-13-bawan-p2b-derivatives-plan.md` — your Task **B1** (Cluster A) or **B2** (Cluster B) section + Review Focus table.
 - Spec nodes: `../../../.wagui/stores/bawan/specs/requirements/bawan.derivatives.*.md` — read your 5 node files (EARS requirements).
-- Foundation (read-only for you): `bawan-mcp/bawan/sources/taifex/` (helpers.py, download.py, daily_report.py, institutional.py, large_traders.py, put_call_ratio.py, ticks.py) and the skeletons `bawan-mcp/bawan/derivatives/__init__.py` + `bawan-mcp/bawan/derivatives/taifex/__init__.py`.
+- Foundation (read-only for you): `bawan/bawan/sources/taifex/` (helpers.py, download.py, daily_report.py, institutional.py, large_traders.py, put_call_ratio.py, ticks.py) and the skeletons `bawan/bawan/derivatives/__init__.py` + `bawan/bawan/derivatives/taifex/__init__.py`.
 
 ## Read first (in order)
 1. `bawan/p2b-impl-map.md` — APPENDIX section for YOUR 5 modules.
 2. `../../../docs/design/2026-12-13-bawan-p2b-derivatives-plan.md` — your Task B1/B2 + Global Constraints + Review Focus.
-3. `bawan-mcp/bawan/market_data/otc/index.py` + `bawan-mcp/tests/contract/test_otc_index.py` — the **porting TEMPLATE** (faithful module + `register_tools` + contract-test registration pattern).
-4. `bawan-mcp/bawan/sources/taifex/helpers.py` + your cluster's source modules — the APIs you import.
+3. `bawan/bawan/market_data/otc/index.py` + `bawan/tests/contract/test_otc_index.py` — the **porting TEMPLATE** (faithful module + `register_tools` + contract-test registration pattern).
+4. `bawan/bawan/sources/taifex/helpers.py` + your cluster's source modules — the APIs you import.
 5. The reference file(s) the impl-map names for your modules.
 6. Your 5 spec-node files.
 
@@ -37,7 +37,7 @@ You are porting ONE tool cluster (5 modules) of the **TAIFEX derivatives** domai
 | `sources.taifex.ticks` symbols (`Trade`, `trading_days`, `trades`, `products`) | `...sources.taifex.ticks` (same module name) |
 
 - A reference `from utils import A, B` or `from toolkit import C` may **SPLIT** across bawan modules (e.g. `toolkit` → params + decorators). Split it; each symbol from its table module. Relative depth from `bawan/derivatives/taifex/<module>.py` is `...` (= `bawan`).
-- Symbol NOT in the table? `grep -rn "def SYMBOL\|class SYMBOL\|^SYMBOL" bawan-mcp/bawan/` to locate it; map there. If NOT found → **STOP + report as blocker** (do NOT stub or invent).
+- Symbol NOT in the table? `grep -rn "def SYMBOL\|class SYMBOL\|^SYMBOL" bawan/bawan/` to locate it; map there. If NOT found → **STOP + report as blocker** (do NOT stub or invent).
 - **DEFERRED — do NOT import:** reference `utils.institutional` (Investor/Side/SIDES/SORT_LABELS/rank — P2c). Note this is DISTINCT from the TAIFEX source module `bawan/sources/taifex/institutional.py`, which IS in scope and already ported.
 - Keep `from fastmcp import FastMCP`, `from fastmcp.exceptions import ToolError`, `from typing import ...`, `import threading`, `from collections import OrderedDict`, etc. as in the reference.
 
@@ -48,10 +48,10 @@ You are porting ONE tool cluster (5 modules) of the **TAIFEX derivatives** domai
 
 ## Fidelity requirement (CRITICAL)
 - Non-import content of each ported module must be **IDENTICAL** to the reference. Verify per module:
-  `diff <(grep -v '^from ' TWSEMCPServer/tools/taifex/<module>) <(grep -v '^from ' bawan-mcp/bawan/derivatives/taifex/<module>)` → must be empty. If a line MUST differ (a bawan path is absent), note it explicitly in your report.
+  `diff <(grep -v '^from ' TWSEMCPServer/tools/taifex/<module>) <(grep -v '^from ' bawan/bawan/derivatives/taifex/<module>)` → must be empty. If a line MUST differ (a bawan path is absent), note it explicitly in your report.
 
 ## Scope constraints (HARD)
-- Create ONLY: your 5 modules `bawan-mcp/bawan/derivatives/taifex/<your modules>.py` + `bawan-mcp/tests/contract/test_taifex_<module>.py` (5) + fixtures under `bawan-mcp/tests/fixtures/taifex/` with **module-prefixed filenames** (e.g. `intraday_*.csv`) to avoid collisions with the other cluster.
+- Create ONLY: your 5 modules `bawan/bawan/derivatives/taifex/<your modules>.py` + `bawan/tests/contract/test_taifex_<module>.py` (5) + fixtures under `bawan/tests/fixtures/taifex/` with **module-prefixed filenames** (e.g. `intraday_*.csv`) to avoid collisions with the other cluster.
 - Do NOT touch: `bawan/derivatives/__init__.py`, `bawan/derivatives/taifex/__init__.py`, the other cluster's 5 modules, `bawan/sources/**`, `bawan/platform/**`, `bawan/market_data/**`, `tests/helpers.py`, `tests/conftest.py`, the reference tree. If you need a change outside your scope → STOP + report it.
 - Do NOT `git commit`. Leave files in the working tree; the orchestrator reviews + commits.
 - Do NOT run the full gate; run ONLY your own contract tests. The orchestrator runs the full gate.

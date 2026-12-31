@@ -12,7 +12,7 @@ sources:
   - path: bawan/macro/tools.py
     startLine: 181
     endLine: 394
-    digest: sha256:1238cc0d9c1fcff933189d5dbed926d29085c8aca6dba04232d7400f8865b09d
+    digest: sha256:07db09434fb94f7cad541bcf8a395e83643af5471ff21e19b7f8ade615a7824c
     certainty: static
   - path: bawan/macro/queries.py
     startLine: 16

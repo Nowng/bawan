@@ -54,7 +54,7 @@ class APIConfig:
     BREAKER_FAILURES: int = 3
     BREAKER_COOLDOWN: float = 30
     BREAKER_MAX_COOLDOWN: float = 600
-    USER_AGENT: str = "bawan-mcp/1.0"
+    USER_AGENT: str = "bawan/1.0"
     RESPONSE_CACHE_MAX_ENTRIES: int = 256
 
 

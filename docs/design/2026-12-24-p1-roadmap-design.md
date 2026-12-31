@@ -10,7 +10,7 @@
 > 設計者裁定併入本文（各節以「裁示」標註）。使用者裁示僅兩項：盤後日報做
 > MCP tool、四項依序實作。
 
-bawan-mcp 的資料面已達主流付費盤後軟體水準（三大法人、券資轉、大宗、重大訊息、
+bawan 的資料面已達主流付費盤後軟體水準（三大法人、券資轉、大宗、重大訊息、
 期權 IV/Greeks、選股、回測俱在），但缺「最後一公里」的編排層：一鍵盤後報告、
 期權策略損益視覺化輸入、K 線型態標籤、選股結果直接進回測。本設計新增四支 MCP
 工具補上這些缺口，全部長在現有模組之上，不引入新的重依賴。
@@ -21,7 +21,7 @@ bawan-mcp 的資料面已達主流付費盤後軟體水準（三大法人、券�
 1. 四支新工具，各自獨立可測、符合 repo 既有工具契約（`{"status": "error", ...}` dict、
    `ToolRegistrar` 註冊、read-only hint）。
 2. 每支工具附 contract test＋unit test；`tests/macro/test_tools_registration.py` 的
-   267 計數與 `skills/bawan-mcp.md` 索引同步更新。
+   267 計數與 `skills/bawan.md` 索引同步更新。
 
 **非目標**
 - 不做 HTML/PDF 報告產出（日報回傳結構化 JSON，渲染交給 MCP client/LLM）。
@@ -32,7 +32,7 @@ bawan-mcp 的資料面已達主流付費盤後軟體水準（三大法人、券�
 ## 全域性約束（builder 必須遵守）
 
 - **工具數計數**：每加一支工具，`tests/macro/test_tools_registration.py` 的斷言
-  （現行 267）＋1，`skills/bawan-mcp.md` 對應節標題與索引表支數＋1。四支全加完後
+  （現行 267）＋1，`skills/bawan.md` 對應節標題與索引表支數＋1。四支全加完後
   總數 271。
 - **期權域純 numpy**：`bawan/derivatives/options/pricer.py` 明文「純 numpy、不引
   scipy」（roadmap §3c 裁決）。payoff 函式必須守住同一約束。
@@ -42,7 +42,7 @@ bawan-mcp 的資料面已達主流付費盤後軟體水準（三大法人、券�
   `ToolError`，briefing 不得包它們，見專案 3。）
 - **交易日感知**：涉及日期預設值時沿用 `TradingDate`/交易日曆慣例（參照
   `market_data_get_price_history` 的預設視窗邏輯）。
-- **檔案同步**：每項完成後更新 `skills/bawan-mcp.md`；repo 慣例為
+- **檔案同步**：每項完成後更新 `skills/bawan.md`；repo 慣例為
   design→plan→ledger（`docs/design/`、`docs/plan/` 或 `docs/design/*-plan.md`）。
 
 ---

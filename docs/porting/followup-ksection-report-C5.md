@@ -82,5 +82,5 @@ Docs prerequisite: 8d09b3c (contracts + impl-maps for B and C).
 ## Next
 **B — Integration gate** (live adapters, 10 source families + FinMind/Anue; `integration` pytest
 marker, opt-in, network-hermetic offline suite unaffected) per user order m10985「順序先 C 再 B」.
-Trio on disk: `bawan-mcp/bawan/followup-integration-{impl-map,porting-contract}.md`. Gate to be
+Trio on disk: `bawan/bawan/followup-integration-{impl-map,porting-contract}.md`. Gate to be
 opened by the user before B execution starts.

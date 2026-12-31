@@ -108,7 +108,7 @@ is **deliberately kept as `List[`** because:
    (57-98) but must not extend `P3E_COMPANY_TOOLS` (KF-R1). They land in the new `EXTRA_LIST_TOOLS`;
    per-entry content byte-identical (verified above). KF-R1 design, not a fidelity deviation.
 3. **Ledger deferred to KF-C5** per impl-map ("ledger rows" is a C5 deliverable). No ledger file written
-   in C3. (Note: `stock/bawan/` ledgers are plain-file — not under git; only `bawan-mcp/` is.)
+   in C3. (Note: `stock/bawan/` ledgers are plain-file — not under git; only `bawan/` is.)
 
 ## Open questions / carried to next tasks
 - Tool-count probe (167 → 182) is KF-C5's gate. After C2+C3 the company group registers 18 (verified by

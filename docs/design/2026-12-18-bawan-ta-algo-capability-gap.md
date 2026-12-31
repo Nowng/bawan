@@ -1,14 +1,14 @@
-# bawan-mcp 技術分析／演演算法交易支援度評估與對照表
+# bawan 技術分析／演演算法交易支援度評估與對照表
 
 日期：2026-12-18
-方法：researcher 子代理實際盤點 bawan-mcp 原始碼（237 tools 逐一驗證）＋網路調查業界標準工具（TA-Lib、pandas-ta、主流回測框架、組合最佳化、因子研究、部位管理）。
+方法：researcher 子代理實際盤點 bawan 原始碼（237 tools 逐一驗證）＋網路調查業界標準工具（TA-Lib、pandas-ta、主流回測框架、組合最佳化、因子研究、部位管理）。
 結論等級：✅ 足夠 ／ ⚠️ 部分足夠 ／ ❌ 缺口
 
 ---
 
 ## 一、總體結論
 
-**bawan-mcp 是「臺股市場資料＋單股技術分析＋規則式回測」的堅實伺服器，但距離「演演算法交易工作流」的完整支援仍有結構性缺口。**
+**bawan 是「臺股市場資料＋單股技術分析＋規則式回測」的堅實伺服器，但距離「演演算法交易工作流」的完整支援仍有結構性缺口。**
 
 - 強項：日線資料深度（數十年）、三大法人／資券／融資餘額／當沖／董監事籌碼、選擇權未平倉與法人部位、12 支回測工具（vectorbt 引擎＋walk-forward＋蒙地卡羅＋ML 策略）、21 支portfolio 風險工具（ATR 部位計算、regime 調整、風險儀錶板）、8 支篩選、15 支經總經。
 - 核心缺口（依對演演算法交易的重要性排序）：
@@ -130,4 +130,4 @@
 - 組合最佳化庫比較：AI Quant Nav / TradeBot Check / pythonparatrading「Riskfolio-Lib, PyPortfolioOpt, skfolio and bt」；optimalportfolios.readthedocs.io 套件比較
 - 因子研究：Alphalens（quantopian）、AlphaPurify（github.com/eliasswu）、factrix（github.com/awwesomeman）、yass（github.com/jamesjxliao）
 - 部位計算／風險：Fixed fractional、Kelly criterion、ATR-based sizing、risk funnel（業界通則）；Turtle System 1（r=1%、stop=2×ATR）
-- bawan 實況：researcher 子代理 del_mxs6g1cn_lc6o 對 bawan-mcp 原始碼的逐檔驗證（237 tools in-process 列舉；`bawan/technical/`、`bawan/backtest/`、`bawan/screening/`、`bawan/portfolio/`、`bawan/derivatives/`、`bawan/macro/`）
+- bawan 實況：researcher 子代理 del_mxs6g1cn_lc6o 對 bawan 原始碼的逐檔驗證（237 tools in-process 列舉；`bawan/technical/`、`bawan/backtest/`、`bawan/screening/`、`bawan/portfolio/`、`bawan/derivatives/`、`bawan/macro/`）

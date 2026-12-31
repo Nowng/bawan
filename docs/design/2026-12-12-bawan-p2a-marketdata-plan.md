@@ -10,11 +10,11 @@
 
 ## Goal
 
-Implement the **marketdata domain** of `bawan-mcp`: the MCP-facing tools and the data-source clients behind them, for the 66 confirmed `bawan.marketdata.*` spec nodes. This is sub-phase **P2a** of P2 (the first of four P2 domains: marketdata → derivatives → chips → technical). On completion the server exposes the market-data tool surface (company, history, market, OTC, MOPS, ETF, macro, trading, realtime) backed by `bawan/sources/` clients, with the offline unit+contract gate green.
+Implement the **marketdata domain** of `bawan`: the MCP-facing tools and the data-source clients behind them, for the 66 confirmed `bawan.marketdata.*` spec nodes. This is sub-phase **P2a** of P2 (the first of four P2 domains: marketdata → derivatives → chips → technical). On completion the server exposes the market-data tool surface (company, history, market, OTC, MOPS, ETF, macro, trading, realtime) backed by `bawan/sources/` clients, with the offline unit+contract gate green.
 
 ## Architecture
 
-Two new top-level packages under `bawan-mcp/bawan/`, plus services:
+Two new top-level packages under `bawan/bawan/`, plus services:
 
 - **`bawan/sources/`** — data-source clients (HTTP fetch + parse/normalize). Listed in P1 registry `_INFRASTRUCTURE_PACKAGES`, so **excluded from tool discovery** (they are not tools). Grouped by upstream: `columns.py` (shared normalization), `mops/`, `sitca/`, `twse/`, `tpex/`, `cbc/`, `ndc/`, `mis/`.
 - **`bawan/market_data/`** — the MCP tools (discovered by the registry, tagged `twse`/`tpex`), grouped to mirror the reference `tools/` tree: `company/`, `history/`, `market/`, `otc/`, `mops/`, `etf/`, `macro/`, `trading/`, `realtime/`.
@@ -50,7 +50,7 @@ Conflicts #4 (date helpers) and #5 (formatters) are **P1 gaps**, not scope quest
 ## File Structure
 
 ```
-bawan-mcp/
+bawan/
   bawan/
     platform/                      # P1 — existing (errors, date_helper, pagination, formatters,
                                     #   circuit_breaker, deadline, http_transport, http, api_client,

@@ -1,4 +1,5 @@
-# bawan MCP Server
+# bawan
+## 台股 AI 代理工具
 
 ![image caption](image/icon.png)
 
@@ -10,7 +11,7 @@
 
 全部工具皆為**唯讀**（標註 `readOnlyHint`／`idempotentHint`），不修改任何上游資料；伺服器另掛載 `/health` 端點（不回呼上游，供容器健康檢查）。
 
-本專案以**規格驅動（spec-driven）**方式開發：自兩個 MIT 授權上游專案（[TWSEMCPServer](https://github.com/twjackysu/TWStockMCPServer)、[maverick-mcp](https://github.com/wshobson/maverick-mcp)）以 wagui 規格 store 提取、確認規格後逐階段移植，並透過契約測試與雜湊驗證保持與參照行為等價（詳見 [§5 開發過程](#5-開發過程簡述wagui-規格驅動)）。
+本專案以**規格驅動（spec-driven）**方式開發：自兩個 MIT 授權上游專案（[TWSEMCPServer](https://github.com/twjackysu/TWStockMCPServer)、[maverick-mcp](https://github.com/wshobson/maverick-mcp)）以規格 store 提取、確認規格後逐階段移植，並透過契約測試與雜湊驗證保持與參照行為等價（規格 store 現行規範為 superwagui，詳見 [§5 開發過程](#5-開發過程簡述superwagui-規格驅動)）。
 
 - 版本：1.0.0｜執行環境：Python ≥ 3.12｜框架：FastMCP 4.1.3
 - 規模：**278 個 MCP 工具**、**13 個 prompt 範本**（9 個工具使用範本＋4 個工作流程 prompt；其中 `run_backtest_workflow`、`run_research_loop` 需 `[backtesting]` 選裝，未安裝時為 11 個）
@@ -22,7 +23,7 @@
 2. [支援的 Agent 平臺](#2-支援的-agent-平臺)
 3. [安裝說明](#3-安裝說明)
 4. [MCP 工具簡介](#4-mcp-工具簡介)
-5. [開發過程簡述（wagui 規格驅動）](#5-開發過程簡述wagui-規格驅動)
+5. [開發過程簡述（superwagui 規格驅動）](#5-開發過程簡述superwagui-規格驅動)
 6. [版權與授權](#6-版權與授權)
 
 ---
@@ -72,7 +73,7 @@ bawan 是標準 MCP 伺服器，**任何實作 MCP 的 client 皆可連線**。�
   "mcpServers": {
     "bawan": {
       "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/bawan-mcp", "python", "-m", "bawan.platform.app"]
+      "args": ["run", "--directory", "/absolute/path/to/bawan", "python", "-m", "bawan.platform.app"]
     }
   }
 }
@@ -81,7 +82,7 @@ bawan 是標準 MCP 伺服器，**任何實作 MCP 的 client 皆可連線**。�
 Claude Code 亦可一行加入：
 
 ```bash
-claude mcp add bawan -- uv run --directory /absolute/path/to/bawan-mcp python -m bawan.platform.app
+claude mcp add bawan -- uv run --directory /absolute/path/to/bawan python -m bawan.platform.app
 ```
 
 ### 方式 B：streamable HTTP（常駐服務）
@@ -96,7 +97,7 @@ client 設定指向 `http://127.0.0.1:8003/mcp`；健康檢查：`curl http://12
 
 ### 附隨 skills（agent playbooks）
 
-倉庫 `skills/` 附 8 份 playbook，讀者為小型語言模型：`bawan-mcp.md`（唯一工具介面型錄）＋7 份分析工作流程（個股技術面、大盤、總經、基本面、選擇權、市場情緒、研究迴圈）。接 LLM agent 時建議將 `bawan-mcp.md` 載入 system prompt，並依任務型別載入對應 playbook；研究迴圈流程見 `bawan-research-loop.md`（假說登記→回測→factor 評估→發現記錄）。
+倉庫 `skills/` 附 8 份 playbook，讀者為小型語言模型：`bawan.md`（唯一工具介面型錄）＋7 份分析工作流程（個股技術面、大盤、總經、基本面、選擇權、市場情緒、研究迴圈）。接 LLM agent 時建議將 `bawan.md` 載入 system prompt，並依任務型別載入對應 playbook；研究迴圈流程見 `bawan-research-loop.md`（假說登記→回測→factor 評估→發現記錄）。
 
 ---
 
@@ -110,8 +111,8 @@ client 設定指向 `http://127.0.0.1:8003/mcp`；健康檢查：`curl http://12
 ### 自動安裝（uv，建議）
 
 ```bash
-git clone <repo-url> bawan-mcp
-cd bawan-mcp
+git clone <repo-url> bawan
+cd bawan
 uv sync                      # 自動建立 .venv 並安裝全部依賴
 # 選裝領域（依需要）：
 uv sync --extra research     # 研究 agent（langchain/langgraph）
@@ -122,8 +123,8 @@ uv sync --extra dev          # 開發工具（pytest/ruff/import-linter）
 ### 手動安裝（pip）
 
 ```bash
-git clone <repo-url> bawan-mcp
-cd bawan-mcp
+git clone <repo-url> bawan
+cd bawan
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"                     # 核心＋開發工具
@@ -151,7 +152,7 @@ m = build_server(); print('ok', m.name)"
 |---|---|---|
 | `FINMIND_API_TOKEN` | FinMind 財報/新聞資料通道（research 工具） | FinMind 通道自動不掛載（正常降級；Anue 新聞通道仍可用） |
 | `SEARXNG_BASE_URL` | 自架 SearXNG 例項（JSON 格式）位址 | SearXNG 通道自動不掛載 |
-| `BAWAN_MACRO_DB` | 總經快取 SQLite 路徑（§4 macro 分類） | 預設 `<bawan-mcp 根>/macro.db` |
+| `BAWAN_MACRO_DB` | 總經快取 SQLite 路徑（§4 macro 分類） | 預設 `<bawan 根>/macro.db` |
 
 專案目錄下的 `.env` 檔會自動載入（不覆寫既有環境變數）。
 
@@ -215,22 +216,22 @@ m = build_server(); print('ok', m.name)"
 
 ---
 
-## 5. 開發過程簡述（wagui 規格驅動）
+## 5. 開發過程簡述（superwagui 規格驅動）
 
-bawan 不是手寫的重複實作，而是以 wagui spec store 為核心的**逆向移植管線**：先從兩個上游倉庫提取「事實」，生成規格節點，經人工確認後才允許實作，實作再以測試與雜湊驗證對齊參照。流程如下：
+bawan 不是手寫的重複實作，而是以 superwagui spec store 為核心的**逆向移植管線**：先從兩個上游倉庫提取「事實」，生成規格節點，經人工確認後才允許實作，實作再以測試與雜湊驗證對齊參照。流程如下：
 
 ### 管線六步驟
 
 1. **掃描（scan）**：以 tree-sitter 解析上游與目標倉庫，抽取函式/工具註冊等「事實」（facts.json）。
 2. **規格提取（mine）**：由事實生成 EARS 格式的需求節點（event-when-system-then 語法）；每個節點**必須引用來源**：檔案路徑＋行號範圍＋內容 sha256 digest，無效引用將被驗證程式 reject。
-3. **人工確認門（confirm gate）**：規格節點經引用驗證（citations pass）後進入 review queue，由維護者逐項 confirm/reject；reject 的回到 rework pool。目前 store 共 791 個節點（556 requirement＋6 design-decision＋229 impl-note），全部 confirmed（含 P1/P2 roadmap 新增的 16 個節點：8 requirement＋8 impl-note；法人預估共識 6 個 under_review nodes 業經維護者 confirm）。
+3. **人工確認門（confirm gate）**：規格節點經引用驗證（citations pass）後進入 review queue，由維護者逐項 confirm/reject；reject 的回到 rework pool。目前 store 共 840 個節點（603 requirement＋229 impl-note＋7 design-decision＋1 constraint），808 confirmed、32 generated（近期任務新增、待維護者 confirm）。
 4. **實作（implement）**：每個實作階段先寫 plan（任務分解）→ TDD（先紅後綠的契約測試）→ 移植；對「簡單工具」以工廠 spec 宣告式註冊，保持與上游逐字等價。
-5. **gates 驗證**：預設測試 suite（約 3700 項，排除 live API）、integration live sweep（實際介接上游 API，最近一次 213/213 全綠）、import-linter 分層契約（13 kept / 0 broken）、ruff lint（僅 changed 路徑）。
+5. **gates 驗證**：預設測試 suite（約 3700 項，排除 live API）、integration live sweep（實際介接上游 API，最近一次 213/213 全綠）、import-linter 分層契約（13 kept / 0 broken）、ruff lint（僅 changed 路徑）、spwg verify（citations＋drift gates：全部規格引用以 file＋行號範圍＋sha256 digest 錨定 source tree，tree-sitter facts 對齊、drift=0）。
 6. **ledger 與報告**：每個階段的決策、偏離（deviation）與裁示（ruling）記錄於 ledger；完成後產出 verification report 與 FEATURE-MAP 更新，並以 conventional commit 入庫。
 
 ### 階段史
 
-P1 平臺骨架 → P2 市場資料/籌碼/衍生性 → P3 平臺擴充（工廠、快取、DB）→ P4 研究/評測 → P4e 契約移植 → K-section 追補（對照上游工具清單逐批補齊；上游 177 個工具中已覆蓋 176，唯一未做者為經裁示排除的 `get_block_trades_daily`）→ twei 總經合併（同作者 MIT 專案 twei 的 15 支總經工具與同步堆疊移植為 `bawan/macro`，live 同步等價比對後凍存歸檔 twei repo）→ parallel-rtk 整合（2026-12-22：A1–A5 工具整合＋B1–B4 RD-Agent 研究迴圈；254→261 tools、12→13 prompts；ledger `../bawan/2026-12-22-bawan-rtk-integration-ledger.md`）→ portfolio risk persistence（2026-12-23：快照儲存、警報歷史、確認機制；261→264 tools）→ risk metrics enhancement（2026-12-23：Historical VaR、Beta 暴露度計算；264→266 tools）→ analyst consensus（2026-12-24：get_analyst_consensus，Yahoo Finance 第三方彙總法人預估；266→267 tools）→ P1 roadmap（2026-12-24：options_compute_payoffs、technical_detect_patterns、post_market_briefing、backtesting_from_screener；267→271 tools）→ P2 roadmap（2026-12-24：get_pe_river_chart、get_company_health_check、價格警示四支（add/remove/list＋check）、screening_run_custom；271→278 tools）。
+P1 平臺骨架 → P2 市場資料/籌碼/衍生性 → P3 平臺擴充（工廠、快取、DB）→ P4 研究/評測 → P4e 契約移植 → K-section 追補（對照上游工具清單逐批補齊；上游 177 個工具中已覆蓋 176，唯一未做者為經裁示排除的 `get_block_trades_daily`）→ twei 總經合併（同作者 MIT 專案 twei 的 15 支總經工具與同步堆疊移植為 `bawan/macro`，live 同步等價比對後凍存歸檔 twei repo）→ parallel-rtk 整合（2026-12-22：A1–A5 工具整合＋B1–B4 RD-Agent 研究迴圈；254→261 tools、12→13 prompts；ledger `docs/design/2026-12-22-bawan-rtk-integration-ledger.md`）→ portfolio risk persistence（2026-12-23：快照儲存、警報歷史、確認機制；261→264 tools）→ risk metrics enhancement（2026-12-23：Historical VaR、Beta 暴露度計算；264→266 tools）→ analyst consensus（2026-12-24：get_analyst_consensus，Yahoo Finance 第三方彙總法人預估；266→267 tools）→ P1 roadmap（2026-12-24：options_compute_payoffs、technical_detect_patterns、post_market_briefing、backtesting_from_screener；267→271 tools）→ P2 roadmap（2026-12-24：get_pe_river_chart、get_company_health_check、價格警示四支（add/remove/list＋check）、screening_run_custom；271→278 tools）→ 規格 store 遷移（2026-12-30：wagui→superwagui——規格入 `.superwagui/specs/` 版控、citations 以 repo 根為根、sdd 文件歸檔 `docs/superwagui/ledger/`）→ tech-debt cleanup（2026-12-30 起：六階段技術債清理——Phase 0 機械清理與 citations/drift 重錨已交付，後續階段排程中）→ broker-branch-flow（2026-12-31：券商分公司排行／彙總工具＋availability gate；13 條 specs）→ longrange-price-yfinance（2026-12-31：價格跨度路由器——≤30 日 TWSE 月抓、>30 日 yfinance 整段抓取；ticker_map ISIN 同步；19 條 specs）。
 
 ### 變更管理（範例）
 
@@ -238,10 +239,11 @@ P1 平臺骨架 → P2 市場資料/籌碼/衍生性 → P3 平臺擴充（工�
 
 ### 檔案地圖
 
-- `../bawan/FEATURE-MAP.md` — 功能地圖、覆蓋率與已知缺口
-- `../bawan/*-porting-contract.md` — 各階段移植契約（等價性定義）
-- `../bawan/*-ledger.md` — 決策 ledger（裁示、偏離、closeout）
-- `../bawan/*-verification-report.md` — 驗證報告
+- `docs/FEATURE-MAP.md` — 功能地圖、覆蓋率與已知缺口
+- `docs/porting/*-porting-contract.md` — 各階段移植契約（等價性定義）
+- `docs/design/*-ledger.md` — 決策 ledger（裁示、偏離、closeout）
+- `docs/design/*-verification-report.md` — 驗證報告
+- `docs/superwagui/` — 設計文件（specs/）與實作計畫（plans/）；sdd 歸檔（ledger/）
 - spec store：repo 內 `.superwagui/`（規格節點＋引用 digest＋audit log；引用路徑以 repo 根目錄為根，如 `bawan/...`、`tests/...`；衍生性 facts `.superwagui/facts.json` 不入庫）
 
 ### 本機重現驗證
@@ -252,6 +254,7 @@ uv run pytest                  # 預設 suite（offline＋contract）
 uv run lint-imports            # 分層契約
 uv run ruff check .            # lint
 uv run pytest -m integration tests/integration   # live 上游驗證（選跑）
+spwg verify --test-cmd 'uv run pytest'            # spec store gates（需 superwagui CLI）：tests＋citations＋drift
 ```
 
 ---

@@ -58,7 +58,7 @@ Gates（integrator 驗證）：
 
 - [x] tests/macro/test_tools_registration.py 計數 237→241
 - [x] README 工具數 237→241；market_data 143→145；技術分析 6→8
-- [x] skills/bawan-mcp.md 4 個新條目＋索引/對照表/標題計數；skills/bawan-stock-analysis.md 技術段補 TA-Lib
+- [x] skills/bawan.md 4 個新條目＋索引/對照表/標題計數；skills/bawan-stock-analysis.md 技術段補 TA-Lib
 - [x] ../bawan/FEATURE-MAP.md 補記（M 節 Phase 1＋A1 註記更新＋匯總表技術列）
 - [x] 全量 gates：suite 3107 passed＋lint-imports 11 kept＋ruff changed 全綠＋verify_citations（見下）
 - [x] fresh-context review（acp_delegate reviewer）——結果見下方 review 段
@@ -77,7 +77,7 @@ Gates（integrator 驗證）：
 ## verify_citations
 
 - 第一次 full verify（2026-12-18）：**271/275 = 98.55%**，4 個 digest_mismatch：
-  - `bawan.macro.twei-merge.docs-merge`（bawan-mcp.md 1-1938→1-2107、README.md 1-260→1-270：772bd55 macro_ rename＋983264c Phase 1b 檔案更新，content 合法演進）
+  - `bawan.macro.twei-merge.docs-merge`（bawan.md 1-1938→1-2107、README.md 1-260→1-270：772bd55 macro_ rename＋983264c Phase 1b 檔案更新，content 合法演進）
   - `bawan.research.provider-anue`（contract §7.2 行號位移 211-283→219-291；digest 不變 0f70f718…，ddcff0d 在上方插入行）
   - `bawan.research.provider-finmind`（§7.1 124-210→124-218；ddcff0d 對齊 FinMind v4 schema 合法更新內文）
   - `bawan.taalgo.grid-slippage-fix`（engine.py 303-400→371-491；舊 digest c5323973… 實測比對 23dde64^ 完全吻合＝引用記錄於 pre-fix 檔案，fix commit 移動行號；新 range 為 post-fix optimize_parameters 含 :439 slippage=settings.slippage）

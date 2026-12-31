@@ -9,7 +9,7 @@ design `../../../docs/design/2026-12-12-bawan-implementation-design.md` §5.4/§
 
 Port the **chips** domain: 26 confirmed spec nodes (`bawan.chips.*`), reference root
 `TWSEMCPServer/` ≈ 2569 scoped lines = 16 source modules + 9 tool modules + `utils/institutional.py`.
-Baseline gate: `cd bawan-mcp && uv run pytest tests/unit tests/contract` → **896 passed** (P2b close).
+Baseline gate: `cd bawan && uv run pytest tests/unit tests/contract` → **896 passed** (P2b close).
 
 Node inventory (26, all `confirmed`):
 

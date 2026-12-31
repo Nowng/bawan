@@ -8,11 +8,11 @@
 
 **Tech Stack:** Python 3.12+ / uv / FastMCP / pytest（contract+unit+integration 三層）/ wagui spec store（`.wagui/stores/bawan`）。
 
-**Spec:** 本檔案即評估＋設計（無獨立設計檔案）。約束檔案：`bawan-mcp/bawan/followup-ksection-porting-contract.md`（§0 fidelity 規則、§4 接線、§5 測試、§6 gates — 全部沿用）。
+**Spec:** 本檔案即評估＋設計（無獨立設計檔案）。約束檔案：`bawan/bawan/followup-ksection-porting-contract.md`（§0 fidelity 規則、§4 接線、§5 測試、§6 gates — 全部沿用）。
 
 ## 評估（2026-12-16，執行時列舉 ground truth）
 
-方法：兩側 server 實際 build（`TWSEMCPServer/.venv/bin/python` import server / `bawan-mcp/.venv/bin/python` `build_server()`），`await mcp.list_tools()` 取 `t.name` 集合比較（指令碼 `/tmp/enum_tools.py`，結果 `/tmp/ref_tools.json`、`/tmp/bawan_tools.json`）。
+方法：兩側 server 實際 build（`TWSEMCPServer/.venv/bin/python` import server / `bawan/.venv/bin/python` `build_server()`），`await mcp.list_tools()` 取 `t.name` 集合比較（指令碼 `/tmp/enum_tools.py`，結果 `/tmp/ref_tools.json`、`/tmp/bawan_tools.json`）。
 
 **結果：ref=177 支、bawan=182 支；bawan 獨有 46 支全部為 maverick-native（backtesting/portfolio/research/screening/technical）；ref 有而 bawan 缺 41 支。**
 
@@ -54,7 +54,7 @@
 - Reference 樹（`TWSEMCPServer/`）為 READ-ONLY oracle；verbatim-class 位元組精確複製，僅許 import 行與 mandated header comment 差異；發現 entry 有問題→STOP 回報，不得自行修正（contract §0）。
 - 接線只用新 `EXTRA_*` 清單＋迴圈；不改 factory/client/registry（contract §4/§7）。
 - spec 節點先於程式碼，citations 驗證 passRate 1.0，人工確認閘（contract §3；store 操作：`store_open` 需 `sourceRoot=/mnt/md0/raid0_home/sensei/works/stock`）。
-- 測試指令：`cd bawan-mcp && PATH="$PWD/.venv/bin:$PATH" .venv/bin/pytest -q`（lint-imports 需在 PATH）；integration 預設排除。
+- 測試指令：`cd bawan && PATH="$PWD/.venv/bin:$PATH" .venv/bin/pytest -q`（lint-imports 需在 PATH）；integration 預設排除。
 - 每個任務結尾 conventional commit（orchestrator inline 執行慣例）。
 
 ## Review Focus
@@ -79,8 +79,8 @@
 ### Task 2: ESG-19 移植＋契約測試
 
 **Files:**
-- Modify: `bawan-mcp/bawan/market_data/company/esg.py`（新 `EXTRA_COMPANY_TOOLS` 清單＋第二註冊迴圈）
-- Modify: `bawan-mcp/tests/contract/test_company_esg.py`（docstring 移除「remainder deferred」、`EXPECTED_TOOLS` 4→23、docstring 記錄 KF-D 範圍裁示）
+- Modify: `bawan/bawan/market_data/company/esg.py`（新 `EXTRA_COMPANY_TOOLS` 清單＋第二註冊迴圈）
+- Modify: `bawan/tests/contract/test_company_esg.py`（docstring 移除「remainder deferred」、`EXPECTED_TOOLS` 4→23、docstring 記錄 KF-D 範圍裁示）
 
 **Interfaces:**
 - Consumes: `platform/factory.py` `CompanyToolSpec(endpoint, name, description)`、`create_company_tool(mcp, spec, client)`（factory.py:29/:74）
@@ -88,14 +88,14 @@
 
 - [ ] Step 1: 先寫失敗測試 — 擴充 `EXPECTED_TOOLS` 至 23 名（19 支名稱照 ref esg.py:10-48）＋`len` 斷言；跑 `PATH="$PWD/.venv/bin:$PATH" .venv/bin/pytest tests/contract/test_company_esg.py -q` 確認 FAIL（缺 19 名）
 - [ ] Step 2: 於 `esg.py` 新增 `EXTRA_COMPANY_TOOLS`，19 個 entry 自 ref esg.py **逐字複製**（每 entry 附 header comment 標 ref 行號，仿 P3E_COMPANY_TOOLS :10 格式）；`register_tools` 末尾加 `for spec in EXTRA_COMPANY_TOOLS: create_company_tool(mcp, spec, _client)`
-- [ ] Step 3: fidelity 自檢：對每支 entry `diff <(sed -n '<ref起>,<ref訖>p' TWSEMCPServer/tools/company/esg.py) <(sed -n '<land起>,<land訖>p' bawan-mcp/bawan/market_data/company/esg.py)` 必須為空（僅 header 行外）；diff 輸出全數貼進任務報告
+- [ ] Step 3: fidelity 自檢：對每支 entry `diff <(sed -n '<ref起>,<ref訖>p' TWSEMCPServer/tools/company/esg.py) <(sed -n '<land起>,<land訖>p' bawan/bawan/market_data/company/esg.py)` 必須為空（僅 header 行外）；diff 輸出全數貼進任務報告
 - [ ] Step 4: 契約測試綠；`lint-imports` 0 broken；scoped ruff 無新增問題
 - [ ] Step 5: Commit（如 `feat(esg): port 19 SIMPLE_ESG_TOOLS entries (KF-D1)`）
 
 ### Task 3: ESG-19 行為測試
 
 **Files:**
-- Modify: `bawan-mcp/tests/contract/test_company_esg.py`（spec-table 模板，仿 KF-C4/`test_company_basic_info.py:331-395`）
+- Modify: `bawan/tests/contract/test_company_esg.py`（spec-table 模板，仿 KF-C4/`test_company_basic_info.py:331-395`）
 
 - [ ] Step 1: 每支新工具 2 顆：happy（`scripted_server((200, body, "application/json"))`，body 用該端點真實欄位名的 canned data）＋empty（`MSG_NO_DATA`／空回傳，與 ref `create_company_tool` 路徑一致）
 - [ ] Step 2: `PATH="$PWD/.venv/bin:$PATH" .venv/bin/pytest tests/contract/test_company_esg.py -q` 全綠
@@ -109,8 +109,8 @@
 ### Task 5（若 Q3 裁「是」）: broker ×9
 
 **Files:**
-- Create: `bawan-mcp/bawan/market_data/market/broker.py`（新模組；`discover_tool_modules()` 自動掃描，無需改 registry）
-- Create: `bawan-mcp/tests/contract/test_broker.py`
+- Create: `bawan/bawan/market_data/market/broker.py`（新模組；`discover_tool_modules()` 自動掃描，無需改 registry）
+- Create: `bawan/tests/contract/test_broker.py`
 
 - [ ] Step 1: 契約測試先行（23→… 無；新模組 EXPECTED_TOOLS=9）
 - [ ] Step 2: `BROKER_TOOLS` 9 個 ListToolSpec verbatim 自 `TWSEMCPServer/tools/broker.py:9-…`（formatter lambda 一併逐字複製）；`register_tools(mcp, client)` 用 `create_list_tool` 迴圈（KF-C `EXTRA_LIST_TOOLS` 模式）；SOURCE_TAGS 自動歸屬 twse —— 確認 `registry.py` 對新模組的 tag 推導正確
@@ -154,8 +154,8 @@
 ### Task 9: TDD port（mirror KF-D 317cac8/88af4e3）
 
 **Files:**
-- Modify: `bawan-mcp/bawan/market_data/company/basic_info.py` — 新 `EXTRA_COMPANY_TOOLS`（11 entries verbatim＋2 P3e 排除註解）＋ register_tools 尾端 `create_company_tool` 迴圈 ＋ docstring 更新
-- Modify: `bawan-mcp/tests/contract/test_company_basic_info.py` — EXPECTED +N、bundle-shape/render/empty 測試、exact-count registration；移除 conflict-#1「unported」註記
+- Modify: `bawan/bawan/market_data/company/basic_info.py` — 新 `EXTRA_COMPANY_TOOLS`（11 entries verbatim＋2 P3e 排除註解）＋ register_tools 尾端 `create_company_tool` 迴圈 ＋ docstring 更新
+- Modify: `bawan/tests/contract/test_company_basic_info.py` — EXPECTED +N、bundle-shape/render/empty 測試、exact-count registration；移除 conflict-#1「unported」註記
 
 - [x] Step 1: RED — 契約測試 asserted 11 新 entries（live 新 names +11，EXPECTED_TOOLS 25→36）
 - [x] Step 2: GREEN — verbatim port＋註冊迴圈
@@ -167,6 +167,6 @@
 
 - [x] Step 1: FEATURE-MAP.md:169 更新（殘留缺口 12 → 1：僅 get_block_trades_daily 維持排除）
 - [x] Step 2: ledger 續 `## KF-E` 段＋`=== KF-E CLOSED ===`
-- [x] Step 3: 報告 `bawan-mcp/bawan/followup-ksection-report-E.md`（含全部 diff）
+- [x] Step 3: 報告 `bawan/bawan/followup-ksection-report-E.md`（含全部 diff）
 - [x] Step 4: store node confirm＋closeout note
 - [x] Step 5: commit

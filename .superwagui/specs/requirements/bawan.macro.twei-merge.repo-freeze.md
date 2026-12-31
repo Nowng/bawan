@@ -11,7 +11,7 @@ sources:
   - path: docs/design/2026-12-17-bawan-twei-merge-plan.md
     startLine: 1
     endLine: 127
-    digest: sha256:d5eed0afacfd3019dd6935b8f61a6afa86c5d886e6c97d222b1adb71076a72c0
+    digest: sha256:dd671503a5855d8d8824b13302ceab81ce63eb22ed0a38fac1fde7b4645da4a7
     certainty: static
 edges: []
 review:

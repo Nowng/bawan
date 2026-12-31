@@ -11,22 +11,22 @@ sources:
   - path: docs/design/2026-12-17-bawan-twei-merge-plan.md
     startLine: 1
     endLine: 127
-    digest: sha256:d5eed0afacfd3019dd6935b8f61a6afa86c5d886e6c97d222b1adb71076a72c0
+    digest: sha256:dd671503a5855d8d8824b13302ceab81ce63eb22ed0a38fac1fde7b4645da4a7
     certainty: static
-  - path: skills/bawan-mcp.md
+  - path: skills/bawan.md
     startLine: 1
     endLine: 2323
-    digest: sha256:bf16c3a158cfb7ca2b319a332e8c8afaad3becaa973def362ae39e19b99ba270
+    digest: sha256:3632a0c14dec38baca5b0d671a14aebf67545674b1576b8f6d33a103df2bede5
     certainty: static
   - path: README.md
     startLine: 1
-    endLine: 286
-    digest: sha256:f5712d81970b455540364e27a4f621dda438dfa86d6e334bd30b83cc50559077
+    endLine: 289
+    digest: sha256:8a48c3ce7cd0f12dd14c99f703c3ff56ab08888919e1d184790e57b0aeb587a5
     certainty: static
   - path: skills/bawan-macro-analysis.md
     startLine: 1
     endLine: 214
-    digest: sha256:8bbf07a0f037330144a270584d7cb9368b99ad755aed473e5c8730b3c372a58a
+    digest: sha256:c9a1affe1a64a05ede5b029bab9649d5edb86f9f5bfcfea2620ef8876655ca4c
     certainty: static
 edges: []
 review:

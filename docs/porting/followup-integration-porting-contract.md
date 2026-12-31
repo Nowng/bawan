@@ -1,6 +1,6 @@
 # follow-up B — Integration gate (live drift tier) — PORTING CONTRACT
 
-Companion to `bawan-mcp/docs/porting/followup-integration-impl-map.md` (this doc's rulings IF-R1…IF-R7, tasks IF-B1…IF-B5).
+Companion to `bawan/docs/porting/followup-integration-impl-map.md` (this doc's rulings IF-R1…IF-R7, tasks IF-B1…IF-B5).
 C's contract is the separate `followup-ksection-porting-contract.md`. **B adds NO wagui spec nodes** (see §3).
 
 ---
@@ -24,7 +24,7 @@ C's contract is the separate `followup-ksection-porting-contract.md`. **B adds N
 **Diff self-check (run for every ported symbol; paste output into the task report):**
 ```
 diff <(sed -n '<ref_start>,<ref_end>p' TWSEMCPServer/tests/helpers.py) \
-     <(sed -n '<land_start>,<land_end>p' bawan-mcp/tests/integration/helpers.py)
+     <(sed -n '<land_start>,<land_end>p' bawan/tests/integration/helpers.py)
 ```
 The only lines that may differ are the §2 header, §1 imports, and (at most) the client-call line. Any other diff is
 a **STOP** — re-read the reference, do not "improve" it.
@@ -38,7 +38,7 @@ immediately. Record whichever adaptation you make.
 
 ## §1 Imports
 
-New file `bawan-mcp/tests/integration/helpers.py` needs:
+New file `bawan/tests/integration/helpers.py` needs:
 ```python
 import json
 import pytest
@@ -50,7 +50,7 @@ does — do **not** add a separate top-level import unless the reference has one
 
 **Import convention (matches this codebase):** `tests/` is a regular package (`tests/__init__.py` exists) and existing
 tests import helpers **absolutely** (`from tests.helpers import scripted_server`). So create an **empty**
-`bawan-mcp/tests/integration/__init__.py` and import the integration helper **absolutely**:
+`bawan/tests/integration/__init__.py` and import the integration helper **absolutely**:
 `from tests.integration.helpers import fetch_or_skip` — **not** a relative `from .helpers import …`.
 
 ## §2 Mandated header comment

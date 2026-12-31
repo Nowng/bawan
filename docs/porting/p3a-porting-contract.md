@@ -39,7 +39,7 @@ File-specific:
 | tests `conftest.py` | :29, :37, :41 | **Justified deviation (B2):** drop `from maverick.market_data.config import reset_market_data_settings` and its two calls in the autouse fixture (before/after yield). bawan has NO `market_data` settings singleton and never will — the seam is `PriceHistorySource` (R4/R6). Everything else in conftest.py verbatim (incl. `reset_breakers` from `bawan.platform.http` — exists, http.py:151). Note the deletion in the §2 header comment. |
 | tests `test_parser.py` | :120, :135, :234 | monkeypatch targets `"maverick.platform.llm.get_llm"` → `"bawan.platform.llm.get_llm"` (rule 2). Test bodies otherwise verbatim; the 3 `importorskip("langchain_core")` tests skip exactly as in a maverick base install. |
 | `strategies/ml/feature_engineering.py` | :23 | `from maverick.technical import indicators` → `from bawan.technical import frame_indicators as indicators` (P2d R2: maverick's `technical.indicators` is the pandas module ported to bawan as `frame_indicators`; bawan's own `technical.indicators` is the TWSE list-based API — the ALIAS keeps every `indicators.*` call site verbatim. Docstring/comment mentions of `maverick.technical.indicators` stay verbatim per rule 3). Cross-domain import is LEGAL under the reference's own contracts (maverick pyproject "backtesting core never imports domains" forbids only market_data/screening/portfolio). |
-| tests dir | — | Port `maverick-mcp/tests/backtesting/__init__.py` (EMPTY file) as `bawan-mcp/tests/backtest/__init__.py` in whichever task first needs relative imports (Task D needs it: `from .conftest import MockStrategy/SilentStrategy/_make_ohlcv`). Empty file, no §2 header. |
+| tests dir | — | Port `maverick-mcp/tests/backtesting/__init__.py` (EMPTY file) as `bawan/tests/backtest/__init__.py` in whichever task first needs relative imports (Task D needs it: `from .conftest import MockStrategy/SilentStrategy/_make_ohlcv`). Empty file, no §2 header. |
 | tests `test_ml_ensemble.py` | :24 | `from maverick.backtesting.service_support import TemplateStrategy` → `from bawan.backtest.service_support import TemplateStrategy`. **Task-order dependency:** D cannot start until C has landed `service_support.py` (C→D serial; B→C can parallel only after B's engine lands since test_analysis.py imports `run_backtest`). |
 | tests | all | `from maverick.backtesting...` → `from bawan.backtest...`; `maverick.server`/`maverick.platform` references inside tests → `bawan.platform.registry` where the reference constructs a tool registrar (match how `test_tools.py`/`test_tools_availability.py` do it — mirror the reference's own FastMCP usage: if the reference test builds `FastMCP("test")` and passes it directly, KEEP that; FastMCP itself satisfies the registrar protocol. Only port-level type annotations change, not test wiring). |
 
@@ -104,7 +104,7 @@ This mirrors `bawan/technical/__init__.py:18-26` (client defaults to
 `TWSEAPIClient.get_instance()`, api_client.py:73).
 
 Task F also:
-- appends the three import-linter contracts (impl-map R6) to `bawan-mcp/pyproject.toml`
+- appends the three import-linter contracts (impl-map R6) to `bawan/pyproject.toml`
   `[tool.importlinter.contracts]`;
 - updates any server-level test pinning tool count 110 → 122 (grep tests for `110`);
 - runs the FULL gate: `uv run pytest tests/unit tests/contract tests/backtest -q` +
@@ -120,7 +120,7 @@ Task F also:
 
 ## §5 — Test policy
 
-- Port each reference test file verbatim under the §1 rename into `bawan-mcp/tests/backtest/`
+- Port each reference test file verbatim under the §1 rename into `bawan/tests/backtest/`
   (same filenames). `conftest.py` ports with Task A (shared fixtures).
 - `pytest.mark.timeout(300)` in `test_analysis.py`: keep; `pytest-timeout>=2.4.0` is added to
   the dev extra in Task A (impl-map R9).
@@ -172,7 +172,7 @@ Sources `maverick/backtesting/*` → `bawan/backtest/*` (all R2 rename):
 | `tools_support.py` (96) | `bawan/backtest/tools_support.py` | F |
 | `tools_ml.py` (134) | `bawan/backtest/tools_ml.py` | F |
 
-Tests `maverick-mcp/tests/backtesting/*` → `bawan-mcp/tests/backtest/*` (same names):
+Tests `maverick-mcp/tests/backtesting/*` → `bawan/tests/backtest/*` (same names):
 
 | Reference (LOC) | Task |
 |---|---|

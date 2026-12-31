@@ -73,7 +73,7 @@ reference; `show_only_sources` leaves untagged components alone, so behavior mat
 
 ### R3 — Dependencies
 
-Add to `bawan-mcp/pyproject.toml` core `dependencies` (mirroring maverick pins,
+Add to `bawan/pyproject.toml` core `dependencies` (mirroring maverick pins,
 `maverick-mcp/pyproject.toml:27-28`):
 
 - `msgpack>=1.2.1` — hard requirement: serde.py imports msgpack at module level.

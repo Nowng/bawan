@@ -110,7 +110,7 @@ hunk). Nothing else differs.
    `ExaSearchProvider` from the test's import list); `test_tools_availability.py` → **E1**
    (adapt whatever the probe/wording hunks break).
 
-## §6 Gates (every task; run in `bawan-mcp/`)
+## §6 Gates (every task; run in `bawan/`)
 
 ```
 uv run pytest tests/<scope> -q      # scoped green
@@ -123,7 +123,7 @@ uv run ruff check <changed files>   # fix introduced; inherited tolerated (P4 co
 
 ## §7.1 FinMind provider (authored, task C)
 
-File: `bawan-mcp/bawan/research/providers/finmind.py`. API verified 2026-05:
+File: `bawan/bawan/research/providers/finmind.py`. API verified 2026-05:
 `GET https://api.finmindtrade.com/api/v4/data` with query params
 `dataset=TaiwanStockNews`, `data_id={stock_id}`, `start_date=YYYY-MM-DD` (one day per
 request); header `Authorization: Bearer {token}`; ~600 req/hr with token; response
@@ -218,7 +218,7 @@ live test per §5.2.
 
 ## §7.2 Anue (cnyes) provider (authored, task D)
 
-File: `bawan-mcp/bawan/research/providers/anue.py`. APIs verified 2026-05:
+File: `bawan/bawan/research/providers/anue.py`. APIs verified 2026-05:
 search `GET https://api.cnyes.com/media/api/v1/search/news?q=…&page=N` (**`limit` param is
 ignored — real page size is 20**; items under `payload["items"]["data"][]`; fields
 `newsId, title (with <mark> highlight tags), signature (byline), content (HTML-escaped),

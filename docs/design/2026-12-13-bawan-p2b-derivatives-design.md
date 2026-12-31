@@ -4,7 +4,7 @@
 
 ## Intent & why
 
-Port the 17 confirmed `bawan.derivatives.*` spec nodes (TAIFEX futures/options: daily market report, institutional positions, options analytics, margin, intraday, trading statistics) from `TWSEMCPServer/` into `stock/bawan-mcp` as the `bawan.derivatives` domain package — the second phase of the P2 roadmap (P2a marketdata closed 2026-12-13 @ `3963768`, 707 tests green).
+Port the 17 confirmed `bawan.derivatives.*` spec nodes (TAIFEX futures/options: daily market report, institutional positions, options analytics, margin, intraday, trading statistics) from `TWSEMCPServer/` into `stock/bawan` as the `bawan.derivatives` domain package — the second phase of the P2 roadmap (P2a marketdata closed 2026-12-13 @ `3963768`, 707 tests green).
 
 ## Scope
 

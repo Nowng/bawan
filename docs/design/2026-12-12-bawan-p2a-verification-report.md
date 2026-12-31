@@ -1,6 +1,6 @@
 # P2a Market-Data Port — Verification Report
 
-**Date:** 2026-12-13 · **Repo:** `stock/bawan-mcp` @ HEAD `3963768` · **Spec store:** `.wagui/stores/bawan` (66 × `bawan.marketdata.*`, all `confirmed`)
+**Date:** 2026-12-13 · **Repo:** `stock/bawan` @ HEAD `3963768` · **Spec store:** `.wagui/stores/bawan` (66 × `bawan.marketdata.*`, all `confirmed`)
 **Plan:** `../../../docs/design/2026-12-12-bawan-p2a-marketdata-plan.md` · **Ledger:** `../../../docs/design/2026-12-12-bawan-p2a-implementation-ledger.md` · **Tracker:** `bawan/p2a-d-dispatch-tracker.md`
 
 ## 1. Verdict

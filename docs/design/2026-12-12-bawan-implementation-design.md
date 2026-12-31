@@ -43,12 +43,12 @@
 ## 5. 決定的 HOW（Decided HOW）
 
 ### 5.1 程式碼位置
-- 新頂層目錄 **`bawan-mcp/`**（與 `TWSEMCPServer/`、`maverick-mcp/` 並列），**init 成自己的 git repo**（讓 wg-implement 的「commit run artifacts、gate evidence 可 diff」紀律成立；`stock/` 本身不是 repo）。
+- 新頂層目錄 **`bawan/`**（與 `TWSEMCPServer/`、`maverick-mcp/` 並列），**init 成自己的 git repo**（讓 wg-implement 的「commit run artifacts、gate evidence 可 diff」紀律成立；`stock/` 本身不是 repo）。
 - 理由：mirror `maverick-mcp` 版面、保持 spec workspace（`bawan/`）乾淨、獨立 repo 便於 commit。
 
 ### 5.2 版面（mirror maverick 套件版面）
 ```
-bawan-mcp/
+bawan/
   bawan/
     platform/      # symbol 名稱空間、tool 註冊、server 組裝、HTTP 韌性、格式化/分頁、LLM/遙測
     market_data/   # OHLCV、即時報價、指數、基本面、總經、ETF、行事曆

@@ -2,7 +2,7 @@
 
 **Scope:** 66 confirmed spec nodes `bawan.marketdata.*` in `/mnt/md0/raid0_home/sensei/works/stock/../../../.wagui/stores/bawan/specs/requirements/`.
 **Oracle:** `TWSEMCPServer/` reference code (ground truth). Where a spec and the reference disagree, it is FLAGGED below (not resolved).
-**Target layout:** MCP tools → `bawan-mcp/bawan/market_data/`; data-source clients → `bawan-mcp/bawan/sources/` (registry `_INFRASTRUCTURE_PACKAGES`, excluded from tool discovery).
+**Target layout:** MCP tools → `bawan/bawan/market_data/`; data-source clients → `bawan/bawan/sources/` (registry `_INFRASTRUCTURE_PACKAGES`, excluded from tool discovery).
 **Method:** every node's frontmatter `sources[]` was extracted from disk and verified to resolve against the actual reference files (paths exist, line ranges in range, def/class names match). Reference column below = spec frontmatter (authoritative).
 **ID convention:** all node ids carry prefix `bawan.marketdata.`; the Per-node map uses the short suffix for width. Full id = `bawan.marketdata.<suffix>`.
 

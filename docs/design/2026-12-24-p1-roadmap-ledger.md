@@ -24,7 +24,7 @@
 
 - Commit: `0cf3527`
 - Specs consumed: 設計檔案 §盤後日報（裁示2 編排層直接呼叫 `bawan/sources/*`、裁示5 best-effort 超時、裁示7 未釋出 note、裁示9 SOURCE_TAGS 新條目 `"bawan.briefing": frozenset({"twse","tpex","tdcc","mops"})`）。
-- 新增: `bawan/briefing/`（service.py 六節＋tools.py＋`__init__.py`）；`registry.SOURCE_TAGS` 新條目；計數 269→270；`skills/bawan-mcp.md` 索引節。
+- 新增: `bawan/briefing/`（service.py 六節＋tools.py＋`__init__.py`）；`registry.SOURCE_TAGS` 新條目；計數 269→270；`skills/bawan.md` 索引節。
 - Gate: `pytest tests/briefing tests/macro tests/platform -x -q` → 190 passed；`pytest tests/contract -x -q` → 934 passed；ruff clean；lint-imports 13 kept。
 - 失敗處置: 無。
 

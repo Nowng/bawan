@@ -48,10 +48,10 @@ Closeout A 已閉環（237 nodes 全 confirmed、2,745 tests passed、drift 根�
 
 ### 1.3 設計（4 個必要元件）
 
-1. **Marker 註冊** — `bawan-mcp/pyproject.toml` `markers` 新增 `integration`（live API 測試）；保留 `addopts = "-m 'not integration'"`（:57），讓 live 測試**預設排除、opt-in 才跑**（`pytest -m integration`）。沿用現有 `offline`/`redis` marker 模式（:53-56）。
-2. **`block_network` 範圍化** — 改 `bawan-mcp/tests/conftest.py:15-26` 的 autouse fixture：讓它**跳過標記 `integration` 的測試**（其餘 2,747 顆 offline 測試仍硬性封鎖網路，維持 hermetic）。
+1. **Marker 註冊** — `bawan/pyproject.toml` `markers` 新增 `integration`（live API 測試）；保留 `addopts = "-m 'not integration'"`（:57），讓 live 測試**預設排除、opt-in 才跑**（`pytest -m integration`）。沿用現有 `offline`/`redis` marker 模式（:53-56）。
+2. **`block_network` 範圍化** — 改 `bawan/tests/conftest.py:15-26` 的 autouse fixture：讓它**跳過標記 `integration` 的測試**（其餘 2,747 顆 offline 測試仍硬性封鎖網路，維持 hermetic）。
 3. **`fetch_or_skip` helper** — 移植參考版 `TWSEMCPServer/tests/helpers.py:83` 模式：打 live client，**瞬時 5xx／連線錯誤 → skip**（上游暫態故障不報紅），**404／欄位 shape 漂移 → fail**（真實回歸）。
-4. **Live 欄位漂移檢查** — 新開 `bawan-mcp/tests/integration/` tier，模做參考版 `tool_field_dependencies.py`：對每個 family 斷言 live response 仍含該工具鏈解析的欄位。
+4. **Live 欄位漂移檢查** — 新開 `bawan/tests/integration/` tier，模做參考版 `tool_field_dependencies.py`：對每個 family 斷言 live response 仍含該工具鏈解析的欄位。
 
 ### 1.4 非目標 / anti-goals
 
@@ -100,7 +100,7 @@ Closeout A 已閉環（237 nodes 全 confirmed、2,745 tests passed、drift 根�
 
 ### 2.2 15 支工具清單（端點 → 目標模組）
 
-**Group A → `bawan-mcp/bawan/market_data/trading/market.py`**（參考 `TWSEMCPServer/tools/trading/market.py` `SIMPLE_LIST_TOOLS` :18）：
+**Group A → `bawan/bawan/market_data/trading/market.py`**（參考 `TWSEMCPServer/tools/trading/market.py` `SIMPLE_LIST_TOOLS` :18）：
 
 | # | 工具名 | 端點 | filter |
 |---|--------|------|--------|
@@ -114,7 +114,7 @@ Closeout A 已閉環（237 nodes 全 confirmed、2,745 tests passed、drift 根�
 | 8 | `get_first_listed_foreign_stocks_daily` | `/exchangeReport/STOCK_FIRST` | Name |
 | 9 | `get_stock_price_changes` | `/exchangeReport/TWT84U` | Name |
 
-**Group B → `bawan-mcp/bawan/market_data/company/basic_info.py`**（參考 `TWSEMCPServer/tools/company/basic_info.py` `SIMPLE_LIST_TOOLS` :49；需移植 3 個小 formatter `_fmt_ownership_change`/`_fmt_cumulative_voting`/`_fmt_proposal_exercise`）：
+**Group B → `bawan/bawan/market_data/company/basic_info.py`**（參考 `TWSEMCPServer/tools/company/basic_info.py` `SIMPLE_LIST_TOOLS` :49；需移植 3 個小 formatter `_fmt_ownership_change`/`_fmt_cumulative_voting`/`_fmt_proposal_exercise`）：
 
 | # | 工具名 | 端點 | filter |
 |---|--------|------|--------|

@@ -70,7 +70,7 @@ reference. Do not invent nodes for them; do not skip them.
 
 ### R4 — Dependencies (pyproject additions)
 
-Add to `bawan-mcp/pyproject.toml` when the consuming task lands:
+Add to `bawan/pyproject.toml` when the consuming task lands:
 
 1. **`research` extra** (P4a declares, P4b installs for tests) — maverick pins,
    `maverick-mcp/pyproject.toml:56-61`: `langchain-anthropic>=1.4.6`,
@@ -108,8 +108,8 @@ contract §2 (contract-authored form, not the verbatim form).
 ### R7 — Tests: mirror maverick layout, all offline
 
 `maverick-mcp/tests/research/` (16 test files + `_fakes.py` + `conftest.py`, ≈3.8K lines) →
-`bawan-mcp/tests/research/`; `maverick-mcp/tests/evals/` (7 test files, ≈990 lines) →
-`bawan-mcp/tests/evals/`. Both are fully offline (fakes, `httpx.MockTransport`, deterministic
+`bawan/tests/research/`; `maverick-mcp/tests/evals/` (7 test files, ≈990 lines) →
+`bawan/tests/evals/`. Both are fully offline (fakes, `httpx.MockTransport`, deterministic
 fake chat models, `importorskip("langgraph")` where needed) — keep that property; bawan's suite
 must stay runnable without the research extra. Placement follows the existing per-domain test
 dirs (`tests/backtest/`, `tests/portfolio/`, `tests/screening/` precedent).

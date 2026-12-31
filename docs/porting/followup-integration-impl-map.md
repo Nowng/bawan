@@ -3,8 +3,8 @@
 Date: 2026-12-15  Upstream: `bawan/2026-12-15-bawan-integration-ksection-design.md` §1 (B),
 `bawan/2026-12-15-bawan-final-closeout-report.md` §6 residual-B,
 `bawan/2026-12-12-bawan-implementation-design.md:22,:76` (integration gate = "另一道門、可選").
-Companion contract: `bawan-mcp/docs/porting/followup-ksection-porting-contract.md` is **C's**; B's contract is
-`bawan-mcp/docs/porting/followup-integration-porting-contract.md` (this doc's sibling).
+Companion contract: `bawan/docs/porting/followup-ksection-porting-contract.md` is **C's**; B's contract is
+`bawan/docs/porting/followup-integration-porting-contract.md` (this doc's sibling).
 
 ---
 
@@ -27,11 +27,11 @@ layer that hits the **real** upstream APIs and catches **field/endpoint drift** 
 | singleton accessor exists | `bawan/platform/api_client.py:120 def get_instance(cls)` (`_instance` :83) |
 | `fetch_json` exists | `bawan/platform/api_client.py:329 def fetch_json(...)` (also `fetch_data`:256, `fetch_company_data`:297, `fetch_latest_market_data`:318, `fetch_bytes`:359) |
 | base url | `APIConfig.BASE_URL = "https://openapi.twse.com.tw/v1"` (`bawan/platform/api_client.py:50`); ctor `base_url: str = APIConfig.BASE_URL` (:87) |
-| `block_network` fixture | `bawan-mcp/tests/conftest.py:15-26` — autouse, patches `requests.Session.request`, `_ALLOWED_HOSTS={"127.0.0.1","localhost","::1"}`, raises `AssertionError(f"blocked live network call to {url} in offline tests")`; ends `yield` |
-| `pytest_configure` | `bawan-mcp/tests/conftest.py:8-11` — registers ONLY `offline` |
+| `block_network` fixture | `bawan/tests/conftest.py:15-26` — autouse, patches `requests.Session.request`, `_ALLOWED_HOSTS={"127.0.0.1","localhost","::1"}`, raises `AssertionError(f"blocked live network call to {url} in offline tests")`; ends `yield` |
+| `pytest_configure` | `bawan/tests/conftest.py:8-11` — registers ONLY `offline` |
 | markers declared | `pyproject.toml:53-56` → `offline`, `redis`. **`integration` NOT declared** |
 | `integration` already referenced | `pyproject.toml:57 addopts = "-m 'not integration'"`; used at `tests/portfolio/test_service_concurrency.py:22 pytest.param("postgresql", marks=pytest.mark.integration)` → emits `PytestUnknownMarkWarning` (confirmed in `--collect-only`: 2747/2755 collected, 8 deselected) |
-| existing test helper | `bawan-mcp/tests/helpers.py` — ONLY `scripted_server` (offline localhost). **No `fetch_or_skip`** |
+| existing test helper | `bawan/tests/helpers.py` — ONLY `scripted_server` (offline localhost). **No `fetch_or_skip`** |
 | reference `fetch_or_skip` | `TWSEMCPServer/tests/helpers.py:83` (full taxonomy captured; see contract §7) |
 | reference field-dep map | `TWSEMCPServer/tests/tool_field_dependencies.py` (starting map for the drift tier) |
 | suite baseline | 2,745 passed / 0 failed (closeout A); collect 2,755, 8 deselected |
@@ -55,7 +55,7 @@ delegates per-family field choice).
   patching** for `integration`-marked tests; all other tests keep the hard block (offline suite stays hermetic).
   Exact hunk in contract §4. (design §1.3.2)
 - **IF-R3 — port `fetch_or_skip` (+ its TAIFEX helpers) verbatim** from `TWSEMCPServer/tests/helpers.py:83` into a
-  **new** `bawan-mcp/tests/integration/helpers.py` (keep the offline `tests/helpers.py` pure). The exception
+  **new** `bawan/tests/integration/helpers.py` (keep the offline `tests/helpers.py` pure). The exception
   taxonomy (5xx→skip, ConnectionError→skip, ChunkedEncodingError→skip, JSONDecodeError empty-body→skip / TAIFEX-CSV→skip /
   else→raise) is **fidelity-critical — byte-identical**; only the client call adapts to bawan's
   `TWSEAPIClient.get_instance().fetch_json`. Port `_is_taifex_csv_fallback` + `TAIFEX_OPENAPI_HOST` too (TAIFEX is in
@@ -114,8 +114,8 @@ commits are independent of each other (parallelizable across families if desired
 
 ## 5. Worker rules (binding)
 
-1. **Must read first:** design §1; `bawan-mcp/tests/conftest.py`; `bawan-mcp/pyproject.toml` `[tool.pytest.ini_options]`;
-   `bawan-mcp/tests/helpers.py`; `TWSEMCPServer/tests/helpers.py` (fetch_or_skip + _is_taifex_csv_fallback +
+1. **Must read first:** design §1; `bawan/tests/conftest.py`; `bawan/pyproject.toml` `[tool.pytest.ini_options]`;
+   `bawan/tests/helpers.py`; `TWSEMCPServer/tests/helpers.py` (fetch_or_skip + _is_taifex_csv_fallback +
    gateway_or_skip); `TWSEMCPServer/tests/tool_field_dependencies.py`; `bawan/platform/api_client.py`
    (get_instance/fetch_json/BASE_URL).
 2. **FORBIDDEN:** calling `compress`/`decompress`/`search_context`; changing any client/tool implementation;

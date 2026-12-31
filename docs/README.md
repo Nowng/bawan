@@ -1,11 +1,11 @@
-# bawan-mcp 檔案結構說明
+# bawan 檔案結構說明
 
-本目錄包含 bawan-mcp 專案的所有檔案和規格。
+本目錄包含 bawan 專案的所有檔案和規格。
 
 ## 目錄結構
 
 ```
-bawan-mcp/
+bawan/
 ├── .superwagui/
 │   ├── specs/                  # superwagui spec store (791 個 spec 檔案)
 │   │   ├── requirements/       # 需求規格
@@ -67,5 +67,5 @@ node /mnt/md0/raid0_home/sensei/.pi/agent/git/github.com/Nowng/superwagui/bin/sp
 ## 注意事項
 
 1. **路徑引用**: `docs/superwagui/` 由原 `docs/superpowers/` 與 `.superpowers/sdd/` 遷入；歷史文件（`docs/design/`、`docs/bawan-docs/` 等）內的路徑引用維持原樣不改寫
-2. **Spec 引用**: spec 節點的引用路徑以 repo 根目錄為根（如 `bawan/...`、`tests/...`、`docs/...`），不再帶 `bawan-mcp/` 字首
+2. **Spec 引用**: spec 節點的引用路徑以 repo 根目錄為根（如 `bawan/...`、`tests/...`、`docs/...`），不再帶 `bawan/` 字首
 3. **Git 管理**: spec store `.superwagui/specs/`（規格節點＋audit log）已入庫版控；衍生性 facts（`.superwagui/facts.json`、`.superwagui/.scan-cache.json`）加入 `.gitignore`

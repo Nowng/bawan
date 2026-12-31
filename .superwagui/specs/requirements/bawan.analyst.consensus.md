@@ -16,7 +16,7 @@ sources:
   - path: docs/superwagui/specs/2026-12-24-analyst-consensus-design.md
     startLine: 1
     endLine: 147
-    digest: sha256:a330925b9175215632e4804e367405a2f71acd479fc6aa3432f5ddf491e7af27
+    digest: sha256:bfc2da982a40cb3728fb0fe6019ee62cb92a4206cef93acd09920555c1e04db6
     certainty: static
 edges: []
 review:

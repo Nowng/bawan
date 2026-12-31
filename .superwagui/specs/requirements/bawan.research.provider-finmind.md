@@ -11,7 +11,7 @@ sources:
   - path: docs/porting/p4e-porting-contract.md
     startLine: 124
     endLine: 218
-    digest: sha256:6f4a84d0b14fa0b055ed31c91ba446d97199e2957297b0c4ec05b345919a5970
+    digest: sha256:2ab30c9a97758f0d10e48c16ce0b8e10cafcd196ec9d43e1ff8690c65c0d04e2
     certainty: static
 edges: []
 review:

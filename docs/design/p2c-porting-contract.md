@@ -1,8 +1,8 @@
 # P2c Porting Contract — chips (籌碼面)
 
 Companion to `bawan/p2c-impl-map.md` (scope, rulings R1–R9, task split, gate discipline).
-Reference root: `TWSEMCPServer/` · Target root: `bawan-mcp/` (package `bawan/`) · venv/gate:
-`cd bawan-mcp && uv run pytest tests/unit tests/contract` (baseline **896 passed**).
+Reference root: `TWSEMCPServer/` · Target root: `bawan/` (package `bawan/`) · venv/gate:
+`cd bawan && uv run pytest tests/unit tests/contract` (baseline **896 passed**).
 
 The contract is binding: every worker reads this before writing code. Fidelity = non-import diff of
 port vs reference is EMPTY except adaptations listed here. Reference wins on any conflict.

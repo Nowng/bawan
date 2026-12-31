@@ -1,8 +1,8 @@
 # P2b implementation map — TAIFEX derivatives port (17 nodes)
 
-> Collected 2026-12-13 (researcher run `del_mxldi5xl_jgri` PART 1–3 + orchestrator tool-side inventory). Reference = `../TWSEMCPServer/` @ 3e5788a; target = `bawan-mcp/` HEAD 3963768. Node list + src ranges: `bawan/p2-node-map.md:205-256`. Plan: `../../../docs/design/2026-12-13-bawan-p2b-derivatives-plan.md`; worker contract: `bawan/p2b-porting-contract.md`.
+> Collected 2026-12-13 (researcher run `del_mxldi5xl_jgri` PART 1–3 + orchestrator tool-side inventory). Reference = `../TWSEMCPServer/` @ 3e5788a; target = `bawan/` HEAD 3963768. Node list + src ranges: `bawan/p2-node-map.md:205-256`. Plan: `../../../docs/design/2026-12-13-bawan-p2b-derivatives-plan.md`; worker contract: `bawan/p2b-porting-contract.md`.
 
-# P2b Porting Inventory — TAIFEX derivatives: TWSEMCPServer → bawan-mcp (bawan.derivatives)
+# P2b Porting Inventory — TAIFEX derivatives: TWSEMCPServer → bawan (bawan.derivatives)
 
 Date 2026-12-13. Reference repo: /mnt/md0/raid0_home/sensei/works/stock/TWSEMCPServer (read-only). Target repo: /mnt/md0/raid0_home/sensei/works/stock/bawan-mcp (read-only). All line numbers verified 2026-12-13. This file is the only artifact written.
 
@@ -177,7 +177,7 @@ Registration (TWSEMCPServer/tools/__init__.py): SOURCES :28 (8 tags incl "taifex
 
 ---
 
-# PART 2 — TARGET SIDE (bawan-mcp): P2a patterns to follow
+# PART 2 — TARGET SIDE (bawan): P2a patterns to follow
 
 Repo: /mnt/md0/raid0_home/sensei/works/stock/bawan-mcp (git head: "Task D5: otc tool group port"). Top level: bawan/, tests/, pyproject.toml, uv.lock, .venv/. bawan/ currently contains: __init__.py, market_data/, platform/, sources/ (NO derivatives/ yet).
 
@@ -243,7 +243,7 @@ Unit IDs: U1 = utils/taifex.py helpers ("client helpers" unit); U2–U7 = 6 sour
 ## 3.1 Dependency graph (topological order)
 
 ```
-LAYER 0 — already exists in bawan-mcp (no work):
+LAYER 0 — already exists in bawan (no work):
   TWSEAPIClient (bawan/platform/api_client.py:73/329/359)
   column_index (bawan/sources/columns.py:32)   parse helpers (bawan/platform/parse.py)
   formatters/params/errors/date_helper/deadline/pagination/caching (bawan/platform/*, bawan/sources/caching.py)
@@ -378,7 +378,7 @@ URLs: _ANNUAL_URL = "https://openapi.taifex.com.tw/v1/AnnualTradingVolume" [:9];
 Tools: get_annual_trading_volume(contract: str = "") -> str [:23]; get_monthly_trading_statistics(market: Market = "futures") -> str [:62].
 Node: bawan.derivatives.trading-statistics (src :23-103).
 
-## Target-side facts (bawan-mcp, HEAD 3963768 clean; stock root NOT a git repo)
+## Target-side facts (bawan, HEAD 3963768 clean; stock root NOT a git repo)
 
 - platform/registry.py:56 SOURCE_TAGS already has "bawan.derivatives": frozenset({"taifex"}); :177-178 _INFRASTRUCTURE_PACKAGES = frozenset({"platform","sources","server","prompts","evals","_meta"}); discover_tool_modules() (:181) auto-discovers bawan/<domain>/ packages not in infra set → creating bawan/derivatives/ with register_tools auto-registers; NO skip-list edit needed.
 - platform/api_client.py:329 fetch_json(self, url, params=None, timeout=APIConfig.DEFAULT_TIMEOUT, headers=None, json_body=None, cache_ttl=0) -> Any — full-URL JSON, docstring already names taifex.com.tw. :359 fetch_bytes(self, url, data=None, params=None, headers=None, timeout=APIConfig.DEFAULT_TIMEOUT, method="GET", cache_ttl=0, session=None) -> bytes — supports POST form + cache. Both cover TAIFEX needs; no platform client gap.

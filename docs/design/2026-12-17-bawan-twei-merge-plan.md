@@ -99,18 +99,18 @@ bawan/macro/                  # 新頂層網域（discover_tool_modules 自動�
 ### Task 6 — 檔案／skills 合併（決定③連動）
 - [ ] README.md：資料來源＋7 官方統計源、安裝章節加 macro sync、工具計數 222→237、
       版權章節加 twei attribution（MIT © 2026 Nowng，凍存於 stock/twei）
-- [ ] skills/bawan-mcp.md：新增分類「總經／金融統計（macro）」15 支工具＋引數＋範例；索引計數更新
+- [ ] skills/bawan.md：新增分類「總經／金融統計（macro）」15 支工具＋引數＋範例；索引計數更新
 - [ ] 新 skills/bawan-macro-analysis.md：改編自 twei/skills/taiwan-macro-analysis.md
       （分析紀律＋七步流程＋報告模板），工具名換 §1 新名；與 bawan-market-overview.md
       cross-ref 分工（macro＝總經位置；market-overview＝大盤技術/籌碼）
 - [ ] skills/bawan-market-overview.md：Step 7 總經事件段引用 macro 工具
-- [ ] twei/skills/*.md 不搬入 bawan-mcp（隨 repo 凍存）
+- [ ] twei/skills/*.md 不搬入 bawan（隨 repo 凍存）
 
 ### Task 7 — Gates＋收尾
 - [ ] 預設全套件＋contract gate＋lint-imports＋ruff（僅changed paths）＋coverage report
 - [ ] twei repo 凍存：git tag archive/frozen-031701e＋README 頂部歸檔註記（唯讀）
 - [ ] ledger（stock/../../../docs/design/2026-12-17-bawan-twei-merge-ledger.md）＋
-      report（bawan-mcp/bawan/followup-twei-merge-report.md）＋conventional commits
+      report（bawan/bawan/followup-twei-merge-report.md）＋conventional commits
 
 ## 4. 風險與對策
 

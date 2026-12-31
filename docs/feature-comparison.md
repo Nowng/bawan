@@ -1,15 +1,15 @@
 > **已整併**：本檔案已整併至 `docs/review/2026-12-24-integrated-review.md`
 > （採納 landscape 檔案的 14 維度框架，並補入 FEATURE-MAP 設計差異裁示與 P1–P3 去重清單）。
 
-# bawan-mcp 與主流盤後分析軟體功能比對
+# bawan 與主流盤後分析軟體功能比對
 
 > 外部基準：`docs/survey-market-software.md`（2026-12-24 調研）
-> bawan-mcp 現況：267 支 MCP 工具 / 13 個 prompt / 13 個 domain 套件（見 README、`skills/bawan-mcp.md` 工具目錄、`docs/FEATURE-MAP.md`）
+> bawan 現況：267 支 MCP 工具 / 13 個 prompt / 13 個 domain 套件（見 README、`skills/bawan.md` 工具目錄、`docs/FEATURE-MAP.md`）
 > 結論日期：2026-12-24
 
 ## 總評
 
-bawan-mcp 定位是「AI agent 的臺股盤後分析資料層 + 研究工具層」，不是看盤 App。以
+bawan 定位是「AI agent 的臺股盤後分析資料層 + 研究工具層」，不是看盤 App。以
 `docs/survey-market-software.md` 的 11 條功能軸線衡量：
 
 - **資料覆蓋面：約 85–90% 對齊主流盤後分析軟體**，籌碼面、基本面（含 ESG/治理）、
@@ -22,7 +22,7 @@ bawan-mcp 定位是「AI agent 的臺股盤後分析資料層 + 研究工具層�
 
 ## 逐軸線比對
 
-| # | 主流功能軸 | bawan-mcp 對應 | 評級 | 說明 |
+| # | 主流功能軸 | bawan 對應 | 評級 | 說明 |
 |---|-----------|---------------|------|------|
 | A | 行情與市場總覽 | 指數（TAIEX/T50/小型/總報酬）、成交值、漲跌統計、前 20 大成交量、休市曆、TWSE 事件/新聞 | ✅ | 官方來源齊全；缺熱力圖、類股相對輪動軌跡（可用原始資料在 agent 端繪製，非資料缺口） |
 | B | 技術分析 | MACD/RSI/KD/布林、支撐壓力、完整掃描、`technical_compute_indicator`（TA-Lib 選裝 40 函式）、`technical_resample`、還原權息序列 | ✅ | 指標引擎覆蓋主流常用集；缺 K 線型態庫（酒田戰法等）與自設公式引擎——型態辨識可由 agent 依規則實作 |
@@ -55,7 +55,7 @@ bawan-mcp 定位是「AI agent 的臺股盤後分析資料層 + 研究工具層�
 
 ## 一句話結論
 
-以「盤後分析軟體」標準衡量，bawan-mcp 的**資料與分析引擎已達主流付費軟體水準**
+以「盤後分析軟體」標準衡量，bawan 的**資料與分析引擎已達主流付費軟體水準**
 （籌碼/衍生品/總經/組合量化甚至超出），真正落後的是**呈現互動層**（圖、警示、自訂
 篩選 UX）——前者是定位使然不必追，後者中只有「分點明細、自訂選股、型態庫」三項
 值得以 MCP 工具形式補齊。

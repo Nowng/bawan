@@ -1,7 +1,7 @@
 # P3a backtest implementation map
 
 Purpose: port `maverick-mcp/maverick/backtesting/` (8039 LOC, 17 modules + 12 ML strategy
-modules) plus `maverick-mcp/tests/backtesting/` (5075 LOC, 19 files) into `bawan-mcp` as the
+modules) plus `maverick-mcp/tests/backtesting/` (5075 LOC, 19 files) into `bawan` as the
 `bawan.backtest` domain, wiring 12 new MCP tools (8 in `tools.py` + 4 in `tools_ml.py`; server
 total 110 → 122 with the `[backtesting]` extra installed). Spec nodes: `bawan.p3.*` (see
 reverse report). Companion
@@ -15,7 +15,7 @@ Target tree: `/mnt/md0/raid0_home/sensei/works/stock/bawan-mcp/`
 
 ### R1 — dependencies and availability (spike result: green, with a hard rule)
 
-`bawan-mcp/pyproject.toml` already carries (uncommitted, lands with Task A):
+`bawan/pyproject.toml` already carries (uncommitted, lands with Task A):
 
 ```toml
 backtesting = ["vectorbt>=1.1.0", "scikit-learn>=1.9.0"]
@@ -89,7 +89,7 @@ ports the lazy root (rename only) and appends `register_tools(registrar, client=
 
 ### R6 — layer contracts (import-linter)
 
-Mirror maverick's three backtesting contracts into `bawan-mcp/pyproject.toml`
+Mirror maverick's three backtesting contracts into `bawan/pyproject.toml`
 (`[tool.importlinter.contracts]`), adapted to bawan module names:
 
 1. `Bawan backtest layers are forward-only` — layers:
@@ -135,7 +135,7 @@ list must be updated in Task F.
 
 ### R9 — test infrastructure
 
-- Tests land in `bawan-mcp/tests/backtest/` (new directory; `__init__.py` not needed —
+- Tests land in `bawan/tests/backtest/` (new directory; `__init__.py` not needed —
   pytest rootdir handles it the same way `tests/contract` does).
 - Full-gate command becomes `uv run pytest tests/unit tests/contract tests/backtest -q`.
 - Add `pytest-timeout>=2.4.0` to the dev extra so `test_analysis.py`'s

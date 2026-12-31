@@ -15,7 +15,7 @@ merges them into one bawan domain: 指標（含 ADX/ATR）＋解讀分析.
 ## Scope
 
 Port the **technical** domain: 7 confirmed spec nodes (`bawan.technical.*`), reference ≈ 1,693 scoped
-lines = 7 maverick/TWSE modules + glue. Baseline gate: `cd bawan-mcp && uv run pytest tests/unit tests/contract`
+lines = 7 maverick/TWSE modules + glue. Baseline gate: `cd bawan && uv run pytest tests/unit tests/contract`
 → **1141 passed** (P2c close).
 
 Node inventory (7, all `confirmed` / `event` / origin `explicit` / confidence 0.85):
@@ -39,7 +39,7 @@ Expected server tool count after P2c: 104 → **110**.
 ## Rulings (orchestrator, this plan — recorded in ledger at commit)
 
 - **R1 pandas dependency (USER-VISIBLE — flagged at plan review)**: add `pandas>=2.3` to
-  `bawan-mcp/pyproject.toml` dependencies (numpy comes transitively; system python has pandas 2.3.3 /
+  `bawan/pyproject.toml` dependencies (numpy comes transitively; system python has pandas 2.3.3 /
   numpy 2.3.5). Rationale: `frame_indicators` (198L), `analysis` (454L) and `service` (364L) are
   pandas-native; the project principle is faithful port (fidelity = non-import diff EMPTY), and a
   pure-python reimplementation would be a rewrite with no spec basis and high numeric-drift risk.
@@ -90,7 +90,7 @@ Expected server tool count after P2c: 104 → **110**.
   test_analysis 736, test_service 366, test_tools 345, test_types 296, test_indicators 280,
   test_init 129, test_config 75, conftest 27, test_layers 12) with imports repointed to
   `bawan.technical.*` and the MarketDataService fake replaced by a `PriceHistorySource` fake.
-  Golden fixtures copied to `bawan-mcp/tests/fixtures/indicator_goldens.json` (shape: frames
+  Golden fixtures copied to `bawan/tests/fixtures/indicator_goldens.json` (shape: frames
   `random_walk`/`constant`, each `{input, tail: 200, expected: {sma_10, sma_50, ema_21, rsi_14,
   atr_14, macd_12_26_9, bbands_20_2.0, stoch_14_3_3, adx_14}}`; assert NaN positions + tail window,
   pattern `maverick-mcp/tests/technical/test_indicators.py:42-60`). TWSE list-based `indicators.py`
@@ -109,10 +109,10 @@ Expected server tool count after P2c: 104 → **110**.
 
 ### Task A — foundation + pure indicator layer (worker 1)
 
-Files: `bawan-mcp/pyproject.toml` (R1), `bawan-mcp/bawan/platform/config.py` (new, R4),
-`bawan-mcp/bawan/technical/{__init__,types,config,indicators,frame_indicators}.py` (R2/R3/R9),
-`bawan-mcp/bawan/platform/registry.py` (SOURCE_TAGS entry `frozenset({"twse"})`),
-`bawan-mcp/tests/fixtures/indicator_goldens.json` (copy), tests (R8):
+Files: `bawan/pyproject.toml` (R1), `bawan/bawan/platform/config.py` (new, R4),
+`bawan/bawan/technical/{__init__,types,config,indicators,frame_indicators}.py` (R2/R3/R9),
+`bawan/bawan/platform/registry.py` (SOURCE_TAGS entry `frozenset({"twse"})`),
+`bawan/tests/fixtures/indicator_goldens.json` (copy), tests (R8):
 `tests/unit/test_technical_types.py`, `tests/unit/test_technical_config.py`,
 `tests/unit/test_technical_indicators_list.py`, `tests/contract/test_technical_frame_indicators.py`.
 Steps: pyproject + `uv sync` first (record pandas/numpy versions) → port platform/config helpers →
@@ -122,7 +122,7 @@ Commit: `P2d Task A: technical foundation — types/config/indicators (list+pand
 
 ### Task B — analysis + service + adapter (worker 2, after A)
 
-Files: `bawan-mcp/bawan/technical/{analysis,service,price_adapter}.py` (R5/R6),
+Files: `bawan/bawan/technical/{analysis,service,price_adapter}.py` (R5/R6),
 tests (R8): `tests/contract/test_technical_analysis.py`, `tests/contract/test_technical_service.py`,
 `tests/contract/test_technical_adapter.py`, `tests/contract/test_technical_layers.py`
 (maverick test_layers.py: analysis imports config+types ONLY — lint-imports port).
@@ -131,7 +131,7 @@ Gate: `-k technical` green; full gate green. Commit:
 
 ### Task C — tool surface + wiring + close (inline orchestrator, after B)
 
-Files: `bawan-mcp/bawan/technical/{price_tools,ta_tools,__init__}.py` (R7/R9), wiring probe,
+Files: `bawan/bawan/technical/{price_tools,ta_tools,__init__}.py` (R7/R9), wiring probe,
 ledger rows (A/B/C), verification-report addendum (`../../../docs/design/2026-12-12-bawan-p2a-verification-report.md`
 is P2a's; P2d addendum goes in a new `../../../docs/design/2026-12-13-bawan-p2d-verification-report.md` per phase
 convention — check P2c's report location at dispatch).

@@ -24,7 +24,7 @@ out-of-scope tools in and break contract tests).
 
 Each `CompanyToolSpec` / `ListToolSpec` entry is copied byte-verbatim from the reference
 (§3 line ranges, digest-verified against the spec nodes). Wiring precedent:
-`bawan-mcp/bawan/market_data/company/listing.py:65` (`LISTING_TOOLS: List[ListToolSpec] = [...]`)
+`bawan/bawan/market_data/company/listing.py:65` (`LISTING_TOOLS: List[ListToolSpec] = [...]`)
 and `:101-102` (`for spec in LISTING_TOOLS: create_list_tool(mcp, spec, client)` inside
 `register_tools`). Bawan's factory (`bawan/platform/factory.py`) is API-compatible with the
 TWSE `toolkit` re-exports: `CompanyToolSpec(endpoint, name, description)` 3-arg form works
@@ -32,7 +32,7 @@ TWSE `toolkit` re-exports: `CompanyToolSpec(endpoint, name, description)` 3-arg 
 
 ### R3 — #13 `get_otc_institutional`: cross-package import from `bawan.chips.ranking` is allowed
 
-Landing: `bawan-mcp/bawan/market_data/otc/history.py` (inside `register_tools`). Imports:
+Landing: `bawan/bawan/market_data/otc/history.py` (inside `register_tools`). Imports:
 `ToolError` ← `fastmcp.exceptions`; `SIDES, SORT_LABELS, Investor, Side, rank` ←
 `bawan.chips.ranking` (:17-27, verified present); `tpex_flows` ← `bawan.sources.tpex.insti_daily`
 (:29, verified present). The module constant `OTC_SECTS = {"": "EW", "stock": "EW", "etf": "EE",
@@ -43,7 +43,7 @@ report — do not restructure.
 
 ### R4 — #8 `get_daily_day_trading_targets`: un-defer the P2a note, land in exright_indices.py
 
-Landing: `bawan-mcp/bawan/market_data/history/exright_indices.py`. The module header note at
+Landing: `bawan/bawan/market_data/history/exright_indices.py`. The module header note at
 `:8` ("the 當日沖銷交易 sub-tool (get_daily_day_trading_targets, TWTB4U) remains deferred")
 must be UPDATED in the same commit (note → ported in P3e per node
 `bawan.marketdata.exright-day-trading-indices`). Imports `DayTradingTarget, day_trading` ←

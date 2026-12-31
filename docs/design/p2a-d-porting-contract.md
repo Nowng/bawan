@@ -1,10 +1,10 @@
 # P2a Phase-D Tool-Group Porting Contract
 
-You are porting ONE tool-group from the **TWSEMCPServer** reference codebase into the **bawan-mcp** project as a **faithful port**. Part of the P2a marketdata build (confirmed spec store `../../../.wagui/stores/bawan/`; design `../../../docs/design/2026-12-12-bawan-implementation-design.md`). The orchestrator dispatches one agent per independent tool-group; you own exactly one group.
+You are porting ONE tool-group from the **TWSEMCPServer** reference codebase into the **bawan** project as a **faithful port**. Part of the P2a marketdata build (confirmed spec store `../../../.wagui/stores/bawan/`; design `../../../docs/design/2026-12-12-bawan-implementation-design.md`). The orchestrator dispatches one agent per independent tool-group; you own exactly one group.
 
 ## Paths (repo root = `/mnt/md0/raid0_home/sensei/works/stock`)
 - Reference codebase: `TWSEMCPServer/` — your group's tools under `TWSEMCPServer/tools/<group>/`.
-- Target project: `bawan-mcp/` (own git repo — run all bawan/pytest commands from here).
+- Target project: `bawan/` (own git repo — run all bawan/pytest commands from here).
 - Impl map: `bawan/p2a-impl-map.md` — has YOUR group's exact reference file paths + custom line ranges + spec-node mapping. Find your group's section.
 - Plan: `../../../docs/design/2026-12-12-bawan-p2a-marketdata-plan.md` — your Task `<D#>` section.
 - Spec nodes: `../../../.wagui/stores/bawan/specs/requirements/bawan.marketdata.*.md` — `ls` this dir, read your group's node files (EARS requirements).
@@ -12,7 +12,7 @@ You are porting ONE tool-group from the **TWSEMCPServer** reference codebase int
 ## Read first (in order)
 1. `bawan/p2a-impl-map.md` — your group's section (reference paths + ranges + spec nodes).
 2. `../../../docs/design/2026-12-12-bawan-p2a-marketdata-plan.md` — your Task `<D#>` (spec nodes, files, interface, scope/deferrals).
-3. `bawan-mcp/bawan/market_data/company/listing.py` + `bawan-mcp/bawan/market_data/company/__init__.py` + `bawan-mcp/tests/contract/test_company_listing.py` — the **D1 porting TEMPLATE** (faithful module + `register_tools` delegation + contract test).
+3. `bawan/bawan/market_data/company/listing.py` + `bawan/bawan/market_data/company/__init__.py` + `bawan/tests/contract/test_company_listing.py` — the **D1 porting TEMPLATE** (faithful module + `register_tools` delegation + contract test).
 4. The reference file(s) the map names for your group.
 5. Your group's spec-node files.
 
@@ -33,7 +33,7 @@ You are porting ONE tool-group from the **TWSEMCPServer** reference codebase int
 | `InvalidArgument, UpstreamFormatError, DeadlineExceeded, UpstreamUnavailable` | `...platform.errors` |
 
 - A reference `from utils import A, B, C` may **SPLIT** across bawan modules (e.g. `TWSEAPIClient`→api_client, `printed`→formatters, `Page`→pagination). Split it; each symbol from its table module. Relative depth from `bawan/market_data/<group>/<module>.py` is `...` (= `bawan`).
-- Symbol NOT in the table? `grep -rn "def SYMBOL\|class SYMBOL\|^SYMBOL" bawan-mcp/bawan/` to locate it; map there. If NOT found AND not deferred below → **STOP + report as blocker** (do NOT stub or invent).
+- Symbol NOT in the table? `grep -rn "def SYMBOL\|class SYMBOL\|^SYMBOL" bawan/bawan/` to locate it; map there. If NOT found AND not deferred below → **STOP + report as blocker** (do NOT stub or invent).
 - **DEFERRED — do NOT port:** `utils.institutional` (Investor/Side/SIDES/SORT_LABELS/rank), `utils.taifex` (TAIFEX_HEADERS/fetch_period), and any tool importing them (these are P2b/P2c or deferred conflicts #2/#3). Skip those tools; list them in your report.
 - Keep `from fastmcp import FastMCP`, `from fastmcp.exceptions import ToolError`, `from pydantic import Field`, `from typing import ...`, `import re`, `from decimal import Decimal`, etc. as in the reference.
 
@@ -45,11 +45,11 @@ You are porting ONE tool-group from the **TWSEMCPServer** reference codebase int
 
 ## Fidelity requirement (CRITICAL)
 - Non-import content of each ported module must be **IDENTICAL** to the reference. Verify per module:
-  `diff <(grep -v '^from ' TWSEMCPServer/<ref>) <(grep -v '^from ' bawan-mcp/bawan/market_data/<group>/<module>)` → must be empty. If a line MUST differ (a bawan path is absent), note it explicitly in your report.
+  `diff <(grep -v '^from ' TWSEMCPServer/<ref>) <(grep -v '^from ' bawan/bawan/market_data/<group>/<module>)` → must be empty. If a line MUST differ (a bawan path is absent), note it explicitly in your report.
 
 ## Scope constraints (HARD)
-- Create ONLY: `bawan-mcp/bawan/market_data/<group>/*` (your modules + `__init__.py`), `bawan-mcp/tests/contract/test_<group>*.py`, and fixtures ONLY under `bawan-mcp/tests/fixtures/market_data/<group>/` if needed.
-- Do NOT touch: `bawan-mcp/bawan/market_data/__init__.py` (orchestrator wires it), any other group's directory, `bawan/platform/*`, `bawan/sources/*`, `tests/helpers.py`, `tests/conftest.py`. If you need a change outside your scope → STOP + report it.
+- Create ONLY: `bawan/bawan/market_data/<group>/*` (your modules + `__init__.py`), `bawan/tests/contract/test_<group>*.py`, and fixtures ONLY under `bawan/tests/fixtures/market_data/<group>/` if needed.
+- Do NOT touch: `bawan/bawan/market_data/__init__.py` (orchestrator wires it), any other group's directory, `bawan/platform/*`, `bawan/sources/*`, `tests/helpers.py`, `tests/conftest.py`. If you need a change outside your scope → STOP + report it.
 - Do NOT `git commit`. Leave files in the working tree; the orchestrator reviews + commits.
 - Do NOT run the full gate (`tests/unit tests/contract`); run ONLY your group's tests. The orchestrator runs the full gate.
 - Honor your group's deferrals (noted in plan/map). Do NOT port deferred tools; list them in your report.

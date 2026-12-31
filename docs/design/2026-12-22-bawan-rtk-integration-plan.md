@@ -29,7 +29,7 @@
 ## Review Focus
 
 1. **parser "bbands" 子字串捕獲**：parser.py:68 `elif "bollinger" or "band"` 在前——"bbands breakout" 含 "band" 會被誤捕成 bollinger。新分支必須插在其**之前**；測試同時涵蓋 "bbands breakout"→bbands_breakout 與 "bollinger band"→bollinger（回歸）。
-2. **計數斷言 12→14／254→261／prompts 3→4**：test_templates、test_tools_availability、tests/unit/test_platform_prompts.py（:23 names set 斷言）、README、skills/bawan-mcp.md 索引——凡斷言計數處皆會因新增而爆；每 task 同步更新自己域的計數。
+2. **計數斷言 12→14／254→261／prompts 3→4**：test_templates、test_tools_availability、tests/unit/test_platform_prompts.py（:23 names set 斷言）、README、skills/bawan.md 索引——凡斷言計數處皆會因新增而爆；每 task 同步更新自己域的計數。
 3. **reporting stats 鍵適配**：rtk stats 鍵（annual_return／sharpe_ratio／total_trades…）≠ bawan 欄位名（annualized_return／sharpe／num_trades…）；profit_factor None→NaN；equity_curve／drawdown_series dict[str,float]→pd.Series；以兩種 shape 的 structural stub 測試。
 4. **ledger dedup 簽名確定性**：`sha256("hypothesis|strategy|symbol|start|end|sorted(params JSON)")`——params dict 順序必須 sorted 序列化；重複 create 回 `{"duplicate": true, "existing_id": ...}` 且**不插入新列**；測試以相同 params create 兩次。
 5. **export_signals warmup NaN→0.0**：factor 工具消費 `{"ticker", "date": "YYYY-MM-DD", "value": float}`——NaN 滲進 records 會破壞 IC 計算；warmup 列必須是 0.0 float；測試涵蓋 warmup 窗。
@@ -154,7 +154,7 @@
 
 **Files:**
 - Create: `skills/bawan-research-loop.md`（格式沿 `skills/bawan-stock-analysis.md`）、`/home/sensei/works/stock/../../../docs/design/2026-12-22-bawan-rtk-integration-ledger.md`（執行記錄）
-- Modify: `README.md`（工具數 254→261、prompts 3→4、依賴表＋jinja2 [backtesting]）、`skills/bawan-mcp.md`（＋7 工具條目：market_data_list_symbols、backtesting_generate_report、backtesting_export_signals、research_loop×4；分類索引計數同步：market_data ＋1、backtesting ＋2、research_loop 新段 ＋4）、`FEATURE-MAP.md`（**條件式**：有工具計數／清單段落才同步——設計 §8⑥）
+- Modify: `README.md`（工具數 254→261、prompts 3→4、依賴表＋jinja2 [backtesting]）、`skills/bawan.md`（＋7 工具條目：market_data_list_symbols、backtesting_generate_report、backtesting_export_signals、research_loop×4；分類索引計數同步：market_data ＋1、backtesting ＋2、research_loop 新段 ＋4）、`FEATURE-MAP.md`（**條件式**：有工具計數／清單段落才同步——設計 §8⑥）
 - Test: 計數一致性驗證（實際 count vs 檔案數字）
 
 - [x] **Step 1: 計數核對**——以 registry 實際列舉全部註冊工具名並計數（`uv run python -c` 走 discover＋registrar；或既有 count 測試）→ 預期 **261**；prompts 計數 → 預期 **4**。若與檔案數字不符先修正檔案再續。
@@ -170,4 +170,4 @@
 
 - **A**：四項行為各有測試；全量 pytest green；import-linter green；README／skills 計數一致；base install 下 tools.py 可 collect、register 零工具＋warning（既有契約不破壞）。
 - **B**：ledger CRUD＋dedup 測試；export_signals records 與 factor 工具消費格式等價；discover_tool_modules() 含 bawan.research_loop 且 source_tags() 不 raise；contracts green。
-- **檔案**：設計／plan／ledger 落 `stock/bawan/`；程式碼／測試／skills 落 `stock/bawan-mcp/`。
+- **檔案**：設計／plan／ledger 落 `stock/bawan/`；程式碼／測試／skills 落 `stock/bawan/`。

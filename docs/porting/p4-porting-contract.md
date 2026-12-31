@@ -40,7 +40,7 @@ providers-base / service (by=orchestrator).
 
 ## §1 Import adaptations
 
-### Research (`maverick-mcp/maverick/research/**` → `bawan-mcp/bawan/research/**`)
+### Research (`maverick-mcp/maverick/research/**` → `bawan/bawan/research/**`)
 
 | reference import / string | bawan form | applies to |
 |---|---|---|
@@ -52,7 +52,7 @@ providers-base / service (by=orchestrator).
 | discovery contract: package must expose `register_tools(mcp, client)` (registry.py:207 fails fast otherwise); maverick exposes `tools.register(mcp)` | ADD shim `def register_tools(mcp, client=None): tools.register(mcp)` (client unused) — the ONLY new code in the ported package (impl-map R3) | `__init__.py` |
 | DI: maverick `server/assembly.py:88-92` does `research_tools.configure(ResearchService())` at assembly time; bawan `build_server()` has no per-domain DI step | configure block moves INTO the package's `register_tools`, mirroring assembly's no-arg `ResearchService()` — lands only when service.py unblocks (§7) | `__init__.py` (later) |
 
-### Evals (`maverick-mcp/evals/**` → `bawan-mcp/bawan/evals/**`)
+### Evals (`maverick-mcp/evals/**` → `bawan/bawan/evals/**`)
 
 | reference import / string | bawan form | applies to |
 |---|---|---|
@@ -176,8 +176,8 @@ Assets: `cases.json`, `cases_batch2.json`, `cases_batch3.json`, `cases_correctne
 
 ## §5 Test policy
 
-- Placement: `bawan-mcp/tests/research/` ← `maverick-mcp/tests/research/` (16 test files +
-  `_fakes.py` + `conftest.py`); `bawan-mcp/tests/evals/` ← `maverick-mcp/tests/evals/`
+- Placement: `bawan/tests/research/` ← `maverick-mcp/tests/research/` (16 test files +
+  `_fakes.py` + `conftest.py`); `bawan/tests/evals/` ← `maverick-mcp/tests/evals/`
   (7 test files). Per-domain test dirs follow the `tests/{backtest,portfolio,screening}/`
   precedent. Imports → `bawan.*` only.
 - ALL tests stay offline (fakes, `httpx.MockTransport`, deterministic fake chat models,

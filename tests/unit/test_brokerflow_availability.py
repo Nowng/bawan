@@ -82,7 +82,7 @@ def test_extra_absent_registers_zero_tools_warns_once_and_never_raises(monkeypat
     message = warnings[0].getMessage()
     assert "brokerflow tools not registered" in message
     assert "brokerflow extra missing" in message
-    assert "pip install 'bawan-mcp[brokerflow]'" in message
+    assert "pip install 'bawan[brokerflow]'" in message
 
 
 def test_extra_present_wires_service_then_registers_two_tools(monkeypatch) -> None:

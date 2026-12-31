@@ -48,7 +48,7 @@ efficient_frontier/risk_models，digest 慣例照舊）。使用者 confirm gate
 - 契約測試更新：tests/macro/test_tools_registration.py 241→243（§2B+§2C 合計）；
   tests/portfolio/test_tools.py `_EXPECTED_TOOL_NAMES` +1（21→22）。
 - 檔案收尾（含 §2C 延後部分）：README 243 計數＋工具表（portfolio 21→22、technical 8→9）；
-  skills/bawan-mcp.md 七處（:3/:141 計數、索引 10=15/11=22、章節頭、technical_resample＋
+  skills/bawan.md 七處（:3/:141 計數、索引 10=15/11=22、章節頭、technical_resample＋
   portfolio_optimize 條目）；skills/bawan-stock-analysis.md Step 2 resample 段＋組合層延伸段。
 - Gates（收尾全量）：**3170 passed / 221 deselected / 1 xfailed**（213s）；
   lint-imports **11 kept / 0 broken**；ruff check 新檔 6 支全 clean（24 errors 全屬既有基線 21 檔，
@@ -79,7 +79,7 @@ efficient_frontier/risk_models，digest 慣例照舊）。使用者 confirm gate
 ## 收尾（integrator）
 
 - [x] README 工具數 241→243；portfolio 21→22；technical 8→9（backtest 12 不變）
-- [x] skills/bawan-mcp.md 兩新條目＋索引/章節頭/計數七處
+- [x] skills/bawan.md 兩新條目＋索引/章節頭/計數七處
 - [x] skills/bawan-stock-analysis.md Step 2 resample＋組合層延伸段
 - [x] ../bawan/FEATURE-MAP.md N 節（Phase 2 三段）
 - [x] 全量 gates：suite 3170 passed＋lint-imports 11 kept＋ruff changed 全綠＋verify_citations 276/276

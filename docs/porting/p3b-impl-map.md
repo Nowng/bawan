@@ -1,7 +1,7 @@
 # P3b portfolio implementation map
 
 Port of `maverick-mcp/maverick/portfolio/` (15 files, 4195L) + `tests/portfolio/`
-(16 files, 7422L) into `bawan-mcp`, plus the platform prerequisites portfolio hard-depends
+(16 files, 7422L) into `bawan`, plus the platform prerequisites portfolio hard-depends
 on. Server tool target: 122 → ~135 (portfolio registers 13 tools + 1 resource
 `portfolio://my-holdings`). Spec store nodes: `bawan.p3.portfolio-*` (see contract §6).
 

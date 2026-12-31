@@ -2,7 +2,7 @@
 
 ## Setup
 - Executor: INLINE (executing-plans skill). User chose inline ("2" ×4; m01189, m02491/m02493/m02499).
-- Ruling: No git worktree / feature branch — `bawan-mcp/` is a brand-new local repo created by Task 1 (`git init`), no remote, no shared trunk to isolate from; working on the new repo's default branch. Cost if wrong: none for a local scaffold repo (reversible by deleting the dir).
+- Ruling: No git worktree / feature branch — `bawan/` is a brand-new local repo created by Task 1 (`git init`), no remote, no shared trunk to isolate from; working on the new repo's default branch. Cost if wrong: none for a local scaffold repo (reversible by deleting the dir).
 - Ruling: Skill workspace scripts (sdd-workspace/task-start/task-done/review-package) need an existing git repo with ≥1 commit → unusable until after Task 1. Adaptation: THIS manual ledger is the record; each task's brief is read from the plan file (never memory); TDD per task; commit per task; long pytest output redirected to a file, tail read. After Task 1, git history tracks BASE/HEAD for the final review. Cost if wrong: brief re-reads add tokens; mitigated by reading each task section before executing.
 - Spec authority: bawan spec store (223 confirmed nodes) + design doc `../../../docs/design/2026-12-12-bawan-implementation-design.md`. Plan argues from these; conflicts resolve against the spec.
 

@@ -1,4 +1,4 @@
-# Citation Re-anchor Backlog — bawan-mcp
+# Citation Re-anchor Backlog — bawan
 
 > Generated: 2026-12-30 · Source: superwagui `checkDrift`（clean facts，`.venv` 已排除）
 > Scope: 791 specs / 1335 條 source citations → **1233 clean（92.4%）· 102 drifted（7.6%）**

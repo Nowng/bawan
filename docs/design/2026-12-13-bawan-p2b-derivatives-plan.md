@@ -6,11 +6,11 @@
 > **Spec authority:** wagui store — 17 nodes `bawan.derivatives.*` (list + src paths/ranges: `bawan/p2-node-map.md:205-256`)
 > **Implementation map:** `bawan/p2b-impl-map.md` (exact reference signatures, line ranges, imports, target-side facts)
 > **Oracle / ground truth:** reference tree `../TWSEMCPServer/` @ 3e5788a (read-only; never edit)
-> **Builds on:** bawan-mcp HEAD `3963768` — P2a complete (market_data 7 groups + otc/history/company-custom; platform infra; gate **704 passed**)
+> **Builds on:** bawan HEAD `3963768` — P2a complete (market_data 7 groups + otc/history/company-custom; platform infra; gate **704 passed**)
 
 ## Goal
 
-Port the 17 confirmed `bawan.derivatives.*` spec nodes (TAIFEX domain) from `TWSEMCPServer/` into `bawan-mcp` as a faithful port: `bawan/sources/taifex/` (client helpers + 6 source modules) and `bawan/derivatives/taifex/` (10 tool modules), with unit + contract tests, registry auto-discovery wiring, and a green full gate at every commit.
+Port the 17 confirmed `bawan.derivatives.*` spec nodes (TAIFEX domain) from `TWSEMCPServer/` into `bawan` as a faithful port: `bawan/sources/taifex/` (client helpers + 6 source modules) and `bawan/derivatives/taifex/` (10 tool modules), with unit + contract tests, registry auto-discovery wiring, and a green full gate at every commit.
 
 ## Architecture
 
@@ -34,7 +34,7 @@ Registry needs **no edit**: `bawan/platform/registry.py:56` already carries `"ba
 
 1. **Fidelity-first:** tool/source bodies are ported verbatim; ONLY import lines change (mapping table in contract). Fidelity check per module: `diff <(grep -v '^from ' ref) <(grep -v '^import ' ref | grep -v '^\s*$') <(grep -v '^from ' ported) ...` → empty (protocol verified in P2a).
 2. **Never stub a missing symbol** — if a reference symbol has no bawan counterpart, STOP and report; do not invent.
-3. **Gate green at every COMMIT** (`.venv/bin/python -m pytest` in bawan-mcp; baseline 704). Workers run only their own tests and never commit.
+3. **Gate green at every COMMIT** (`.venv/bin/python -m pytest` in bawan; baseline 704). Workers run only their own tests and never commit.
 4. `block_network` autouse fixture (tests/conftest.py:16) stays armed; all HTTP in tests goes through `scripted_server` (tests/helpers.py:9) on 127.0.0.1.
 5. Workers never touch: `bawan/derivatives/__init__.py`, `bawan/derivatives/taifex/__init__.py`, `tests/helpers.py`, other clusters' files, `bawan/market_data/**`, ledger, reference tree.
 6. Reference tree is read-only ground truth.
@@ -52,7 +52,7 @@ Registry needs **no edit**: `bawan/platform/registry.py:56` already carries `"ba
 ## File structure
 
 ```
-bawan-mcp/
+bawan/
 ├── bawan/
 │   ├── sources/taifex/            # NEW (foundation, A1/A2 — orchestrator)
 │   │   ├── __init__.py
@@ -127,7 +127,7 @@ A1 (helpers + download + scripted_server do_POST)   [orchestrator, inline]
 
 ## Gate
 
-- Per commit: `.venv/bin/python -m pytest` (full suite) from `bawan-mcp/` — must be all-green (baseline 704; +A1/A2 unit tests; +B1/B2 contract tests; target ≈ 704 + ~50).
+- Per commit: `.venv/bin/python -m pytest` (full suite) from `bawan/` — must be all-green (baseline 704; +A1/A2 unit tests; +B1/B2 contract tests; target ≈ 704 + ~50).
 - Discovery check (task C): `discover_tool_modules()` finds `bawan.derivatives`; `register_tools` chain imports all 10 modules without error (run via a scratch registration script or `test_server_skeleton.py`-style smoke).
 - Fidelity: per-module import-only diff empty (contract §Fidelity).
 - Ledger: append P2b rows (task → node → commit) to `../../../docs/design/2026-12-12-bawan-p2-ledger.md`.

@@ -2,7 +2,7 @@
 membership, for screening and peer comparison.
 
 Faithful port of ``TWSEMCPServer/services/market_snapshot.py`` (P2a C1). Import paths are adapted
-to the bawan-mcp layout (``platform``/``sources`` packages reached via ``...`` relative imports);
+to the bawan layout (``platform``/``sources`` packages reached via ``...`` relative imports);
 the logic, signatures and return shapes are unchanged.
 
 Sources (latest trading day, each one request, cached):

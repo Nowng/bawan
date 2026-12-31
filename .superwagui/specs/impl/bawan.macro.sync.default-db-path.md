@@ -11,7 +11,7 @@ sources:
   - path: bawan/macro/sync.py
     startLine: 44
     endLine: 53
-    digest: sha256:f3b1273f86d65d879137590d2ca1fe4a48125ad3d47559b96a6378498e290f15
+    digest: sha256:0aee55a49626c071ed2215cc192e9ec96dfce601a5e37b052596368c767f3610
     certainty: static
 edges: []
 review:
@@ -25,4 +25,4 @@ review:
       2026-12-23)
 ---
 
-Resolves the macro cache database location: the BAWAN_MACRO_DB environment variable when set, otherwise macro.db under the bawan-mcp root (twei deviation D2 replaces twei's hardcoded repo-root twei.db).
+Resolves the macro cache database location: the BAWAN_MACRO_DB environment variable when set, otherwise macro.db under the bawan root (twei deviation D2 replaces twei's hardcoded repo-root twei.db).

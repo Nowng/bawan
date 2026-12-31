@@ -2,7 +2,7 @@
 
 日期:2026-12-23
 狀態:待使用者批准
-範圍:bawan-mcp `bawan/portfolio/` 域;Phase 2(#3 Historical VaR、#4 beta-weighted delta)不在本期,#2 RiskConfig 已排除(PortfolioSettings 已覆蓋)。
+範圍:bawan `bawan/portfolio/` 域;Phase 2(#3 Historical VaR、#4 beta-weighted delta)不在本期,#2 RiskConfig 已排除(PortfolioSettings 已覆蓋)。
 
 ## 意圖與為什麼
 

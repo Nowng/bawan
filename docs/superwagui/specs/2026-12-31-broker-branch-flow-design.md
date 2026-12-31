@@ -112,7 +112,7 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
   - 歸屬日規則：今日為交易日且 now ≥ cutoff（default **16:00** Asia/Taipei——官方產製窗口 15:00–16:00 的保守端，C10；可配置；builder 定配置方式）→ 今日；否則 → 今日之前最近交易日。fetched_at 記錄實際時間供核對。NO_DATA 不快取（見 6.1 禮貌註）。
   - `ranking(stock_id, trade_date?, top_n, sort_by)` 與 `summary(stock_id, days, top_n)` 彙總邏輯（見 6.3）。
 - `tools.py`：`register_tools(registrar)`（service 已 configure）；兩工具均 `@handle_api_errors()`。
-- `__init__.py`：`register_tools(registrar, client=None)`——**availability check**：`try: import ddddocr except ImportError: logger.warning("brokerflow tools not registered: brokerflow extra missing (pip install 'bawan-mcp[brokerflow]')"); return`（沿襲 scheduler contract，never raise at registration）；否則 lazy wiring 后委派 `.tools.register_tools`。
+- `__init__.py`：`register_tools(registrar, client=None)`——**availability check**：`try: import ddddocr except ImportError: logger.warning("brokerflow tools not registered: brokerflow extra missing (pip install 'bawan[brokerflow]')"); return`（沿襲 scheduler contract，never raise at registration）；否則 lazy wiring 后委派 `.tools.register_tools`。
 
 ### 6.3 工具契約
 

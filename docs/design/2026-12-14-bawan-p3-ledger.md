@@ -1,6 +1,6 @@
 # SDD ledger — Phase P3a (backtest / 回測)
 
-Plan docs (authoritative, in bawan-mcp repo): `bawan/p3a-impl-map.md` (R1–R10 + wave table) and
+Plan docs (authoritative, in bawan repo): `bawan/p3a-impl-map.md` (R1–R10 + wave table) and
 `bawan/p3a-porting-contract.md` (§1 import adaptations, §2 header rule, §3 numba cast boundary,
 §4 wiring, §5 test policy + ruff ruling, §6 spec trace). Spec authority: bawan spec store,
 `bawan.p3.*` nodes. Fidelity rule: non-import diff vs reference EMPTY except §1 adaptations;

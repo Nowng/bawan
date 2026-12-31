@@ -21,7 +21,7 @@ sources:
   - path: docs/design/p2e-options-dataprobe.md
     startLine: 1
     endLine: 59
-    digest: sha256:001d687432758c6bfcf3a5f4d0eac5c903e1baf09a1a5d30eb71f47b0ae3690c
+    digest: sha256:6c499f54218cf0ed0b8f56bd020c500731ff5190b684505bc49221f718cb58ee
     certainty: static
 edges: []
 review:

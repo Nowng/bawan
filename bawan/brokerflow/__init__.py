@@ -43,7 +43,7 @@ def register_tools(registrar: ToolRegistrar, client: BsrClient | None = None) ->
     if not brokerflow_extra_available():
         logger.warning(
             "brokerflow tools not registered: brokerflow extra missing "
-            "(pip install 'bawan-mcp[brokerflow]')"
+            "(pip install 'bawan[brokerflow]')"
         )
         return
     from bawan.platform.config import get_platform_settings

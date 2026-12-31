@@ -16,7 +16,7 @@ sources:
   - path: docs/design/2026-12-18-bawan-ta-algo-capability-gap.md
     startLine: 1
     endLine: 132
-    digest: sha256:b878a4b0d86b3b5b6034759dd20d900bdcda1e4aa96ac1edcff1bca03f66a44b
+    digest: sha256:679b70048e5723bf64cd3c519c521ce5c957c1ad355992604bb68a4bb3501b74
     certainty: static
 edges: []
 review:

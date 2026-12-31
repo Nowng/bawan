@@ -111,7 +111,7 @@
 2. **2c**（spec 已 confirmed）→ TDD 實作 → commit `feat(technical): technical_resample 多時間框架聚合`。
 3. **2b 逆向 spec** → verify_citations 全綠 → **使用者 confirm gate** → 透過後實作 → commit `feat(portfolio): portfolio_optimize PyPortfolioOpt 最佳化`（連 pyproject/uv.lock）。
 4. 每步 gates：全量 suite（PATH=$PWD/.venv/bin:$PATH）＋`lint-imports`＋ruff check/format（changed files）全綠才 commit；2b 完成後 `verify_citations` 全量＋live probe（新工具回應）。
-5. **收尾固定動作**：README 工具計數 241→243（+portfolio_optimize +technical_resample）＋工具表；skills/bawan-mcp.md 新條目＋計數；skills/bawan-stock-analysis.md 組合最佳化/resample 段；`bawan/FEATURE-MAP.md` 補記；prompts.py 不改（無 exhaustive 清單，Phase 1 先例）；registry SOURCE_TAGS 已含 bawan.portfolio/bawan.technical→不改；ledger 新檔 `../../../docs/design/2026-12-18-bawan-phase2-ledger.md`；zh-TW conventional commits。
+5. **收尾固定動作**：README 工具計數 241→243（+portfolio_optimize +technical_resample）＋工具表；skills/bawan.md 新條目＋計數；skills/bawan-stock-analysis.md 組合最佳化/resample 段；`bawan/FEATURE-MAP.md` 補記；prompts.py 不改（無 exhaustive 清單，Phase 1 先例）；registry SOURCE_TAGS 已含 bawan.portfolio/bawan.technical→不改；ledger 新檔 `../../../docs/design/2026-12-18-bawan-phase2-ledger.md`；zh-TW conventional commits。
 6. 工具數影響面：grep tests/ 各 domain TOOLS set 斷言（tests/contract/test_market_simple.py:84 等）逐一更新。
 
 ## 風險（照 roadmap §6 對應）

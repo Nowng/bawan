@@ -7,7 +7,7 @@ conflict.
 Reference roots: `/mnt/md0/raid0_home/sensei/works/stock/maverick-mcp` (maverick side, 5 nodes) and
 `/mnt/md0/raid0_home/sensei/works/stock/TWSEMCPServer` (TWSE side, 2 nodes).
 Target root: `/mnt/md0/raid0_home/sensei/works/stock/bawan-mcp`.
-Gate baseline: `cd bawan-mcp && uv run pytest tests/unit tests/contract` → **1141 passed, 0 failed**
+Gate baseline: `cd bawan && uv run pytest tests/unit tests/contract` → **1141 passed, 0 failed**
 (P2c close, commit 3960a89 + Task C 45e0135).
 
 **Fidelity rule: the non-import diff of each ported module vs its reference file is EMPTY except the
@@ -64,17 +64,17 @@ Each ported module starts with a phase-note blockquote (only addition allowed to
 
 | Reference | Target | Task |
 |---|---|---|
-| `maverick-mcp/maverick/platform/config.py` (helpers only, R4) | `bawan-mcp/bawan/platform/config.py` (new) | A |
-| `maverick-mcp/maverick/technical/types.py` (74L) | `bawan-mcp/bawan/technical/types.py` | A |
-| `maverick-mcp/maverick/technical/config.py` (54L) | `bawan-mcp/bawan/technical/config.py` | A |
-| `TWSEMCPServer/utils/indicators.py` (101L) | `bawan-mcp/bawan/technical/indicators.py` | A |
-| `maverick-mcp/maverick/technical/indicators.py` (198L) | `bawan-mcp/bawan/technical/frame_indicators.py` (R2) | A |
-| `maverick-mcp/maverick/technical/analysis.py` (454L) | `bawan-mcp/bawan/technical/analysis.py` | B |
-| `maverick-mcp/maverick/technical/service.py` (364L) | `bawan-mcp/bawan/technical/service.py` | B |
-| — (new glue, R5) | `bawan-mcp/bawan/technical/price_adapter.py` | B |
-| `TWSEMCPServer/tools/analytics/price_tools.py` (252L, scoped 110-251) | `bawan-mcp/bawan/technical/price_tools.py` | C |
-| `maverick-mcp/maverick/technical/tools.py` (125L) | `bawan-mcp/bawan/technical/ta_tools.py` (R2) | C |
-| — (new glue) | `bawan-mcp/bawan/technical/__init__.py` (staged A → final C, R9) | A/C |
+| `maverick-mcp/maverick/platform/config.py` (helpers only, R4) | `bawan/bawan/platform/config.py` (new) | A |
+| `maverick-mcp/maverick/technical/types.py` (74L) | `bawan/bawan/technical/types.py` | A |
+| `maverick-mcp/maverick/technical/config.py` (54L) | `bawan/bawan/technical/config.py` | A |
+| `TWSEMCPServer/utils/indicators.py` (101L) | `bawan/bawan/technical/indicators.py` | A |
+| `maverick-mcp/maverick/technical/indicators.py` (198L) | `bawan/bawan/technical/frame_indicators.py` (R2) | A |
+| `maverick-mcp/maverick/technical/analysis.py` (454L) | `bawan/bawan/technical/analysis.py` | B |
+| `maverick-mcp/maverick/technical/service.py` (364L) | `bawan/bawan/technical/service.py` | B |
+| — (new glue, R5) | `bawan/bawan/technical/price_adapter.py` | B |
+| `TWSEMCPServer/tools/analytics/price_tools.py` (252L, scoped 110-251) | `bawan/bawan/technical/price_tools.py` | C |
+| `maverick-mcp/maverick/technical/tools.py` (125L) | `bawan/bawan/technical/ta_tools.py` (R2) | C |
+| — (new glue) | `bawan/bawan/technical/__init__.py` (staged A → final C, R9) | A/C |
 
 ## 3. New glue — `price_adapter.py` (R5, spec-free by design; no node cites it)
 
@@ -133,7 +133,7 @@ wiring, grep tests for pinned tool counts (P2c probe: 104; P2d target: **110** =
 ## 5. Test adaptation policy (R8)
 
 Golden fixtures: copy `maverick-mcp/tests/technical/fixtures/indicator_goldens.json` →
-`bawan-mcp/tests/fixtures/indicator_goldens.json` (bawan-mcp has no `tests/fixtures/` yet — create).
+`bawan/tests/fixtures/indicator_goldens.json` (bawan has no `tests/fixtures/` yet — create).
 Resolve from tests: `Path(__file__).resolve().parent.parent / "fixtures" / "indicator_goldens.json"`
 (pattern: reference `tests/technical/test_indicators.py:29`). Golden shape: frames `random_walk` +
 `constant`, each `{input, tail: 200, expected: {sma_10, sma_50, ema_21, rsi_14, atr_14,
@@ -196,8 +196,8 @@ models are those nodes' behavior carriers); `price_adapter.py` and the wiring ar
    files in context unwritten.
 3. **Emit output continuously** — the 5-min no-output watchdog SIGTERMs silent runs even after the
    on-disk work is done. Print progress between steps.
-4. Gate commands (exact): quick `cd bawan-mcp && uv run pytest tests/unit tests/contract -k
-technical -q`; full `cd bawan-mcp && uv run pytest tests/unit tests/contract -q`. Full gate must
+4. Gate commands (exact): quick `cd bawan && uv run pytest tests/unit tests/contract -k
+technical -q`; full `cd bawan && uv run pytest tests/unit tests/contract -q`. Full gate must
 stay green (≥1141 baseline, 0 failed) before the task commit.
 5. Task A first run includes `pandas` in `pyproject.toml` + `uv sync`; record
    `uv run python -c "import pandas, numpy; print(pandas.__version__, numpy.__version__)"` in the

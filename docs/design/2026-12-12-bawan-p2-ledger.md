@@ -4,7 +4,7 @@
 - Executor: INLINE (executing-plans skill), consistent with P1. User said (m03168): "Go P2".
 - Phase structure (design doc §6, lines 83-93): P2a=marketdata(66), P2b=derivatives(17), P2c=chips(26), P2d=technical(7). Each sub-phase = one green-or-blocked checkpoint. Actual task decomposition per sub-phase via writing-plans.
 - Spec authority: bawan spec store (`.wagui/stores/bawan`, 223 confirmed) + design doc `../../../docs/design/2026-12-12-bawan-implementation-design.md`. Conflicts resolve against the spec.
-- Reference code (READ-ONLY): `TWSEMCPServer/` (priority), `maverick-mcp/`. P1 platform (`bawan-mcp/bawan/platform/`) already provides factory/registry/TWSEAPIClient/errors/circuit_breaker/deadline/http/decorators/params/validation — P2 builds on these.
+- Reference code (READ-ONLY): `TWSEMCPServer/` (priority), `maverick-mcp/`. P1 platform (`bawan/bawan/platform/`) already provides factory/registry/TWSEAPIClient/errors/circuit_breaker/deadline/http/decorators/params/validation — P2 builds on these.
 - Node map (grounding artifact): `bawan/p2-node-map.md` — id + title + ears + reference sources per node.
 
 ## Inventory (116 confirmed nodes, all type=requirement, status=confirmed, under specs/requirements/)
@@ -15,10 +15,10 @@
 
 ## P2a Architecture Grounding (design doc §5.2/5.3/6/7 + repo structure, verified 2026-12-12)
 - Target layout (design doc §5.2, mirrors maverick): `bawan/market_data/` = the tools (OHLCV, realtime quote, indices, fundamentals, macro, ETF, calendar); `bawan/sources/` = TW data-source adapter layer (abstract interfaces, tests inject canned).
-- **Current P1 structure (verified via find/git)**: bawan-mcp has ONLY `bawan/platform/` — no domain packages, NO `sources/`. P2a must CREATE `bawan/sources/` + `bawan/market_data/`. `__init__.py` files are docstring-only (no re-exports). Registry `_INFRASTRUCTURE_PACKAGES={platform,sources,server,prompts,evals,_meta}` excludes `sources/` from tool discovery (adapter code, not tools); `SOURCE_TAGS` has `bawan.market_data={twse,tpex}`.
+- **Current P1 structure (verified via find/git)**: bawan has ONLY `bawan/platform/` — no domain packages, NO `sources/`. P2a must CREATE `bawan/sources/` + `bawan/market_data/`. `__init__.py` files are docstring-only (no re-exports). Registry `_INFRASTRUCTURE_PACKAGES={platform,sources,server,prompts,evals,_meta}` excludes `sources/` from tool discovery (adapter code, not tools); `SOURCE_TAGS` has `bawan.market_data={twse,tpex}`.
 - **Test strategy (design doc §5.3)**: unit = domain logic with synthetic/canned data (NO live API); contract = tool registration/schema/input-validation/output-shape with canned payloads; **data-source-layer abstraction**: `sources/` behind interfaces → tests inject canned responses; live adapters (TWSE/TWSE-official/FinMind/Anue/CMoney) are integration-only, **NOT in the per-phase gate** (matches the block_network autouse fixture).
 - **Builder discretion (design doc §6)**: finer id splits, internal module structure, fixture details, exact dep versions are builder's call. Reference code is a guide; actual signatures/algorithms follow spec nodes + reference code; on conflict **spec wins** + write back to store `under_review`.
-- **Process-artifact convention (verified)**: `stock/` is NOT a git repo; `bawan-mcp/` is its own repo. Code + tests + gate evidence → committed in bawan-mcp per task. Process artifacts (ledger/plan/verification-report/node-map) → `stock/bawan/` (not git-committed, consistent with P1).
+- **Process-artifact convention (verified)**: `stock/` is NOT a git repo; `bawan/` is its own repo. Code + tests + gate evidence → committed in bawan per task. Process artifacts (ledger/plan/verification-report/node-map) → `stock/bawan/` (not git-committed, consistent with P1).
 - **Correction**: an earlier reconstruction claimed grounding artifacts were committed as `d9c0e67` and the ledger grounding was appended — BOTH false (verified: no such commit, HEAD=cb91d11, git clean, ledger grounding absent until this edit). Trust verified disk state only.
 
 ## Gate (per sub-phase, green-or-blocked)

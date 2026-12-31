@@ -35,7 +35,7 @@ Gate after every wave: `uv run pytest tests/ -q` green, `uv run lint-imports` gr
    - **Skip** `_clean_env`/`_env_int`/`_env_float` definitions — already present verbatim in bawan (identical to maverick).
    - Add only the module-level imports the appended block needs (`os`, `functools.lru_cache` or whatever the reference uses — match the reference header, minus duplicate helpers).
    - **Deviation D1 (record in ledger):** `_resolve_database_url` default SQLite filename `maverick.db` → `bawan.db`.
-4. `bawan-mcp/pyproject.toml` dependencies += `sqlalchemy[asyncio]>=2.0.50`, `aiosqlite>=0.22.1`.
+4. `bawan/pyproject.toml` dependencies += `sqlalchemy[asyncio]>=2.0.50`, `aiosqlite>=0.22.1`.
    - **Deviation D2 (record in ledger; amended per orchestrator ruling R2):** `psycopg2-binary` is DEV-ONLY (dev extra) so the verbatim postgres-dialect tests in `tests/unit/test_db.py` pass; runtime deps stay driver-free — postgres drivers load by URL scheme when configured; `asyncpg` absent (R2).
 5. Tests → `tests/unit/`:
    - `maverick-mcp/tests/platform/test_db.py` → `tests/unit/test_db.py`
@@ -90,7 +90,7 @@ Deferred from Task A (ruling R1): `maverick-mcp/tests/platform/test_db_memory.py
 | `maverick/portfolio/tools_journal.py` (206L) | `bawan/portfolio/tools_journal.py` | Same R7 pattern. |
 | `maverick/portfolio/__init__.py` (45L) | `bawan/portfolio/__init__.py` | R5: eager re-export surface renames only; **append** `register_tools` per §4. |
 | `bawan/platform/registry.py` | (edit) | R4: add `resource()` passthrough to `ToolRegistrar`. Minimal diff. |
-| `bawan-mcp/pyproject.toml` | (edit) | R6: append the two contracts verbatim per §4. |
+| `bawan/pyproject.toml` | (edit) | R6: append the two contracts verbatim per §4. |
 
 Tests → `tests/portfolio/`: `test_tools.py` (register via `ToolRegistrar(FastMCP("test"))`; Client/`list_tools` plumbing as in P3a `tests/backtest/test_tools.py`), `test_layers.py` (generic layer-contract walker — port verbatim if path-agnostic).
 

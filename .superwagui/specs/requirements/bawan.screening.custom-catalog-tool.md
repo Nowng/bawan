@@ -16,7 +16,7 @@ sources:
   - path: docs/superwagui/plans/2026-12-24-p2-roadmap.md
     startLine: 360
     endLine: 397
-    digest: sha256:ba0c50a7708d2af53c64525ec766a53cd6f00d61f539787a4fdf862697e1b407
+    digest: sha256:fb2a9b677f919878220a67e5cbd88e7b7a83d841070be0179890501ea2b97f68
     certainty: static
   - path: docs/design/2026-12-24-p2-roadmap-design.md
     startLine: 102

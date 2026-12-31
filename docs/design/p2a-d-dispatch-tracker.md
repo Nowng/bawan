@@ -20,7 +20,7 @@ Activity logs: `/tmp/acp-delegate/<runId>.activity`. Results: notification carri
 
 ## Integration plan (once all 9 report)
 1. Review each worker report (result file). Note test counts, fidelity diffs, deviations/deferrals, any blockers.
-2. `cd bawan-mcp && git status` — confirm new group dirs (`bawan/market_data/{history,market,otc,mops,etf,macro,trading,realtime}/`) + `tests/contract/test_*.py` + D2's new `company/{basic_info,esg,financials,news}.py` + extended `company/__init__.py`.
+2. `cd bawan && git status` — confirm new group dirs (`bawan/market_data/{history,market,otc,mops,etf,macro,trading,realtime}/`) + `tests/contract/test_*.py` + D2's new `company/{basic_info,esg,financials,news}.py` + extended `company/__init__.py`.
 3. Wire `bawan/market_data/__init__.py` `register_tools`: add `from . import <group>; <group>.register_tools(registrar, client)` for history, market, otc, mops, etf, macro, trading, realtime (company already wired from D1). Keep C1 services intact.
 4. Full gate: `uv run pytest tests/unit tests/contract -q`. Baseline was 367 (post-D1). Expect 367 + new group tests. If fail → diagnose per-group, fix or finish inline.
 5. Verify no deferred tools were ported (history/institutional*, otc/institutional_summary, exright twtb4u, company SIMPLE bundles).
@@ -30,7 +30,7 @@ Activity logs: `/tmp/acp-delegate/<runId>.activity`. Results: notification carri
 9. Report P2a completion to user (or blocked-stop if unresolved).
 
 ## Baseline facts
-- Repo root `/mnt/md0/raid0_home/sensei/works/stock`; bawan-mcp/ is own git; HEAD after D1 = 5003c2f.
+- Repo root `/mnt/md0/raid0_home/sensei/works/stock`; bawan/ is own git; HEAD after D1 = 5003c2f.
 - Gate after D1 = 367 passed (tests/unit + tests/contract).
 - market_data/__init__.py currently delegates ONLY to company (D1). C1 services (market_snapshot, price_series) live under market_data/services/.
 - Import mapping + fidelity rule: see `bawan/p2a-d-porting-contract.md`.

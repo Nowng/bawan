@@ -1,7 +1,7 @@
-# bawan-mcp vs 主流盤後分析軟體：資料與工具集比對（2026-12-24）
+# bawan vs 主流盤後分析軟體：資料與工具集比對（2026-12-24）
 
 > 基準檔案：`2026-12-24-market-software-landscape.md`（14 個功能維度 A–N）。
-> bawan 側依據：`skills/bawan-mcp.md`（工具介面手冊，宣稱 267 支工具、18 分類）、
+> bawan 側依據：`skills/bawan.md`（工具介面手冊，宣稱 267 支工具、18 分類）、
 > `README.md`（13 個 prompt 範本、6 份 playbook、分類總覽）、原始碼註冊掃描、
 > `tests/macro/test_tools_registration.py:58`（註冊總數斷言 267）。
 > 判定符號：✅ 完整　🟡 部分　❌ 缺口　➖ 設計差異（定位不同，非缺陷）
@@ -10,7 +10,7 @@
 
 ## 1. 總評
 
-**bawan-mcp 的定位與主流盤後軟體根本不同**：它不是「給人的看盤端」，而是
+**bawan 的定位與主流盤後軟體根本不同**：它不是「給人的看盤端」，而是
 「給 LLM/Agent 的資料與研究基礎設施」（MCP server）。因此：
 
 - **資料廣度**：✅ 達到甚至超過主流軟體付費模組的水準（官方來源：TWSE/TPEx/TWSE-MI/MOPS/TAIFEX/CBC/集保等；267 支工具、18 分類）。
@@ -225,7 +225,7 @@
 |---|---|---|---|
 | 1 | **依賴包名錯誤（bug）**：`portfolio-opt` extra 宣告 `pypfopt>=1.6,<2`，但 PyPI 上不存在 `pypfopt`（正確名稱為 `PyPortfolioOpt`） | `pyproject.toml:56`；2026-12-24 驗證 `https://pypi.org/pypi/pypfopt/json` → 404、`PyPortfolioOpt` → 200 | `uv lock`/`uv sync` 解析失敗；乾淨 clone 無法安裝 portfolio-opt extra（`portfolio_optimize` 工具） |
 | 2 | **uv.lock 過期**：lock 的中繼資料早於 `indicators`/`scheduler`/`market_data` extras 新增 | `uv sync --frozen --extra indicators` 報 "Extra `indicators` is not defined"；plain `uv run` 觸發 re-lock 後撞上 #1 | 新環境無法直接啟動 server（需先修 #1 再 re-lock） |
-| 3 | **工具手冊少 1 條目**：宣稱 267 支、實際列 266 個 `###` 條目；`market_data_list_symbols` 已在原始碼註冊、索引表 §2 計數（22）已含它，但本文無條目（§2 標題為 21 支） | `skills/bawan-mcp.md:34`（索引）、:250（§2 標題）、原始碼掃描；`tests/macro/test_tools_registration.py:58` 斷言 267 | 檔案與註冊總數差 1；索引表 §9 計數（20）與實際（21）亦不符 |
+| 3 | **工具手冊少 1 條目**：宣稱 267 支、實際列 266 個 `###` 條目；`market_data_list_symbols` 已在原始碼註冊、索引表 §2 計數（22）已含它，但本文無條目（§2 標題為 21 支） | `skills/bawan.md:34`（索引）、:250（§2 標題）、原始碼掃描；`tests/macro/test_tools_registration.py:58` 斷言 267 | 檔案與註冊總數差 1；索引表 §9 計數（20）與實際（21）亦不符 |
 | 4 | README 探針「應列出 267 tools」目前無法在本環境執行 | 受 #1/#2 阻斷 | 環境問題，非程式碼問題；修 #1 後可驗證 |
 
 > 建議：#1 為一行修正（`pypfopt` → `PyPortfolioOpt`）＋重新 `uv lock`；#3 為補一則 `### market_data_list_symbols` 條目＋修正索引表兩處計數。兩者都不影響功能，但影響可信度與可重現性。
@@ -234,7 +234,7 @@
 
 ## 6. 結論
 
-- **資料面**：bawan-mcp 已覆蓋主流盤後軟體約 85–90% 的「資料查詢」功能，且在基本面、籌碼、期權、總經、公司治理、ESG 六個面向**超越**多數零售軟體；唯一結構性缺口是**分支/分點籌碼與 Tick 級資料**（主流軟體的付費差異化地帶）。
+- **資料面**：bawan 已覆蓋主流盤後軟體約 85–90% 的「資料查詢」功能，且在基本面、籌碼、期權、總經、公司治理、ESG 六個面向**超越**多數零售軟體；唯一結構性缺口是**分支/分點籌碼與 Tick 級資料**（主流軟體的付費差異化地帶）。
 - **工具面**：選股、回測、因子、組合、排程、研究迴圈構成完整的「策略研究工廠」，超過 AmiBroker 以外的所有臺股零售軟體。
 - **體驗面**：圖表、推播、公式編輯器、一鍵日報屬於「盤後分析軟體」的存留價值，bawan 以 MCP 形式把這層交給宿主 LLM——方向正確，但 **P1 的 4 項封裝（日報、期權損益、型態、選股回測橋接）能以極小工量補上「盤後分析體驗」的最後一公里**。
 - **倉庫健康**：2 個環境/依賴問題（pypfopt 包名、stale lock）＋1 個檔案計數差 1，建議儘速修復以維持「267 支工具」的可重現性。

@@ -500,7 +500,7 @@ def register(registrar: "ToolRegistrar") -> None:
     else:
         logger.warning(
             "portfolio_optimize not registered: portfolio-opt extra missing "
-            "(pip install 'bawan-mcp[portfolio-opt]')"
+            "(pip install 'bawan[portfolio-opt]')"
         )
     for fn in _READ_ONLY_TOOLS:
         registrar.tool(name=fn.__name__, annotations=_READ_ONLY_ANNOTATIONS)(fn)

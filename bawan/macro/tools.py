@@ -184,7 +184,7 @@ def register_tools(mcp: FastMCP, client: TWSEAPIClient | None = None) -> None:
     ``client`` is accepted for the domain-registration signature but unused: every
     tool reads the local SQLite cache, never a live API. The DB path is resolved at
     registration (server-build) time via :func:`bawan.macro.sync.default_db_path`
-    (env ``BAWAN_MACRO_DB``, else ``<bawan-mcp root>/macro.db``).
+    (env ``BAWAN_MACRO_DB``, else ``<bawan root>/macro.db``).
     """
     db_path: Path = sync_mod.default_db_path()
 

@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Stand up the `bawan-mcp` greenfield repo and deliver a runnable FastMCP server skeleton — symbol/module conventions, the tool-registration framework, the HTTP-resilience stack, and the platform utilities — so every `bawan.platform.*` spec node is implemented, unit/contract-tested, and traceable.
+**Goal:** Stand up the `bawan` greenfield repo and deliver a runnable FastMCP server skeleton — symbol/module conventions, the tool-registration framework, the HTTP-resilience stack, and the platform utilities — so every `bawan.platform.*` spec node is implemented, unit/contract-tested, and traceable.
 
-**Architecture:** Mirror the `maverick-mcp` package layout under a new top-level `bawan-mcp/` (its own git repo). All P1 code lives in `bawan/platform/` (every P1 spec id is `bawan.platform.*`; the cross-domain `server/` exposure directory is deferred to P2+). Data sources are hidden behind a `sources/` interface so unit/contract tests inject canned payloads and never hit a live API.
+**Architecture:** Mirror the `maverick-mcp` package layout under a new top-level `bawan/` (its own git repo). All P1 code lives in `bawan/platform/` (every P1 spec id is `bawan.platform.*`; the cross-domain `server/` exposure directory is deferred to P2+). Data sources are hidden behind a `sources/` interface so unit/contract tests inject canned payloads and never hit a live API.
 
 **Tech Stack:** Python 3.12+, FastMCP (`fastmcp==4.1.3`, the priority-reference TWSEMCPServer pin), `mcp>=2.3.0` (`mcp.types.ToolAnnotations`), `requests` (the sync HTTP stack), `starlette>=1.9.0` (`/health` route types), `python-dotenv` (`.env`), `pydantic` (arg validation); dev `pytest`, `ruff==0.17.1`; `uv` for env/deps. **Sync-stack decision:** tools are plain SYNC functions (FastMCP runs them in worker threads — node `bawan.platform.tool-decorators`), so all HTTP is sync `requests`, matching the priority reference TWSEMCPServer. maverick's async `httpx`-based `http-resilience` (node `bawan.platform.http-resilience`) is ported to SYNC signatures (`threading.Lock`, `time.sleep`, `requests.Session`).
 
@@ -12,8 +12,8 @@
 
 ## Global Constraints
 
-- **Repo:** new top-level `bawan-mcp/`, `git init`-ed as its own repo (`stock/` is not a repo). Every task commits (diffable gate evidence).
-- **Layout:** `bawan-mcp/bawan/platform/` for P1 code; `bawan-mcp/tests/{unit,contract}/`; `bawan-mcp/pyproject.toml` (uv). Mirror maverick package layout.
+- **Repo:** new top-level `bawan/`, `git init`-ed as its own repo (`stock/` is not a repo). Every task commits (diffable gate evidence).
+- **Layout:** `bawan/bawan/platform/` for P1 code; `bawan/tests/{unit,contract}/`; `bawan/pyproject.toml` (uv). Mirror maverick package layout.
 - **id namespace:** every node id is `bawan.<domain>.<feature>[.<aspect>]`; `<domain>` ∈ {platform, marketdata, derivatives, chips, technical, screening, backtest, portfolio, research, prompts, evals} (design node `bawan.platform.module-architecture`). P1 = all `platform`.
 - **Design conventions (nodes `bawan.platform.symbol-namespace` + `bawan.platform.module-architecture`):** cross-cutting concerns are design-decision nodes, not per-domain requirements; the module tree mirrors the intended architecture. These constrain structure — they carry no standalone runtime test.
 - **Tests:** unit = domain logic on synthetic/canned data, **no live API**; contract = FastMCP tool registration/schema/input-validation/output-shape on canned payloads. `sources/` behind an interface; live adapters (TWSE official / FinMind / Anue / CMoney) are integration, **out of per-phase gate scope**.
@@ -36,7 +36,7 @@ Failure modes the spec implies that no single node's happy-path test would catch
 
 ## File Structure
 
-All paths relative to `bawan-mcp/`.
+All paths relative to `bawan/`.
 
 **Created (source):**
 - `pyproject.toml` — uv project; deps `fastmcp==4.1.3`, `mcp>=2.3.0`, `requests>=2.32.4`, `starlette>=1.9.0`, `python-dotenv`, `pydantic`; dev `pytest`, `ruff==0.17.1`; pytest config (markers: `offline`; default addopts runs unit-only).
@@ -93,17 +93,17 @@ All paths relative to `bawan-mcp/`.
 ---
 ## Tasks
 
-Each task is TDD: write the failing test → run it (expect FAIL) → implement → run it (expect PASS) → commit. Run every test command from the `bawan-mcp/` directory. All tests run under the Task-1 offline harness (`block_network` autouse fixture blocks any non-localhost `requests` call), so no task may reach a live API.
+Each task is TDD: write the failing test → run it (expect FAIL) → implement → run it (expect PASS) → commit. Run every test command from the `bawan/` directory. All tests run under the Task-1 offline harness (`block_network` autouse fixture blocks any non-localhost `requests` call), so no task may reach a live API.
 
 ### Task 1: Repo scaffold & offline test harness
 
 **Files:**
-- Create: `bawan-mcp/pyproject.toml`
-- Create: `bawan-mcp/.gitignore`
-- Create: `bawan-mcp/bawan/__init__.py`
-- Create: `bawan-mcp/bawan/platform/__init__.py`
-- Create: `bawan-mcp/tests/conftest.py`
-- Test: `bawan-mcp/tests/unit/test_scaffold.py`
+- Create: `bawan/pyproject.toml`
+- Create: `bawan/.gitignore`
+- Create: `bawan/bawan/__init__.py`
+- Create: `bawan/bawan/platform/__init__.py`
+- Create: `bawan/tests/conftest.py`
+- Test: `bawan/tests/unit/test_scaffold.py`
 
 **Interfaces:**
 - Consumes: nothing (first task).
@@ -112,7 +112,7 @@ Each task is TDD: write the failing test → run it (expect FAIL) → implement 
 - [ ] **Step 1: Write the failing test**
 
 ```python
-# bawan-mcp/tests/unit/test_scaffold.py
+# bawan/tests/unit/test_scaffold.py
 import pytest
 
 
@@ -137,7 +137,7 @@ Expected: FAIL — `ModuleNotFoundError: No module named 'bawan'` (package not y
 `pyproject.toml`:
 ```toml
 [project]
-name = "bawan-mcp"
+name = "bawan"
 version = "0.1.0"
 description = "Bawan MCP server — TW financial-data tools"
 requires-python = ">=3.12"
@@ -214,8 +214,8 @@ Expected: 2 passed.
 - [ ] **Step 5: Commit**
 
 ```bash
-cd bawan-mcp && git init
-git add -A && git commit -m "chore: scaffold bawan-mcp repo with offline test harness"
+cd bawan && git init
+git add -A && git commit -m "chore: scaffold bawan repo with offline test harness"
 ```
 
 ---
@@ -227,7 +227,7 @@ git add -A && git commit -m "chore: scaffold bawan-mcp repo with offline test ha
 - Create: `bawan/platform/date_helper.py`
 - Create: `bawan/platform/pagination.py`
 - Create: `bawan/platform/formatters.py`
-- Test: `bawan-mcp/tests/unit/test_errors.py`, `tests/unit/test_date_helper.py`, `tests/unit/test_pagination.py`, `tests/unit/test_formatters.py`
+- Test: `bawan/tests/unit/test_errors.py`, `tests/unit/test_date_helper.py`, `tests/unit/test_pagination.py`, `tests/unit/test_formatters.py`
 
 **Interfaces:**
 - Consumes: Task-1 harness.
@@ -353,7 +353,7 @@ git commit -m "feat(platform): shared errors, date-helper, pagination, formatter
 
 **Files:**
 - Create: `bawan/platform/circuit_breaker.py`
-- Test: `bawan-mcp/tests/unit/test_circuit_breaker.py`
+- Test: `bawan/tests/unit/test_circuit_breaker.py`
 
 **Interfaces:**
 - Consumes: `errors.UpstreamUnavailable` (Task 2).
@@ -431,7 +431,7 @@ git commit -m "feat(platform): sync circuit breaker with block/HTML classificati
 
 **Files:**
 - Create: `bawan/platform/deadline.py`
-- Test: `bawan-mcp/tests/unit/test_deadline.py`
+- Test: `bawan/tests/unit/test_deadline.py`
 
 **Interfaces:**
 - Consumes: `errors.DeadlineExceeded` (Task 2).
@@ -500,7 +500,7 @@ git commit -m "feat(platform): request deadline time-budget with contextvar nest
 
 **Files:**
 - Create: `bawan/platform/http_transport.py`
-- Test: `bawan-mcp/tests/unit/test_http_transport.py`
+- Test: `bawan/tests/unit/test_http_transport.py`
 
 **Interfaces:**
 - Consumes: nothing from earlier platform tasks beyond the harness (uses `requests`/`urllib3`).
@@ -590,7 +590,7 @@ git commit -m "feat(platform): http transport with retry-after cap and site TLS 
 
 **Files:**
 - Create: `bawan/platform/http.py`
-- Test: `bawan-mcp/tests/unit/test_http.py`
+- Test: `bawan/tests/unit/test_http.py`
 
 **Interfaces:**
 - Consumes: `requests` (sync). This is the SYNC port of maverick's async `platform/http.py`.
@@ -666,8 +666,8 @@ git commit -m "feat(platform): sync http resilience (rate limiter + breaker)"
 
 **Files:**
 - Create: `bawan/platform/api_client.py`
-- Create: `bawan-mcp/tests/helpers.py`
-- Test: `bawan-mcp/tests/unit/test_api_client.py`
+- Create: `bawan/tests/helpers.py`
+- Test: `bawan/tests/unit/test_api_client.py`
 
 **Interfaces:**
 - Consumes: `circuit_breaker.CircuitBreaker`/`Failure` (Task 3), `http_transport.new_site_session`/`upstream_retry` (Task 5), `deadline.time_budget`/`request_timeout` (Task 4), `errors` (Task 2).
@@ -678,7 +678,7 @@ git commit -m "feat(platform): sync http resilience (rate limiter + breaker)"
 First add a canned-server helper (localhost is allowed by `block_network`):
 
 ```python
-# bawan-mcp/tests/helpers.py
+# bawan/tests/helpers.py
 import contextlib
 import json
 import threading
@@ -777,7 +777,7 @@ git commit -m "feat(platform): TWSE API client with cache, breaker, and deadline
 - Create: `bawan/platform/structured.py`
 - Create: `bawan/platform/response_limit.py`
 - Create: `bawan/platform/decorators.py`
-- Test: `bawan-mcp/tests/unit/test_structured.py`, `tests/unit/test_response_limit.py`, `tests/unit/test_decorators.py`
+- Test: `bawan/tests/unit/test_structured.py`, `tests/unit/test_response_limit.py`, `tests/unit/test_decorators.py`
 
 **Interfaces:**
 - Consumes: `errors.InvalidArgument` (Task 2), `fastmcp` (`ToolResult`, `ToolError`), `pydantic`.
@@ -882,7 +882,7 @@ git commit -m "feat(platform): structured output, response limit, error-mapping 
 **Files:**
 - Create: `bawan/platform/params.py`
 - Create: `bawan/platform/validation.py`
-- Test: `bawan-mcp/tests/unit/test_params.py`, `tests/unit/test_validation.py`
+- Test: `bawan/tests/unit/test_params.py`, `tests/unit/test_validation.py`
 
 **Interfaces:**
 - Consumes: `fastmcp` (`Middleware`, `ToolError`, `fastmcp.exceptions.ValidationError`), `pydantic`.
@@ -960,7 +960,7 @@ git commit -m "feat(platform): tool param types and Chinese validation middlewar
 
 **Files:**
 - Create: `bawan/platform/factory.py`
-- Test: `bawan-mcp/tests/contract/test_factory.py`
+- Test: `bawan/tests/contract/test_factory.py`
 
 **Interfaces:**
 - Consumes: `decorators.handle_api_errors` (Task 8), `params.Limit`/`Offset` (Task 9), `pagination.Page` + `formatters` (Task 2), `errors.InvalidArgument` (Task 2), `api_client.TWSEAPIClient` (Task 7), `MSG_NO_DATA_FOR_CODE = "查無{query_target}的{data_type}"`.
@@ -969,7 +969,7 @@ git commit -m "feat(platform): tool param types and Chinese validation middlewar
 - [ ] **Step 1: Write the failing test**
 
 ```python
-# bawan-mcp/tests/contract/test_factory.py
+# bawan/tests/contract/test_factory.py
 import pytest
 from fastmcp import FastMCP
 from bawan.platform.factory import CompanyToolSpec, ListToolSpec, create_company_tool
@@ -1024,7 +1024,7 @@ git commit -m "feat(platform): company and list tool factory"
 
 **Files:**
 - Create: `bawan/platform/registry.py`
-- Test: `bawan-mcp/tests/contract/test_tool_registration.py`
+- Test: `bawan/tests/contract/test_tool_registration.py`
 
 **Interfaces:**
 - Consumes: `factory` (Task 10), `mcp.types.ToolAnnotations`, `fastmcp.FastMCP`.
@@ -1033,7 +1033,7 @@ git commit -m "feat(platform): company and list tool factory"
 - [ ] **Step 1: Write the failing test**
 
 ```python
-# bawan-mcp/tests/contract/test_tool_registration.py
+# bawan/tests/contract/test_tool_registration.py
 import pytest
 from bawan.platform.registry import (
     SOURCES, enabled_sources, source_tags, register_all_tools,
@@ -1091,7 +1091,7 @@ git commit -m "feat(platform): tool registry, source tags, and registration fram
 **Files:**
 - Create: `bawan/platform/server.py`
 - Create: `bawan/platform/app.py`
-- Test: `bawan-mcp/tests/contract/test_server_skeleton.py`, `bawan-mcp/tests/unit/test_app.py`
+- Test: `bawan/tests/contract/test_server_skeleton.py`, `bawan/tests/unit/test_app.py`
 
 **Interfaces:**
 - Consumes: `registry.register_all_tools` (Task 11), `fastmcp.FastMCP`, `starlette` (`Request`, `PlainTextResponse`), `python-dotenv`, `argparse`.
@@ -1102,7 +1102,7 @@ git commit -m "feat(platform): tool registry, source tags, and registration fram
 - [ ] **Step 1: Write the failing tests**
 
 ```python
-# bawan-mcp/tests/contract/test_server_skeleton.py
+# bawan/tests/contract/test_server_skeleton.py
 from bawan.platform.server import build_server
 
 
@@ -1116,7 +1116,7 @@ def test_build_server_returns_fastmcp_with_health_route():
 ```
 
 ```python
-# bawan-mcp/tests/unit/test_app.py
+# bawan/tests/unit/test_app.py
 import sys
 import pytest
 from bawan.platform import app as app_mod

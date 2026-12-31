@@ -3,7 +3,7 @@
 
 # 主流股市（盤後）分析軟體功能調研摘要
 
-> 目的：作為 bawan-mcp 功能比對（見 `feature-comparison.md`）的外部基準。
+> 目的：作為 bawan 功能比對（見 `feature-comparison.md`）的外部基準。
 > 調研日期：2026-12-24（資料來源見文末）
 > 範圍：臺股為主（三竹、XQ、籌碼K線、富貴贏家、轟天雷、鑫豐、萬贏家、永豐大戶投、CMoney 系、財報狗、Goodinfo），國際為輔（TradingView、Finviz、Koyfin、Stock Rover、TC2000、MT4/5）。
 

@@ -2,7 +2,7 @@
 
 日期：2026-12-15（修訂版 v2，反映使用者裁示 m09877）　狀態：待批准（brainstorming gate）
 上游：`2026-12-15-bawan-p4-ledger.md`（P4a–P4d 已閉環）、`FEATURE-MAP.md` H 節決策 #2
-（2026-12-15 修訂）、`bawan-mcp/bawan/p4-porting-contract.md` §0 AMENDMENT＋§7 RULING OUTCOME。
+（2026-12-15 修訂）、`bawan/bawan/p4-porting-contract.md` §0 AMENDMENT＋§7 RULING OUTCOME。
 
 ## 變革記錄（2026-12-15 修訂）
 

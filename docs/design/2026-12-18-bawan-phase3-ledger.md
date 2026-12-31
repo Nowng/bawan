@@ -41,7 +41,7 @@ Spec: `bawan.taalgo.factor-toolkit`（type=requirement；sources 逆向引用
 - 接線：`bawan/platform/registry.py` SOURCE_TAGS 加 `"bawan.factor": frozenset({"twse","tpex"})`；
   discover_tool_modules 自動掃描生效。registration contract 243→246
   （tests/macro/test_tools_registration.py:58 同步）。
-- 檔案：README 246＋分類總覽 factor 列；skills/bawan-mcp.md 246＋索引 15 列＋「## 15. 因子分析（3 支）」；
+- 檔案：README 246＋分類總覽 factor 列；skills/bawan.md 246＋索引 15 列＋「## 15. 因子分析（3 支）」；
   FEATURE-MAP O 節。
 
 ### 測試（tests/factor/ 33 支）
@@ -61,7 +61,7 @@ Spec: `bawan.taalgo.factor-toolkit`（type=requirement；sources 逆向引用
 - ruff check（bawan/factor/＋tests/factor/）：All checks passed；ruff format：8 files formatted。
   （全域 ruff 設定嚴格規則集；TRY004/BLE001 以 noqa＋理由記錄，照 portfolio/tools.py:414 前例。）
 - verify_citations：**276/276 rate=1 badCount=0**（含 §3A spec 逆向引用）。
-  修過 1 個合法 drift：`bawan.macro.twei-merge.docs-merge` 引用 bawan-mcp.md（1-2107→1-2169）＋
+  修過 1 個合法 drift：`bawan.macro.twei-merge.docs-merge` 引用 bawan.md（1-2107→1-2169）＋
   README.md（1-270→1-271）——§3A 檔案更新所致，digest 已重新整理（spec review note 已記錄）。
 
 ### Live probe（/tmp/probe_phase3.py，真實 TWSE 價格）
@@ -95,7 +95,7 @@ spec `bawan.taalgo.scheduler`（confirmed）；源頭 maverick `platform.schedul
 - `pyproject.toml`：`[project.optional-dependencies] scheduler = ["APScheduler>=3.11,<4"]`。
 - 測試：tests/platform/test_scheduler.py 14 支＋test_scheduler_tools.py 9 支＝23 支；
   test_tools_registration.py:58 246→250。
-- 工具總數 246→**250**；README（:14/:135/:167＋分類總覽表）、skills/bawan-mcp.md（:3＋索引列 16＋
+- 工具總數 246→**250**；README（:14/:135/:167＋分類總覽表）、skills/bawan.md（:3＋索引列 16＋
   :142＋「## 16. 排程（4 支）」完整條目）、FEATURE-MAP P 節。
 
 ### 踩過修的 bug
@@ -112,7 +112,7 @@ spec `bawan.taalgo.scheduler`（confirmed）；源頭 maverick `platform.schedul
 - 全量 suite：**3226 passed** / 221 deselected / 1 xfailed（212s；較 §3A +23）。
 - ruff check 新檔全 clean（registry.py:197 UP006 為既有基線）。
 - verify_citations：**276/276 rate=1 badCount=0**。
-  修過 1 個合法 drift：`bawan.macro.twei-merge.docs-merge` 引用 bawan-mcp.md（1-2169→1-2210）＋
+  修過 1 個合法 drift：`bawan.macro.twei-merge.docs-merge` 引用 bawan.md（1-2169→1-2210）＋
   README.md（1-271→1-272）——§3D 檔案更新所致，digest 已重新整理（spec review note 已記錄）。
 - live probe（/tmp/probe_scheduler.py，真實 APScheduler 路徑）：add→scheduled、list→count 1、
   run_now→result "noop"、run 後 status ok＋run_count 1＋last_run 時間戳；錯誤路徑全數正確
@@ -144,7 +144,7 @@ Black-Scholes/Black-76 方法論逆向＋dataprobe（`bawan/p2e-options-dataprob
 - 測試：tests/derivatives/options/（test_pricer put-call parity＋IV round-trip＋Greeks 有限差分對比＋輸入驗證；
   test_service IV/surface/rate coercion；test_tools 註冊＋契約）＝**65 支**；
   tests/macro/test_tools_registration.py:58 250→253。
-- 工具總數 250→**253**；README（:14/:40/:135/:167/:173）、skills/bawan-mcp.md（:3 計數＋:41 索引列 9＋
+- 工具總數 250→**253**；README（:14/:40/:135/:167/:173）、skills/bawan.md（:3 計數＋:41 索引列 9＋
   :143 型錄＋:1375「## 9. 期貨與選擇權（20 支）」完整條目）、FEATURE-MAP Q 節。
 
 ### 設計裁決與取捨
@@ -161,7 +161,7 @@ Black-Scholes/Black-76 方法論逆向＋dataprobe（`bawan/p2e-options-dataprob
 - 全量 suite：**3291 passed** / 221 deselected / 1 xfailed（212s；較 §3D +65＝§3C 新增）。
 - ruff check §3C 新檔全 clean；ruff format 11 files already formatted。
 - verify_citations：**276/276 rate=1 badCount=0**（reverse_report＋verify_fail.mjs 雙確認）。
-  修過 1 個合法 drift：`bawan.macro.twei-merge.docs-merge` 引用已更新至 skills/bawan-mcp.md（1-2246、
+  修過 1 個合法 drift：`bawan.macro.twei-merge.docs-merge` 引用已更新至 skills/bawan.md（1-2246、
   digest df2f87bb…）＋README.md（1-272、digest 48151ae8…）——§3C 檔案更新所致。
 
 ## 收尾（Phase 3 完成）
@@ -189,7 +189,7 @@ User authorization（m20402）：「進行 live-fetch wrapper，完成後繼續�
   - `parity_fallback_f`：put-call parity 中位數 F＝median(K+(C−P)·e^{rT})（TXO 歐洲式、parity 成立）。
   - `resolve_contract_month`／`third_wednesday`：月選到期日＝第三個週三；當日到期向後滾。
 - 標的價 F 解析順序（三級降級鏈）：顯式 `futures_price` → TAIFEX 結算價 → parity 中位數。
-- 工具數 253→254、derivatives 20→21；README＋skills/bawan-mcp.md 更新（新增 `options_iv_surface_live` 條目）。
+- 工具數 253→254、derivatives 20→21；README＋skills/bawan.md 更新（新增 `options_iv_surface_live` 條目）。
 
 ### Gates（§3C live wrapper）
 
@@ -197,7 +197,7 @@ User authorization（m20402）：「進行 live-fetch wrapper，完成後繼續�
 - 針對性：registration **254 tools / 11 sources** ✓；`tests/derivatives/options/test_tools_live.py` **7 passed** ✓。
 - lint-imports：**11 kept / 0 broken**；ruff check/format 新檔全 clean。
 - verify_citations：**276/276 rate=1 badCount=0**——`bawan.macro.twei-merge.docs-merge` 引用更新至
-  skills/bawan-mcp.md（1-2256、digest 736db2a9…）＋README.md（1-272、digest ec1d87d8…）新 digest，1/1 verified。
+  skills/bawan.md（1-2256、digest 736db2a9…）＋README.md（1-272、digest ec1d87d8…）新 digest，1/1 verified。
 
 ### Live probe（實際呼叫，trade_date=2026-12-16）
 
@@ -229,7 +229,7 @@ follow-up 全數完成；§3b（盤中資料源）依裁決仍暫緩（解凍條
 - `tools.py`：docstring＋schema 改完整 token 格式；錯誤訊息「contract token」；工具數 254 不變。
 - `test_tools_live.py`：token 解析/拒絕/nth 越界/matcher 形狀＋parity 多系列＋fetch 過濾＋provenance 群組＋
   TAIFEX 借月選＋工具端 weekly passthrough／invalid token error（新增 8＋改造 4 測試）。
-- 檔案：skills/bawan-mcp.md :1546-1553 條目改 token 格式＋expiries 說明；FEATURE-MAP §Q 補週選段。
+- 檔案：skills/bawan.md :1546-1553 條目改 token 格式＋expiries 說明；FEATURE-MAP §Q 補週選段。
 
 ### 實測（FinMind TXO，trade_date=2026-12-16）
 
@@ -242,7 +242,7 @@ follow-up 全數完成；§3b（盤中資料源）依裁決仍暫緩（解凍條
 - 全量 suite：**3338 passed** / 221 deselected / 1 xfailed（213s）。
 - 針對性：options 域 **112 passed**（含 test_tools_live 17）✓；registration 254 tools / 11 sources ✓。
 - lint-imports：**11 kept / 0 broken**；ruff check 三檔全 clean、format 已格式化。
-- verify_citations：**276/276 rate=1 badCount=0**——`bawan.macro.twei-merge.docs-merge` skills/bawan-mcp.md
+- verify_citations：**276/276 rate=1 badCount=0**——`bawan.macro.twei-merge.docs-merge` skills/bawan.md
   digest 重新整理（1-2256、sha256:c44746ac…，週選條目編輯）；README citation 未動仍 verified。
 
 ### 結論

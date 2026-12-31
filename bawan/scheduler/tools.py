@@ -138,5 +138,5 @@ def register(registrar: ToolRegistrar) -> None:
         )
     else:
         logger.warning(
-            "scheduler tools not registered: scheduler extra missing (pip install 'bawan-mcp[scheduler]')"
+            "scheduler tools not registered: scheduler extra missing (pip install 'bawan[scheduler]')"
         )

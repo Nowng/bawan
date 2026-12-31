@@ -98,7 +98,7 @@ UP006 (`EXTRA_LIST_TOOLS: List[ListToolSpec]`), is the only annotation KF-C2 int
    byte-identical (verified above). The ref gaps were not carried over (out of Group-A scope). This is
    the KF-R1 design, not a fidelity deviation.
 4. **Ledger deferred to KF-C5** per impl-map:100 ("ledger rows" is a C5 deliverable). No ledger file
-   written in C2. (Note: `stock/bawan/` ledgers are plain-file — not under git; only `bawan-mcp/` is.)
+   written in C2. (Note: `stock/bawan/` ledgers are plain-file — not under git; only `bawan/` is.)
 
 ## Open questions / carried to next tasks
 - Tool-count probe (167→182) is KF-C5's gate; after C2 the market group registers 19 (verified by the

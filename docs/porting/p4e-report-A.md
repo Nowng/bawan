@@ -24,7 +24,7 @@ Report committed after both green chunks (tree left clean).
 Reference-vs-port diff — ONLY the two permitted hunks (contract §0.1, §1, §2):
 
 ```
-$ diff maverick-mcp/maverick/research/providers/base.py bawan-mcp/bawan/research/providers/base.py
+$ diff maverick-mcp/maverick/research/providers/base.py bawan/bawan/research/providers/base.py
 26a27,28
 > # P4e port: verbatim from maverick-mcp/maverick/research/providers/base.py (spec node bawan.research.providers-base).
 > # Import adaptations per docs/porting/p4e-porting-contract.md §1; all other lines identical.

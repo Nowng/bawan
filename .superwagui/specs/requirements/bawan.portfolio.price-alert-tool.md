@@ -11,12 +11,12 @@ sources:
   - path: docs/superwagui/plans/2026-12-24-p2-roadmap.md
     startLine: 237
     endLine: 279
-    digest: sha256:f18861df3804c4bbb62b6cfe183794952ba310e52cb8e13da164f6e037543ecb
+    digest: sha256:12317a01f96cca3591d709e8260647891084baebc513a9f0e535c9237b0cd3f7
     certainty: static
   - path: docs/superwagui/plans/2026-12-24-p2-roadmap.md
     startLine: 280
     endLine: 325
-    digest: sha256:5998b29be5a0ca493d28b0a20226af94fa601adc26dfbec031814c3f1ad4c914
+    digest: sha256:73c54a5eda0a9451c10048b7314794625bf11a0396a767140cb12b94bf5ee767
     certainty: static
   - path: docs/design/2026-12-24-p2-roadmap-design.md
     startLine: 83
