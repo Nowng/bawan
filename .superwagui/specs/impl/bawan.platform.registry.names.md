@@ -9,8 +9,8 @@ confidence: 0.9
 title: Parse and validate source name lists
 sources:
   - path: bawan/platform/registry.py
-    startLine: 95
-    endLine: 102
+    startLine: 99
+    endLine: 106
     digest: sha256:8c2dc870fbd088ad4191f870541f838f0f3857b2678518566fee4940c2bad501
     certainty: static
 edges: []

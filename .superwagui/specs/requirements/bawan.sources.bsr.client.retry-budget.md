@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.85
 title: BSR Retry Budget and Exhaustion
-sources: []
+sources:
+  - path: bawan/sources/bsr/client.py
+    startLine: 109
+    endLine: 169
+    digest: sha256:43496b5164043d23fb997bb810058f477b2f5e3761bf0e4a27735ff7409b6c8e
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

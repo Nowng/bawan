@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: BSR Normal-Day Fetch Flow
-sources: []
+sources:
+  - path: bawan/sources/bsr/client.py
+    startLine: 82
+    endLine: 102
+    digest: sha256:ea40daf75d145b0b36edfc73d4c4e1fc78eb0c60a0b08c1afe4eb4ef62a268a2
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

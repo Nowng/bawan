@@ -9,8 +9,8 @@ confidence: 0.9
 title: Accept bare, keyword, and named tool forms
 sources:
   - path: bawan/platform/registry.py
-    startLine: 187
-    endLine: 190
+    startLine: 191
+    endLine: 194
     digest: sha256:65bc9b8f16901c154fa600898ebbec3a9155573cbc0aa6a7da51aa14c6acddfd
     certainty: static
 edges: []

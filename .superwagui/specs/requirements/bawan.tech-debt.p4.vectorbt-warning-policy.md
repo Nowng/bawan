@@ -14,8 +14,8 @@ sources:
     digest: sha256:f212330cf9ded7006df40892f5b3fa749044a10e8b0ce3959cc70630dedc6a3d
     certainty: static
   - path: pyproject.toml
-    startLine: 69
-    endLine: 69
+    startLine: 75
+    endLine: 75
     digest: sha256:4ac5dd2673a95cca51070b5ffb952d9535e8011695659cb25aaf8f2d42b6bb3c
     certainty: static
 edges: []

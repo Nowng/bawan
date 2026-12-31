@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.85
 title: Trade Date Attribution
-sources: []
+sources:
+  - path: bawan/brokerflow/service.py
+    startLine: 85
+    endLine: 96
+    digest: sha256:cd7877fd93953951edb0d23516f3115ccf3fc1ed5a268e87020d225227d8e25b
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

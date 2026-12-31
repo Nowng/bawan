@@ -9,23 +9,23 @@ confidence: 0.85
 title: Resolve sources and register every tool module
 sources:
   - path: bawan/platform/registry.py
-    startLine: 95
-    endLine: 102
+    startLine: 99
+    endLine: 106
     digest: sha256:8c2dc870fbd088ad4191f870541f838f0f3857b2678518566fee4940c2bad501
     certainty: static
   - path: bawan/platform/registry.py
-    startLine: 160
-    endLine: 209
+    startLine: 164
+    endLine: 213
     digest: sha256:c934659064a677d17bc469654f452f2b37f9c3237f2027ce229a8bab04ea4c88
     certainty: static
   - path: bawan/platform/registry.py
-    startLine: 144
-    endLine: 157
+    startLine: 148
+    endLine: 161
     digest: sha256:903a06795c82cde505949d440505ff2672caf0938f9d8c147fd9bbc634364207
     certainty: static
   - path: bawan/platform/registry.py
-    startLine: 73
-    endLine: 80
+    startLine: 75
+    endLine: 82
     digest: sha256:0b22ca4a593c70bbbfead59af3449b3c02e69a05bdf26f25209c07e8872ccbc1
     certainty: static
 edges: []

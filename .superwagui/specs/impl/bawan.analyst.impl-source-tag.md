@@ -14,8 +14,8 @@ sources:
     digest: sha256:f6f87a76f9c1e4173771da02161c51b7a9de0a81d58e183ce477872e92524870
     certainty: static
   - path: bawan/platform/registry.py
-    startLine: 87
-    endLine: 88
+    startLine: 89
+    endLine: 90
     digest: sha256:42858d9d5a38cb4f470df7c11f194ec064791aeda0499f4c9d3105586ab397c0
     certainty: static
 edges:

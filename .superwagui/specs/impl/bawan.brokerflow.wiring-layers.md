@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: Brokerflow Wiring and Layer Contracts
-sources: []
+sources:
+  - path: bawan/brokerflow/__init__.py
+    startLine: 36
+    endLine: 67
+    digest: sha256:e72b8ec1527a15e632110106303e45b6c9bc10e89809cd2ce48e4d06844384ca
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

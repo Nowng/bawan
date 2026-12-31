@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: Broker Branch Flow Store
-sources: []
+sources:
+  - path: bawan/brokerflow/store.py
+    startLine: 78
+    endLine: 128
+    digest: sha256:df70c18df98484ea5a28608baf4a8b1081c98f85d98bfc16a761880465844b5d
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

@@ -7,7 +7,17 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: Broker Flow NO_DATA Semantics
-sources: []
+sources:
+  - path: bawan/brokerflow/tools.py
+    startLine: 57
+    endLine: 81
+    digest: sha256:6686da8eb85badf7aca6c1a70d7a395e75056be8dda7a3a6d1a82794ba03611b
+    certainty: static
+  - path: bawan/brokerflow/tools.py
+    startLine: 85
+    endLine: 108
+    digest: sha256:f4268bea0b01f059d585e782daca7d42ea1b74001243d2668a02901917f9fc6b
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

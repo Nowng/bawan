@@ -7,7 +7,12 @@ nature: technical
 origin: explicit
 confidence: 0.9
 title: On-Demand Day Data Ensure
-sources: []
+sources:
+  - path: bawan/brokerflow/service.py
+    startLine: 101
+    endLine: 136
+    digest: sha256:d77c6eb3db24e5d62b1cf9ce024dd935b6bcedbee9541bb31e3ba648bab8283e
+    certainty: static
 edges: []
 review:
   - at: 2026-12-31

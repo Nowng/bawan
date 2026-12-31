@@ -9,8 +9,8 @@ confidence: 0.9
 title: Hide tools whose sources are not served
 sources:
   - path: bawan/platform/registry.py
-    startLine: 105
-    endLine: 123
+    startLine: 109
+    endLine: 127
     digest: sha256:c1ee17c840f9330767de160783671906932287297837df4bb3e39b546cdd87e4
     certainty: static
 edges: []

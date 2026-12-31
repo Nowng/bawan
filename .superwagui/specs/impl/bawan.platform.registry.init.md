@@ -9,8 +9,8 @@ confidence: 0.9
 title: Initialize the tool registrar
 sources:
   - path: bawan/platform/registry.py
-    startLine: 144
-    endLine: 157
+    startLine: 148
+    endLine: 161
     digest: sha256:903a06795c82cde505949d440505ff2672caf0938f9d8c147fd9bbc634364207
     certainty: static
 edges: []

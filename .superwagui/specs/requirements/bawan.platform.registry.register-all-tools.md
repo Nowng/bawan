@@ -9,8 +9,8 @@ confidence: 0.9
 title: Register all tool domains fail-fast
 sources:
   - path: bawan/platform/registry.py
-    startLine: 238
-    endLine: 267
+    startLine: 242
+    endLine: 271
     digest: sha256:7d48480fdd980f15a71d491798745c63eaf197d65f342ac6312b395540eaa23f
     certainty: static
 edges: []

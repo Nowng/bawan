@@ -9,8 +9,8 @@ confidence: 0.9
 title: List text-only tools from registrations
 sources:
   - path: bawan/platform/registry.py
-    startLine: 126
-    endLine: 140
+    startLine: 130
+    endLine: 144
     digest: sha256:6f5e2d900025d794397f2b1a7ad6e8feffb6152c29498ceb258444bfa8520092
     certainty: static
 edges: []

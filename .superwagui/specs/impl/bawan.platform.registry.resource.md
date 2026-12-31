@@ -9,8 +9,8 @@ confidence: 0.9
 title: Pass resource registration through to FastMCP
 sources:
   - path: bawan/platform/registry.py
-    startLine: 192
-    endLine: 194
+    startLine: 196
+    endLine: 198
     digest: sha256:07c11942dc1f3853513d9e54ff96b3a334bfe409afc92239eb99cd519b490b39
     certainty: static
 edges: []
