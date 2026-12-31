@@ -39,9 +39,9 @@ sources:
     digest: sha256:15d6469090f32331202db2d48c34c0b5386874a0a0f145027d4fa2a3d5c709d2
     certainty: static
   - path: bawan/portfolio/market_adapter.py
-    startLine: 54
-    endLine: 159
-    digest: sha256:d6cecaa636e986c01f99908cf695b326a31e0677cda4cbae20f2834dfeb5c7ad
+    startLine: 62
+    endLine: 183
+    digest: sha256:d6e25185830bdfb81cd56f80c913fbcf8aeaaaedb27c7749d7bd9df73f4ecade
     certainty: static
 edges: []
 review:
@@ -73,5 +73,9 @@ review:
     by: agent
     action: edit
     note: 對齊修復：citation 行號/digest 重錨定至現行程式（P1/P2 演化與文件转换），EARS 本文不變
+  - at: 2026-12-31
+    by: agent
+    action: edit
+    note: 重錨定：PortfolioMarketData 類別因 T14 接線重構平移＋改寫，[54,159]→[62,183]（類別全段），EARS 本文不變
 ---
 

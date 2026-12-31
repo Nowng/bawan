@@ -1,6 +1,8 @@
 """Price-history source for the technical domain (P2d Task B glue, contract §3).
 
-This is glue code, not a verbatim port: no spec node cites it (contract §3/§6).
+This is glue code, not a verbatim port (contract §3/§6); the
+``bawan.technical.price-adapter.longrange-routing`` spec cites
+``get_price_history``.
 It exists because maverick's ``TechnicalService`` consumes a price-history
 source with the single method ``get_price_history(symbol, start, end) ->
 pandas.DataFrame`` (adjusted OHLCV bars, ``DatetimeIndex``, one row per
