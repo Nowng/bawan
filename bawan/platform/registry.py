@@ -54,6 +54,8 @@ SOURCES: dict[str, str] = {
     "fsc": "金融監督管理委員會證券期貨局",
     # bawan.analyst: Yahoo Finance quoteSummary v10 第三方彙總法人預估（非官方交換資料）
     "yahoo": "Yahoo 奇摩股市（Yahoo Finance）",
+    # bawan.brokerflow: 券商分點資訊揭露網（BSR, bsr.twse.com.tw）券商分點買賣日報表
+    "bsr": "證券商分點資訊揭露網（BSR）",
 }
 
 # Maps bawan tool-domain package paths (Python module paths, underscore form) to the data sources
@@ -89,6 +91,8 @@ SOURCE_TAGS: dict[str, frozenset[str]] = {
     # §3d 盤後日報编排：六節彙總 TWSE 法人/券資轉/大宗/指數/注意股＋MOPS 重大訊息；
     # tpex/tdcc declarative 涵蓋（裁示 9：全有全無隱藏語意一致）。
     "bawan.briefing": frozenset({"twse", "tpex", "tdcc", "mops"}),
+    # broker-branch-flow：券商分點買賣日報表（BSR 券商分點資訊揭露網）。
+    "bawan.brokerflow": frozenset({"bsr"}),
 }
 
 

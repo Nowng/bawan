@@ -5,10 +5,11 @@ import pytest
 from bawan.platform.registry import SOURCE_TAGS, SOURCES, enabled_sources, source_tags
 
 
-def test_sources_has_the_twelve_known_endpoints():
+def test_sources_has_the_thirteen_known_endpoints():
     # 8 original exchange/agency sources + 3 twei-merge macro feeds (moi/mof/fsc;
     # stock/bawan/2026-12-17-bawan-twei-merge-plan.md — 7 official twei feeds mapped)
-    # + 1 yahoo (Yahoo Finance 第三方彙總法人預估，bawan.analyst 網域).
+    # + 1 yahoo (Yahoo Finance 第三方彙總法人預估，bawan.analyst 網域)
+    # + 1 bsr (券商分點資訊揭露網，bawan.brokerflow 網域；design 2026-12-31-broker-branch-flow).
     assert set(SOURCES) == {
         "twse",
         "tpex",
@@ -22,6 +23,7 @@ def test_sources_has_the_twelve_known_endpoints():
         "mof",
         "fsc",
         "yahoo",
+        "bsr",
     }
 
 
