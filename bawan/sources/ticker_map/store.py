@@ -150,6 +150,20 @@ class TickerMapStore:
                 if q in e.company_name.lower() or q in e.twse_code.lower() or q in e.yf_symbol.lower()
             ]
 
+    def resolve_yf_symbol(self, code: str) -> str | list[str]:
+        """執行期後綴解析（spec bawan.sources.ticker-map.symbol-resolution）。
+
+        表內命中 → 回傳 stored yf_symbol（delisted 項目仍回傳——可用性由
+        呼叫端決定）；表內未命中 → 回傳候選清單 [.TW, .TWO]（依序），供
+        路由器探測。精確代號比對；freshness 守衛在查詢入口
+        lookup_by_twse/search，此處不重複觸發同步。
+        """
+        with self._lock:
+            for e in self._load_locked():
+                if e.twse_code == code:
+                    return e.yf_symbol
+        return [f"{code}.TW", f"{code}.TWO"]
+
     def entries(self) -> list[TickerEntry]:
         with self._lock:
             return sorted(self._load_locked(), key=lambda e: e.twse_code)
