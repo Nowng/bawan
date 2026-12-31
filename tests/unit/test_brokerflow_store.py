@@ -15,6 +15,7 @@ from bawan.brokerflow.store import (
     BROKER_FLOW,
     BROKER_FLOW_METADATA,
     has_day_data,
+    read_day_fetched_at,
     read_day_rows,
     read_recent_trade_dates,
     upsert_branch_flow_rows,
@@ -165,6 +166,22 @@ def test_read_recent_trade_dates_descending_with_limit(engine):
         everything = read_recent_trade_dates(session, "2330", limit=10)
     assert recent == [date(2026, 12, 30), date(2026, 12, 29)]
     assert everything == list(reversed(days))
+
+
+def test_read_day_fetched_at_returns_latest_fetch(engine):
+    later = datetime(2026, 12, 31, 9, 30, tzinfo=UTC)
+    with sessionmaker(bind=engine)() as session:
+        upsert_branch_flow_rows(session, [_row("1020", "京Z", "2130.00", 130, 10)], _FETCHED_AT)
+        session.commit()
+        assert read_day_fetched_at(session, "2330", _TRADE_DAY) == datetime(2026, 12, 31, 8, 0)
+        upsert_branch_flow_rows(session, [_row("1020", "京Z", "2135.00", 2171, 2180)], later)
+        session.commit()
+        assert read_day_fetched_at(session, "2330", _TRADE_DAY) == datetime(2026, 12, 31, 9, 30)
+
+
+def test_read_day_fetched_at_missing_day_returns_none(engine):
+    with sessionmaker(bind=engine)() as session:
+        assert read_day_fetched_at(session, "2330", date(2020, 1, 1)) is None
 
 
 def test_fetched_at_normalized_to_naive_utc(engine):

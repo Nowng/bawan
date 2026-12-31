@@ -28,6 +28,7 @@ from sqlalchemy import (
     String,
     Table,
     UniqueConstraint,
+    func,
     insert,
     select,
     update,
@@ -164,6 +165,21 @@ def read_day_rows(session: Session, stock_id: str, trade_date: date) -> list[Bra
         )
         for row in rows
     ]
+
+
+def read_day_fetched_at(session: Session, stock_id: str, trade_date: date) -> datetime | None:
+    """Latest ``fetched_at`` stored for the stock/day (naive UTC), or None.
+
+    Spec ``bawan.brokerflow.tools.ranking-contract``: coverage 區塊必須誠實
+    標記資料的實際抓取時間；同一 (stock, day) 可能多次 upsert，取最大值。
+    """
+    stamp = session.execute(
+        select(func.max(BROKER_FLOW.c.fetched_at)).where(
+            BROKER_FLOW.c.stock_id == stock_id,
+            BROKER_FLOW.c.trade_date == trade_date,
+        )
+    ).scalar_one_or_none()
+    return cast(datetime, stamp) if stamp is not None else None
 
 
 def read_recent_trade_dates(session: Session, stock_id: str, limit: int) -> list[date]:
