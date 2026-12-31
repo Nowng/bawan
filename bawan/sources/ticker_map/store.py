@@ -8,11 +8,13 @@ Specs: bawan.sources.ticker-map.entry-schema, bawan.sources.ticker-map.store-ops
 from __future__ import annotations
 
 import json
+import logging
 import os
 import tempfile
 import threading
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parent / "data" / "ticker_map.json"
@@ -20,6 +22,28 @@ DATA_PATH = Path(__file__).resolve().parent / "data" / "ticker_map.json"
 SCHEMA_VERSION = 1
 _MARKETS = frozenset({"上市", "上櫃", "興櫃"})
 _ORIGINS = frozenset({"manual", "isin_sync"})
+
+logger = logging.getLogger(__name__)
+
+# freshness guard（spec bawan.sources.ticker-map.freshness-guard）
+STALE_AFTER_DAYS = 7
+COOLDOWN_MINUTES = 30
+_TPE = timezone(timedelta(hours=8))
+
+
+def _now_ts() -> str:
+    """台北時區 ISO8601（秒精度）。"""
+    return datetime.now(_TPE).isoformat(timespec="seconds")
+
+
+def _parse_ts(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=_TPE)
 
 
 class TickerMapError(Exception):
@@ -83,9 +107,15 @@ class TickerMapStore:
       測試以 tmp_path 注入覆蓋。
     """
 
-    def __init__(self, data_path: Path | None = None) -> None:
+    def __init__(
+        self,
+        data_path: Path | None = None,
+        sync_fn: Callable[[TickerMapStore], None] | None = None,
+    ) -> None:
         self._path = Path(data_path) if data_path is not None else DATA_PATH
         self._lock = threading.RLock()
+        self._sync_lock = threading.Lock()
+        self._sync_fn = sync_fn
         self._cache: dict | None = None
         self._mtime_ns: int | None = None
 
@@ -96,15 +126,21 @@ class TickerMapStore:
 
     # ------------------------------------------------------------------ read
 
-    def lookup_by_twse(self, code: str) -> TickerEntry | None:
+    def lookup_by_twse(
+        self, code: str, sync_fn: Callable[[TickerMapStore], None] | None = None
+    ) -> TickerEntry | None:
+        self.ensure_fresh(sync_fn)  # 鎖外守衛：同步不持 _lock
         with self._lock:
             for e in self._load_locked():
                 if e.twse_code == code:
                     return e
         return None
 
-    def search(self, query: str) -> list[TickerEntry]:
+    def search(
+        self, query: str, sync_fn: Callable[[TickerMapStore], None] | None = None
+    ) -> list[TickerEntry]:
         """三欄位模糊查詢：公司名稱子串／twse_code／yf_symbol（大小寫不敏感）。"""
+        self.ensure_fresh(sync_fn)
         q = query.strip().lower()
         if not q:
             return []
@@ -117,6 +153,74 @@ class TickerMapStore:
     def entries(self) -> list[TickerEntry]:
         with self._lock:
             return sorted(self._load_locked(), key=lambda e: e.twse_code)
+
+    # ------------------------------------------------------ freshness guard
+
+    def ensure_fresh(
+        self, sync_fn: Callable[[TickerMapStore], None] | None = None
+    ) -> bool:
+        """查詢入口 freshness 守衛。
+
+        - last_sync 空或 >7 天 → 觸發同步（阻擋式、single-flight）。
+        - 同步失敗 → 記錄 last_sync_attempt（30 分鐘冷卻）＋log warning，
+          服務舊資料，绝不 raise（查詢永不被阻斷）。
+        - 回傳 True＝資料新鲜或剛同步成功；False＝冷卻/進行中/失敗。
+        """
+        meta = self._read_meta()
+        now = datetime.now(_TPE)
+        last_sync = _parse_ts(meta.get("last_sync"))
+        if last_sync is not None and now - last_sync <= timedelta(days=STALE_AFTER_DAYS):
+            return True
+        last_attempt = _parse_ts(meta.get("last_sync_attempt"))
+        if last_attempt is not None and now - last_attempt < timedelta(
+            minutes=COOLDOWN_MINUTES
+        ):
+            return False
+        if not self._sync_lock.acquire(blocking=False):
+            return False  # single-flight：另一同步進行中
+        try:
+            fn = sync_fn or self._sync_fn
+            if fn is None:
+                # lazy import：避免循環；呼叫時讀 module attr → monkeypatch 可注入
+                from .sync import sync_official
+
+                fn = sync_official
+            fn(self)
+        except Exception as exc:  # 同步失敗绝不阻擋查詢（含 offline 測試 guard）
+            logger.warning("ticker_map ISIN 同步失敗，服務舊資料（30 分鐘冷卻）: %s", exc)
+            self._write_meta({"last_sync_attempt": _now_ts()})
+            return False
+        finally:
+            self._sync_lock.release()
+        self._write_meta({"last_sync": _now_ts()})
+        return True
+
+    def _read_meta(self) -> dict:
+        try:
+            data = json.loads(self.meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    def _write_meta(self, patch: dict) -> None:
+        """read-modify-write sidecar（保留 last_sync_attempt 等其他栏位）。"""
+        meta = self._read_meta()
+        meta.update(patch)
+        self.meta_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=str(self.meta_path.parent), suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                json.dump(meta, fh, ensure_ascii=False)
+                fh.write("\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, self.meta_path)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
 
     # ----------------------------------------------------------------- write
 

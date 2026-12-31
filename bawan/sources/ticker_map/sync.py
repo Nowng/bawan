@@ -225,3 +225,19 @@ def merge_isin_entries(store: TickerMapStore, entries: list[TickerEntry]) -> Syn
         added, updated, delisted, duration,
     )
     return SyncResult(added=added, updated=updated, delisted=delisted, duration=duration)
+
+
+def sync_official(
+    store: TickerMapStore, str_modes: tuple[int, ...] = DEFAULT_MODES
+) -> SyncResult:
+    """完整同步管線：平行抓取三 mode → 逐 mode 解析 → 一次性 merge 進本地對照表。
+
+    全有全無：任一抓取／解析失敗即抛 IsinFetchError／IsinParseError，
+    呼叫端（freshness guard）保留舊表並記錄，绝不寫入半套結果。
+    成功時由 merge_isin_entries 把 last_sync 寫入 sidecar（即使官方表為空）。
+    """
+    pages = fetch_isin_pages(str_modes)
+    entries: list[TickerEntry] = []
+    for mode in str_modes:
+        entries.extend(parse_isin_table(pages[mode], mode))
+    return merge_isin_entries(store, entries)
