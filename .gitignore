@@ -12,3 +12,6 @@ bawan.db-journal
 # superwagui spec store：specs（規格節點＋audit log）入庫；僅忽略衍生性 facts
 .superwagui/facts.json
 .superwagui/.scan-cache.json
+
+# ticker_map 同步 meta（sidecar，免每週 git churn；設計 #11a）
+bawan/sources/ticker_map/data/sync_meta.json
