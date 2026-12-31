@@ -2041,3 +2041,37 @@
 {"at":"2026-12-31T01:39:04.247Z","specId":"bawan.brokerflow.tools.summary-contract","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-broker-branch-flow-design.md（用戶核准；r1=05eea73）"}
 {"at":"2026-12-31T01:39:04.252Z","specId":"bawan.brokerflow.availability-contract","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-broker-branch-flow-design.md（用戶核准；r1=05eea73）"}
 {"at":"2026-12-31T01:39:04.257Z","specId":"bawan.brokerflow.wiring-layers","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-broker-branch-flow-design.md（用戶核准；r1=05eea73）"}
+{"at":"2026-12-31T09:47:12.045Z","specId":"bawan.market-data.price-range.span-routing","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.050Z","specId":"bawan.market-data.price-range.adjusted-range-contract","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.054Z","specId":"bawan.market-data.price-range.suffix-recovery","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.057Z","specId":"bawan.market-data.price-range.capped-fallback","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.059Z","specId":"bawan.market-data.price-range.no-source-mixing","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.062Z","specId":"bawan.market-data.price-range.adjusted-semantics","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.065Z","specId":"bawan.market-data.price-range.history-depth","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.070Z","specId":"bawan.sources.yfinance.range-fetch","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.075Z","specId":"bawan.sources.yfinance.dependency-policy","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.079Z","specId":"bawan.sources.ticker-map.entry-schema","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.084Z","specId":"bawan.sources.ticker-map.store-ops","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.088Z","specId":"bawan.sources.ticker-map.freshness-guard","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.091Z","specId":"bawan.sources.ticker-map.isin-sync","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.095Z","specId":"bawan.sources.ticker-map.isin-merge","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.098Z","specId":"bawan.sources.ticker-map.public-api","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.101Z","specId":"bawan.sources.ticker-map.symbol-resolution","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.105Z","specId":"bawan.technical.price-tools.longrange-routing","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.108Z","specId":"bawan.technical.price-adapter.longrange-routing","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:12.112Z","specId":"bawan.portfolio.market-adapter.longrange-routing","action":"create","by":"agent","note":"來源設計：docs/superwagui/specs/2026-12-31-longrange-price-yfinance-design.md（r5 已核准）"}
+{"at":"2026-12-31T09:47:34.106Z","specId":"bawan.technical.price-tools.longrange-routing","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.110Z","specId":"bawan.technical.price-adapter.longrange-routing","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.113Z","specId":"bawan.portfolio.market-adapter.longrange-routing","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.118Z","specId":"bawan.market-data.price-range.suffix-recovery","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.122Z","specId":"bawan.market-data.price-range.capped-fallback","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.126Z","specId":"bawan.market-data.price-range.adjusted-semantics","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.131Z","specId":"bawan.market-data.price-range.history-depth","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.135Z","specId":"bawan.market-data.price-range.no-source-mixing","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.138Z","specId":"bawan.market-data.price-range.adjusted-range-contract","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.141Z","specId":"bawan.sources.yfinance.range-fetch","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.144Z","specId":"bawan.sources.ticker-map.isin-merge","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.146Z","specId":"bawan.sources.ticker-map.freshness-guard","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.148Z","specId":"bawan.sources.ticker-map.symbol-resolution","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.150Z","specId":"bawan.sources.ticker-map.public-api","action":"link","by":"agent"}
+{"at":"2026-12-31T09:47:34.153Z","specId":"bawan.sources.ticker-map.entry-schema","action":"link","by":"agent"}
