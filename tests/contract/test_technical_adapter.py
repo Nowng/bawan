@@ -1,5 +1,5 @@
-"""PriceHistoryAdapter unit tests (P2d contract §5: fake client that
-monkeypatches fetch_daily_bars / fetch_exright_events; no network).
+"""PriceHistoryAdapter contract tests (P2d contract §5 + long-range design
+§6.4-2: fake span router that monkeypatches fetch_adjusted_range; no network).
 
 Covers the contract §3 surface:
 
@@ -12,8 +12,11 @@ Covers the contract §3 surface:
   indicator computation (strictly increasing closes -> Wilder RSI 100.0).
 
 Every expected value below is hand-computed (derivation in the comments) or
-fixture-cited. The monkeypatched fetchers stand in for the TWSE HTTP calls;
-``adjust_bars``/``months_back`` run for real (pure computation).
+fixture-cited. The monkeypatched router stands in for the span router (the
+adapter's seam moved with the T13 rewiring: the requested window reaches the
+router verbatim; the router decides TWSE monthly vs yfinance); ``adjust_bars``
+still runs for real (pure computation) inside the fake to produce the
+adjusted series.
 """
 
 from datetime import date
@@ -21,7 +24,8 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from bawan.market_data.services.price_series import LISTED, Bar, ExRightEvent
+from bawan.market_data.services.price_range import AdjustedRange
+from bawan.market_data.services.price_series import LISTED, Bar, ExRightEvent, adjust_bars
 from bawan.technical import price_adapter
 from bawan.technical.price_adapter import PriceHistoryAdapter
 from bawan.technical.service import TechnicalService
@@ -33,22 +37,30 @@ def _bar(day: date, o: float, h: float, lo: float, c: float, v: float = 1000.0) 
     return Bar(day=day, open=o, high=h, low=lo, close=c, volume=v)
 
 
-def _patch(monkeypatch, bars, events=(), exright_calls=None):
-    """Monkeypatch the adapter's two fetch helpers (no network)."""
+def _patch(monkeypatch, bars, events=(), router_calls=None):
+    """Monkeypatch the adapter's router seam (no network).
 
-    def fake_bars(client, code, months):
-        _patch.bars_call = {"client": client, "code": code, "months": months}
-        return LISTED, "測試股", list(bars)
+    The fake stands in for the span router: it records the requested window
+    verbatim and returns an ``AdjustedRange`` whose ``adjusted`` series is
+    computed with the REAL ``adjust_bars`` (pure computation, as before).
+    """
 
-    def fake_exright(client, market, code, start, end):
-        if exright_calls is not None:
-            exright_calls.append(
-                {"client": client, "market": market, "code": code, "start": start, "end": end}
+    def fake_range(client, code, start, end, **kwargs):
+        if router_calls is not None:
+            router_calls.append(
+                {"client": client, "code": code, "start": start, "end": end}
             )
-        return list(events)
+        return AdjustedRange(
+            source="twse",
+            market=LISTED,
+            name="測試股",
+            bars=list(bars),
+            adjusted=adjust_bars(list(bars), list(events)),
+            events=list(events),
+            notes=[],
+        )
 
-    monkeypatch.setattr(price_adapter, "fetch_daily_bars", fake_bars)
-    monkeypatch.setattr(price_adapter, "fetch_exright_events", fake_exright)
+    monkeypatch.setattr(price_adapter, "fetch_adjusted_range", fake_range)
 
 
 async def test_frame_shape_columns_and_index(monkeypatch):
@@ -57,7 +69,8 @@ async def test_frame_shape_columns_and_index(monkeypatch):
         _bar(date(2024, 2, 1), 11.0, 13.0, 10.0, 12.5, v=2000.0),
         _bar(date(2024, 3, 8), 12.5, 14.0, 11.5, 13.0, v=3000.0),
     ]
-    _patch(monkeypatch, bars)
+    calls: list[dict] = []
+    _patch(monkeypatch, bars, router_calls=calls)
     adapter = PriceHistoryAdapter(client="fake-client")
 
     frame = await adapter.get_price_history("2330", date(2024, 1, 15), date(2024, 3, 10))
@@ -72,13 +85,17 @@ async def test_frame_shape_columns_and_index(monkeypatch):
         date(2024, 2, 1),
         date(2024, 3, 8),
     ]
-    # Hand-computed month span: (2024-03-10 - 2024-01-15).days = 16 + 29 + 10
-    # = 55 (Feb 2024 is a leap year) -> 55 // 30 + 2 = 3 months back from
-    # 2024-03 = [(2024, 1), (2024, 2), (2024, 3)], covering every calendar
-    # month overlapping [start, end] (contract §3).
-    assert _patch.bars_call["months"] == [(2024, 1), (2024, 2), (2024, 3)]
-    assert _patch.bars_call["code"] == "2330"
-    assert _patch.bars_call["client"] == "fake-client"
+    # The requested window reaches the router verbatim — span logic (monthly
+    # chunking vs yfinance) lives inside the router, not the adapter
+    # (long-range design §6.3/§6.4-2).
+    assert calls == [
+        {
+            "client": "fake-client",
+            "code": "2330",
+            "start": date(2024, 1, 15),
+            "end": date(2024, 3, 10),
+        }
+    ]
 
 
 async def test_bars_are_filtered_to_the_requested_window(monkeypatch):
@@ -112,7 +129,7 @@ async def test_adjustment_passthrough(monkeypatch):
         day=date(2024, 2, 20), close_before=52.0, reference=57.2, kind="除息"
     )
     calls: list[dict] = []
-    _patch(monkeypatch, bars, events=[event], exright_calls=calls)
+    _patch(monkeypatch, bars, events=[event], router_calls=calls)
     adapter = PriceHistoryAdapter(client="fake-client")
 
     frame = await adapter.get_price_history("2330", date(2024, 2, 1), date(2024, 2, 29))
@@ -123,12 +140,11 @@ async def test_adjustment_passthrough(monkeypatch):
     assert frame["High"].tolist() == pytest.approx([60.5, 62.7, 62.0])
     assert frame["Low"].tolist() == pytest.approx([52.8, 55.0, 58.0])
     assert frame["Volume"].tolist() == [1000.0, 2000.0, 3000.0]  # never scaled
-    # The ex-right fetch saw the adapter's client, the discovered market and
-    # the requested window verbatim.
+    # The router saw the adapter's client and the requested window verbatim;
+    # market detection moved inside the router (long-range design §6.4-2).
     assert calls == [
         {
             "client": "fake-client",
-            "market": LISTED,
             "code": "2330",
             "start": date(2024, 2, 1),
             "end": date(2024, 2, 29),
@@ -138,17 +154,20 @@ async def test_adjustment_passthrough(monkeypatch):
 
 async def test_empty_history_returns_empty_frame(monkeypatch):
     calls: list[dict] = []
-    # Unknown symbol: fetch_daily_bars reports market None and no bars.
-    monkeypatch.setattr(
-        price_adapter,
-        "fetch_daily_bars",
-        lambda client, code, months: (None, "", []),
-    )
-    def fake_exright(client, market, code, start, end):
-        calls.append({"market": market, "code": code})
-        return []
+    # Unknown symbol: the router reports market "unknown" and no bars.
+    def fake_range(client, code, start, end, **kwargs):
+        calls.append({"code": code, "start": start, "end": end})
+        return AdjustedRange(
+            source="twse",
+            market="unknown",
+            name="",
+            bars=[],
+            adjusted=[],
+            events=[],
+            notes=[],
+        )
 
-    monkeypatch.setattr(price_adapter, "fetch_exright_events", fake_exright)
+    monkeypatch.setattr(price_adapter, "fetch_adjusted_range", fake_range)
     adapter = PriceHistoryAdapter(client="fake-client")
 
     frame = await adapter.get_price_history("9999", date(2024, 2, 1), date(2024, 2, 29))
@@ -156,8 +175,12 @@ async def test_empty_history_returns_empty_frame(monkeypatch):
     assert len(frame) == 0
     assert list(frame.columns) == COLUMNS
     assert isinstance(frame.index, pd.DatetimeIndex)
-    # Empty history short-circuits before any adjustment fetch.
-    assert calls == []
+    # The router was consulted once with the window verbatim; empty history
+    # yields the frame contract (no adjustment happens — the router owns
+    # that decision internally now).
+    assert calls == [
+        {"code": "9999", "start": date(2024, 2, 1), "end": date(2024, 2, 29)}
+    ]
 
 
 async def test_service_accepts_adapter_end_to_end(monkeypatch):

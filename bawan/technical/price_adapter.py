@@ -6,37 +6,44 @@ source with the single method ``get_price_history(symbol, start, end) ->
 pandas.DataFrame`` (adjusted OHLCV bars, ``DatetimeIndex``, one row per
 trading day), while bawan's full ``MarketDataService`` is P3a scope.
 ``PriceHistorySource`` is the Protocol that seam; ``PriceHistoryAdapter``
-implements it over the already-ported ``bawan.market_data.services.price_series``
-layer (TWSE/TPEx sync HTTP). P3a may replace the adapter with the real
-``MarketDataService`` behind the same Protocol — that is the point of the
-Protocol.
+implements it over the ``bawan.market_data.services.price_range`` span router
+(≤30-day spans → TWSE/TPEx monthly fetch; longer spans → yfinance bulk
+fetch, long-range-price-yfinance design §6.3). P3a may replace the adapter
+with the real ``MarketDataService`` behind the same Protocol — that is the
+point of the Protocol.
 
 Adjusted-price equivalence caveat (impl-map Risks #2, documented not blocking):
 the maverick reference stack fetched yfinance auto-adjusted US-style bars;
 this adapter uses TWSE 還原權息 (backward-adjusted) bars via
 ``fetch_exright_events`` + ``adjust_bars``. Same semantics (every price
 before an ex-date multiplied by the event factor ``reference / close_before``),
-different data source, per the domain design.
+different data source, per the domain design. For spans >30 days the router
+switches to yfinance with event-composed approximate factors — factor
+semantics unchanged, source differs, and the router's notes record this
+(logged here; the DataFrame path has no notes channel, design Q5).
 
-Symbols are TW-only 4-digit TWSE/OTC codes; the market (上市/上櫃) is
-detected from ``fetch_daily_bars``' return, not passed in.
+Cache-snapshot note (long-range design §6.5): after a long-span refresh the
+snapshot prices carry Yahoo adjusted semantics — the ``md_price_bars``
+schema is unchanged; this restates the Risks #2 note above for the
+yfinance path.
+
+Symbols are TW-only 4-digit TWSE/OTC codes; the market (上市/上櫃/興櫃) is
+detected inside the router, not passed in.
 """
 
 import asyncio
+import logging
 from datetime import date
 from typing import TYPE_CHECKING, Protocol
 
 import pandas as pd
 
-from ..market_data.services.price_series import (
-    adjust_bars,
-    fetch_daily_bars,
-    fetch_exright_events,
-    months_back,
-)
+from ..market_data.services.price_range import fetch_adjusted_range
 
 if TYPE_CHECKING:
     from ..platform.api_client import TWSEAPIClient
+
+logger = logging.getLogger(__name__)
 
 
 class PriceHistorySource(Protocol):
@@ -52,15 +59,17 @@ class PriceHistorySource(Protocol):
 
 
 class PriceHistoryAdapter:
-    """``PriceHistorySource`` over the bawan market-data price-series layer.
+    """``PriceHistorySource`` over the bawan market-data price-range router.
 
-    Contract §3: bridges ``bawan/market_data/services/price_series.py``
-    (``fetch_daily_bars`` → ``fetch_exright_events`` → ``adjust_bars``, all
-    sync HTTP wrapped in ``asyncio.to_thread``) so that
-    ``TechnicalService(market_data=...)`` works today. TW-only 4-digit
-    symbols; market (TWSE 上市 / OTC 上櫃) detected from the
-    ``fetch_daily_bars`` return. See the module docstring for the
-    yfinance→TWSE adjusted-price equivalence caveat (impl-map Risks #2).
+    Contract §3: delegates the whole ``[start, end]`` window to
+    ``bawan/market_data/services/price_range.fetch_adjusted_range`` (router:
+    ≤30-day spans → TWSE/TPEx monthly fetch with announcement-based
+    factors; longer spans → yfinance bulk fetch with event-composed
+    approximate factors; sync HTTP wrapped in ``asyncio.to_thread``) so
+    that ``TechnicalService(market_data=...)`` works for any span. TW-only
+    4-digit symbols; market detection and source switching live inside the
+    router. See the module docstring for the adjusted-price equivalence
+    caveat (impl-map Risks #2) and the cache-snapshot note.
     """
 
     def __init__(self, client: "TWSEAPIClient") -> None:
@@ -72,32 +81,42 @@ class PriceHistoryAdapter:
     async def get_price_history(self, symbol: str, start: date, end: date) -> pd.DataFrame:
         """Fetch backward-adjusted daily bars for ``symbol`` in ``[start, end]``.
 
-        Implements contract §3 exactly:
+        Implements contract §3 over the span router (long-range design
+        §6.4-2): the window is handed to ``fetch_adjusted_range`` verbatim —
+        the router decides between TWSE/TPEx monthly fetch (≤30-day spans)
+        and yfinance (longer spans); the adapter no longer pre-routes by
+        span length (single decision point, no source mixing). Still:
 
-        - month span derived from ``(end - start).days`` (30-day months plus
-          one edge month, which provably covers every calendar month
-          overlapping ``[start, end]``);
-        - ``fetch_daily_bars(client, code, months)`` per the month list, then
-          ``fetch_exright_events`` + ``adjust_bars`` — all three sync HTTP
-          functions via ``asyncio.to_thread`` (contract §3);
-        - bars filtered to ``[start, end]``;
+        - sync HTTP wrapped in ``asyncio.to_thread`` (contract §3);
+        - frame built from ``result.adjusted`` (the backward-adjusted
+          series), filtered to ``[start, end]`` (the router's TWSE path
+          returns unfiltered monthly-fetch bars);
         - frame columns ``Open/High/Low/Close/Volume`` with a
           ``DatetimeIndex`` from bar dates, one row per trading day;
         - empty frame when no bars (also when the code trades on neither
-          market, i.e. ``fetch_daily_bars`` returns ``market=None``).
+          market, i.e. ``result.market == "unknown"``);
+        - source-switch / yfinance notes are logged, not dropped: the
+          DataFrame path has no notes channel (design Q5 decision); pure
+          TWSE results stay silent to avoid per-request noise;
+        - ``RangeUnavailableError`` (OTC without a path, fetch over the
+          30s budget) propagates unchanged — translating it into a tool
+          error is ``technical/price_tools.py``' job.
         """
-        span_months = (end - start).days // 30 + 2
-        months = months_back(span_months, end)
-        market, _name, bars = await asyncio.to_thread(
-            fetch_daily_bars, self._client, symbol, months
+        result = await asyncio.to_thread(
+            fetch_adjusted_range, self._client, symbol, start, end
         )
-        if market is None or not bars:
+        if result.notes:
+            logger.info(
+                "price_adapter：%s %s～%s 來源=%s；%s",
+                symbol,
+                start,
+                end,
+                result.source,
+                "；".join(result.notes),
+            )
+        if not result.bars or result.market == "unknown":
             return _empty_frame()
-        events = await asyncio.to_thread(
-            fetch_exright_events, self._client, market, symbol, start, end
-        )
-        adjusted = await asyncio.to_thread(adjust_bars, bars, events)
-        rows = [bar for bar in adjusted if start <= bar.day <= end]
+        rows = [bar for bar in result.adjusted if start <= bar.day <= end]
         return _frame_from_bars(rows)
 
 
