@@ -26,6 +26,9 @@ dependencies = [
     "numpy>=2.5.3",
     # P4e R1: async platform http layer + research providers (runtime-reachable; was dev-only).
     "httpx>=0.28.1",
+    # longrange T7: yfinance 升主依賴（design §6.2；spec bawan.sources.yfinance.dependency-policy）。
+    # 原為 [market_data] extra，>30 日 range 自動切換路徑需要它常駐可用；wheel 僅包 bawan/、不受影響。
+    "yfinance>=0.2.63",
 ]
 
 [project.optional-dependencies]
@@ -48,7 +51,6 @@ indicators = ["TA-Lib>=0.8.4"]
 # Phase 2b: PyPortfolioOpt portfolio optimization (bawan.portfolio.optimizer,
 # plan §2B). Optional by design: portfolio.tools keeps the availability
 # contract — zero optimizer tools registered (with one clear warning) when
-market_data = ["yfinance>=0.2.63"]
 # this extra is absent.
 # scipy<1.18: PyPortfolioOpt 1.6.0（含 GitHub master 0186e70）的 HRP 使用
 # scipy.cluster.hierarchy._LINKAGE_METHODS 私有常數，scipy 1.18 已移除；
