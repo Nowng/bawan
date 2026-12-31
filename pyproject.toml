@@ -58,10 +58,12 @@ portfolio-opt = ["PyPortfolioOpt>=1.6,<2", "scipy<1.18"]
 # Optional by design: bawan.scheduler.tools keeps the availability contract —
 # zero scheduler tools registered (with one clear warning) when this extra is absent.
 scheduler = ["APScheduler>=3.11,<4"]
-# broker-branch-flow: ddddocr（券商分點買賣日報表 OCR 驗證碼）。
-# Optional by design: bawan.brokerflow keeps the availability contract —
-# zero brokerflow tools registered (with one clear warning) when this extra is absent.
-brokerflow = ["ddddocr>=1.6,<2"]
+# broker-branch-flow: ddddocr（券商分點買賣日報表 OCR 驗證碼）＋ beautifulsoup4
+# （bawan/sources/bsr/client.py 頂層 import，解析 ASP.NET WebForms HTML；此前 bs4
+# 僅為 yfinance transitive，显式 declares 避免環境漂移）。Optional by design:
+# bawan.brokerflow keeps the availability contract — zero brokerflow tools
+# registered (with one clear warning) when this extra is absent.
+brokerflow = ["ddddocr>=1.6,<2", "beautifulsoup4>=4.12,<5"]
 
 [build-system]
 requires = ["hatchling"]

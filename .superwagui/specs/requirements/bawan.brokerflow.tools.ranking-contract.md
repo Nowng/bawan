@@ -1,0 +1,19 @@
+---
+id: bawan.brokerflow.tools.ranking-contract
+type: requirement
+ears: event
+status: generated
+nature: technical
+origin: explicit
+confidence: 0.9
+title: Broker Branch Ranking Tool
+sources: []
+edges: []
+review:
+  - at: 2026-12-31
+    by: agent
+    action: create
+    note: 來源設計：docs/superwagui/specs/2026-12-31-broker-branch-flow-design.md（用戶核准；r1=05eea73）
+---
+
+WHEN get_broker_branch_ranking is called, THE TOOL SHALL validate stock_id against ^\d{4}$ (failure → InvalidArgument), accept optional trade_date (YYYY-MM-DD or YYYYMMDD), top_n (default 20, range 1..100) and sort_by (buy_shares default, sell_shares, net_shares). The default trade_date SHALL resolve to today's attribution date with on-demand fetch (never more than one trading day behind, per the _resolve_date precedent in bawan/briefing/service.py). An explicit trade_date that is a non-trading day or a future date SHALL raise InvalidArgument; an explicit past date absent from the store SHALL raise an explicit error stating 該日未覆蓋——BSR 無歷史查詢，資料自首次使用日起累積；或該日無分點成交 with no silent fallback to another day; an explicit today before the publication cutoff SHALL serve the attribution date's data with a note 指定日尚未發布. Results aggregate all price-ladder rows per branch and output {status:"success", stock_id, trade_date, sort_by, coverage:{fetched_at, note?}, rows:[{rank, branch_code, branch_name, buy_shares, sell_shares, net_shares, buy_amount, sell_amount}]} with amounts as Σ(price×shares) computed in Decimal and rounded to 2 places.
