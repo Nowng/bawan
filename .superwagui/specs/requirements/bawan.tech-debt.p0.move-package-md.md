@@ -2,7 +2,7 @@
 id: bawan.tech-debt.p0.move-package-md
 type: requirement
 ears: optional
-status: generated
+status: confirmed
 nature: technical
 origin: explicit
 confidence: 0.9
@@ -29,6 +29,15 @@ review:
     by: Nowng
     action: create
     note: 來源設計：docs/superwagui/specs/2026-12-30-tech-debt-cleanup-design.md（P0-7）
+  - at: 2026-12-31
+    by: Nowng
+    action: transition
+    note: T1–T16 實作完成、結果與設計一致；Nowng 裁示轉入審查隊列
+  - at: 2026-12-31
+    by: Nowng
+    action: transition
+    note: 全量驗證綠（pytest 3727 passed、lint-imports 13 KEPT、ruff clean、mypy 0
+      errors、citations 808/808、drift 0）；Nowng 裁示 confirm 2026-12-31
 ---
 
 WHERE 33 個 human-facing .md 文件位於 package 內（bawan/ 根之 p3*/p4*/followup-*/twei-merge-report.md 等，例外：`bawan/evals/tool_surface/agent/bawan-eval-client.md` 為執行期資產——agent_trace.py:25,177 執行時讀取、不搬），THE SYSTEM SHALL 搬遷至 `docs/` 並同步重錨 spec citation 路徑與 code 註解引用；搬遷不得 break evals CLI（3692 tests green）。
