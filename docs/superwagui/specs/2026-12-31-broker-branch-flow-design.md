@@ -3,6 +3,7 @@
 日期：2026-12-31
 狀態：待用戶核准（CLARIFYING 產出）
 作者：agent（brainstorming skill 流程）
+修訂：r1（2026-12-31）——builder check 回饋已 fold：Q1 預設日期規則裁定（歸屬日+按需抓取）；Q2 邊界行為以 9999 實測＋官方頁面 facts 解決（回應分類状态機、NO_DATA 语义、上市-only 范疇、cutoff 16:00）
 
 ## 1. _intent 與為什麼_
 
@@ -24,6 +25,8 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
 - 排程每日預抓 watchlist（用戶裁示 (a)；未来若手動累積麻煩可加 (b)，不動 v1 架構）。
 - 歷史回補——**資料來源硬限制**：BSR 查詢表單無日期欄、僅回傳最新一營業日，歷史只能自首次使用日起累積。
 - 跨股比較、分點檔案頁、法人/foreign 合計分析。
+- 上櫃（TPEx）股票——BSR 僅提供集中市場（上市）資料；上櫃由櫃買中心另一獨立系統（tpex.org.tw「券商買賣證券日報表查詢系統」）提供，屬另一套 client，列 v2。
+- 6 位數 ETF/權證代號——BSR 是否接受未實測，v1 僅 4 碼代號。
 
 ### Anti-goals（做了就是失敗）
 - 對政府站濫發請求（無快取重抓、無節制 retry）。
@@ -51,7 +54,11 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
 - C5：ddddocr 辨識非 100%（實測探測 2/2 首试即中，但設計必須假設 miss 并重試）。
 - C6：repo 慣例：`@handle_api_errors` ToolError 契約（`bawan/platform/decorators.py`）、optional extra availability contract（`bawan/scheduler/tools.py:120-143` pattern）、importlinter domain 分層、中文 conventional commits、TDD。
 - C7：交易日判定 reuse `bawan/market_data/trading_calendar.py`（`TWSETradingCalendar:95`、`_trading_days:79`；API 失败 loudly raise，無 silent fallback）。
-- C8：探測 artifacts 在 /tmp（ephemeral）：`/tmp/probe_bsr_stage3.py`（self-contained 抓取脚本，表單欄位权威参考）、`/tmp/bsr_2330_normal.csv`、`/tmp/bsr_2330_excd.csv`、OCR 環境 `/tmp/ocr-venv`（uv＋py3.13：ddddocr 1.6.1/onnxruntime 1.32.0/opencv-python-headless 5.1.0.95，417MB）。若被清：結構已固化於本文件，重探測即可；實作階段需重建 OCR 環境（uv 安裝 ~2 分鐘）。
+- C8：探測 artifacts 在 /tmp（ephemeral）：`/tmp/probe_bsr_stage3.py`（self-contained 抓取脚本，表單欄位权威参考）、`/tmp/bsr_2330_normal.csv`、`/tmp/bsr_2330_excd.csv`、OCR 環境 `/tmp/ocr-venv`（uv＋py3.13：ddddocr 1.6.1/onnxruntime 1.32.0/opencv-python-headless 5.1.0.95，417MB）。若被清：結構已固化於本文件，重探測即可；實作階段需重建 OCR 環境（uv 安裝 ~2 分鐘）。（2026-12-31 複核：ocr-venv 仍可用、ddddocr import OK。）
+- C9（實測 2026-12-31，代號 9999）：无效/無資料代號 → POST 200（~17.9KB），頁面含 `<span id="Label_ErrorMsg">查無資料</span>`、無 `HyperLink_DownloadCSV`、表單重繪（6 tables）。**「查無資料」無法區分「代號不存在」vs「該日無分點成交（停止交易/零成交）」vs「資料尚未發布」**——三者同一回應形态。
+- C10（官方頁面 facts）：BSR「僅提供集中市場當日交易資料」；一般/零股交易報表產製時間＝每交易日 **15:00–16:00**、鉅額交易 17:00–18:00；自 103/12/1 起每檔查詢前均須驗證碼；僅支援 HTTPS。券商資訊＝自營部門＋經紀受託合計。
+- C11（OCR 實測）：驗證码 miss 真实存在（9999 探測 2 attempts 中 1 次 OCR 回 4 字元）——retry 是必要設計而非例外路徑。
+- C12（范疇）：上櫃股票資料在 TPEx 獨立系統（非 BSR）；v1 範圍＝上市 4 碼代號。
 
 ## 5. Approaches（考慮過的方法）
 
@@ -70,7 +77,13 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
 - `client.py` — `BsrClient`：
   - 每 attempt 全新 `requests.Session`；per-request timeout 15s。
   - 流程：GET `/bshtm/bsMenu.aspx` → 解析全部 `<input type=hidden>`（`__VIEWSTATE`、`__VIEWSTATEGENERATOR`、`__EVENTVALIDATION` 等）＋ captcha img `CaptchaImage.aspx?guid=<uuid>` 的 guid → GET captcha 圖片 bytes → ddddocr 分類（取 5 字元英數）→ POST 表單（hidden ＋ `TextBox_Stkno=<stock_id>` ＋ `CaptchaControl1=<code>` ＋ `RadioButton_Normal` ＋ `btnOK=查詢`）→ 回應頁找 `HyperLink_DownloadCSV` 的 href → GET CSV（utf-8-sig）。表單欄位权威参考＝`/tmp/probe_bsr_stage3.py`。
-  - retry：≤5 attempts、間隔 ≥1s 遞增（builder 定細值）；OCR miss（≠5 字元/含非英數）、回應無下載連結、network transient（`requests.RequestException`）→ retry；耗盡 → `UpstreamUnavailable`（訊息含 attempts 與最後失敗原因）。**沿用 T16 教訓**：`UpstreamUnavailable`/`DeadlineExceeded` 類永不 retry 的原則在此調整為「OCR/結構性失敗可 retry（換 session 即有新驗證碼），pure network 例外耗盡才抛」——因 BSR 失敗模式主要是 captcha/session，與 twse API 不同。
+  - 回應分類（POST 回應頁，依 C9/C11 實證）：
+  1. 有 `#HyperLink_DownloadCSV[href]` → 成功路徑（下載 CSV → parse）。
+  2. `#Label_ErrorMsg` 含「查無資料」→ **NO_DATA、不可 retry**（同 query 重送結果相同）→ service 回 `status="no_data"` 正常結果（見 6.3）；**不快取**（下方禮貌註）。
+  3. `#Label_ErrorMsg` 含驗證碼相關字樣，或無下載連結且無任何錯誤文字（舊 session silent-fail 模式實證：13314B、無連結無錯誤字）→ **可 retry** → 全新 session 重試。
+  4. network transient（`requests.RequestException`）→ 可 retry。
+- retry 預算：≤6 attempts（OCR miss 實證 C11；每次 miss 成本＝menu GET＋captcha GET＋失敗 POST，政府站禮貌可接受）、間隔 ≥1s 遞增（builder 微調）；耗盡 → `UpstreamUnavailable`（訊息含 attempts 與最後失敗原因）。OCR miss（≠5 字元/含非英數）同屬可 retry。
+- 禮貌註（C4 细化）：有資料時同股同日快取 ≤1 請求維持；NO_DATA 不快取 → 停止交易/冷門股同日重複查詢會重抓（低頻場景、請求量以呼叫頻率為界）。
   - ddddocr **lazy import**（module import 不依賴 extra；OCR 實例 process 級 cache，模型初始化重）。
 - `parser.py` — `parse_normal_csv(raw: str, expected_stock_id: str) -> list[BranchFlowRow]`：
   - strip BOM；行2 股票代碼抽 4 碼並與 expected 核對（mismatch → `UpstreamFormatError`）；左/右欄組合併；分點欄 regex `^([0-9A-Za-z]+)\s*(.*)$` 拆 code/name（name 全角空格正規化為單半角空格、strip）；price → `Decimal`；股數 → `int`（ defensively 去逗號）；空行跳過；出現第二個股票 section → `UpstreamFormatError`（v1 僅單股單 section）。
@@ -96,7 +109,7 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
   `UNIQUE(trade_date, stock_id, branch_code, price)`＋`INDEX(stock_id, trade_date)`；upsert 沿襲 `bawan/market_data/price_history_store.py` 的 dialect-specific insert（sqlite_insert/pg_insert）＋savepoint race guard 模式（可簡化，无需 generation CAS）。
 - `service.py`：`BrokerFlowService(engine)`——wiring 沿襲 `bawan/market_data/history/__init__.py:37-52` lazy pattern（`get_platform_settings()` → `create_engine_from_settings(settings.database)` → service → configure）；寫入 `session_scope(factory, sqlite_immediate=True)`、讀取 `read_only_session_scope`、`ensure_schema(engine, METADATA)` 走 `asyncio.to_thread`。職責：
   - `ensure_day_data(stock_id, trade_date)`：store 已有 (trade_date, stock) → cache hit 不重抓；否則呼叫 BsrClient → parse → upsert。
-  - 歸屬日規則（**assumption，見 R3**）：今日為交易日且 now ≥ cutoff（default 15:00 Asia/Taipei，可配置；builder 定配置方式）→ 今日；否則 → 今日之前最近交易日。fetched_at 記錄實際時間供核對。
+  - 歸屬日規則：今日為交易日且 now ≥ cutoff（default **16:00** Asia/Taipei——官方產製窗口 15:00–16:00 的保守端，C10；可配置；builder 定配置方式）→ 今日；否則 → 今日之前最近交易日。fetched_at 記錄實際時間供核對。NO_DATA 不快取（見 6.1 禮貌註）。
   - `ranking(stock_id, trade_date?, top_n, sort_by)` 與 `summary(stock_id, days, top_n)` 彙總邏輯（見 6.3）。
 - `tools.py`：`register_tools(registrar)`（service 已 configure）；兩工具均 `@handle_api_errors()`。
 - `__init__.py`：`register_tools(registrar, client=None)`——**availability check**：`try: import ddddocr except ImportError: logger.warning("brokerflow tools not registered: brokerflow extra missing (pip install 'bawan-mcp[brokerflow]')"); return`（沿襲 scheduler contract，never raise at registration）；否則 lazy wiring 后委派 `.tools.register_tools`。
@@ -107,13 +120,14 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
 
 **`get_broker_branch_ranking`**（單日分點排行）
 - 輸入：`stock_id`（必填，`^\d{4}$`，否則 `InvalidArgument`）；`trade_date`（選填，接受 `YYYY-MM-DD`/`YYYYMMDD`，builder 定 normalize 細節；預設＝store 中該股最新有資料日）；`top_n`（default 20，1..100）；`sort_by`（`buy_shares`（default）/`sell_shares`/`net_shares`）。
-- 行為：目標日在 store → 直接用；目標日＝今日歸屬日且不在 store → 抓取入 store 後用；**明確指定的過去日不在 store → 明確錯誤**「該日未覆蓋——BSR 無歷史查詢，資料自首次使用日起累積」（不静默 fallback 到別日）。
-- 輸出：`{status, stock_id, trade_date, sort_by, coverage:{fetched_at, note?}, rows:[{rank, branch_code, branch_name, buy_shares, sell_shares, net_shares, buy_amount, sell_amount}]}`；amount＝Σ(price×shares)（Decimal 運算、輸出 round 2）。分點彙總＝該分點所有價格級列加總。
-- 錯誤：無效代號 → `InvalidArgument`；抓取失敗 → `UpstreamUnavailable`（經 `@handle_api_errors` 映射 ToolError）；未覆蓋過去日 → `InvalidArgument` 带上述說明。
+- 預設日期規則（builder check Q1 裁定）：未指定 `trade_date` → **今日歸屬日**（歸屬規則見 6.2），不在 store → 抓取入 store 後用——工具永遠至多落後一個交易日，符合策略 (a)「按需抓取」精神；repo 先例 `bawan/briefing/service.py:202-215` `_resolve_date`（省略日期→最近交易日、只查一次、不回退）。
+- 明確指定 `trade_date` 行為矩陣：在 store → 直接用；＝今日歸屬日且不在 store → 抓取後用；＝今日但在發布 cutoff（16:00）前 → 網站尚未產製今日資料 → 提供**歸屬日**（最近已發布日）資料＋`note` 說明「指定日尚未發布」；過去日不在 store → 明確錯誤「該日未覆蓋——BSR 無歷史查詢，資料自首次使用日起累積；或該日無分點成交」（不静默 fallback 到別日）；非交易日（trading_calendar 判定）→ `InvalidArgument`；未來日 → `InvalidArgument`。
+- 輸出：`{status: "success"|"no_data", stock_id, trade_date, sort_by, coverage:{fetched_at, note?}, rows:[{rank, branch_code, branch_name, buy_shares, sell_shares, net_shares, buy_amount, sell_amount}]}`；amount＝Σ(price×shares)（Decimal 運算、輸出 round 2）。分點彙總＝該分點所有價格級列加總。`note` 用於發布窗口降級說明（行為矩陣）；`no_data` 時回 `{status, stock_id, trade_date, message}`（無 rows）。
+- 錯誤/無資料分類：格式无效代號（`^\d{4}$` 失敗）→ `InvalidArgument`；抓取失敗 → `UpstreamUnavailable`（經 `@handle_api_errors` 映射 ToolError）；網站「查無資料」（C9：代號不存在/該日無分點成交/尚未發布——三者不可區分）→ **正常結果** `status="no_data"`＋message 列三种可能並提示「僅限上市 4 碼代號，上櫃尚未支援」——no_data 是合法空答案、非工具失敗，不走 ToolError；**不快取**。
 
 **`get_broker_branch_summary`**（近 N 日累計彙總）
 - 輸入：`stock_id`（同上）；`days`（default 5，1..60）；`top_n`（default 30）。
-- 行為：window＝store 中該股**最近 `days` 個有資料的 trade_date**（以覆蓋日計，非日历日）；每分點彙總 total_buy_shares/total_sell_shares/net_shares/active_days/buy_amount/sell_amount；按總活動量（buy＋sell）排序取 top_n。
+- 行為：先 ensure 最新歸屬日資料（與 ranking 預設日期同規則——首次使用即可有當日資料入 window）；ensure 失敗降級：store 已有資料 → 提供＋note「今日資料更新失敗」，store 空 → 抛 `UpstreamUnavailable`。window＝store 中該股**最近 `days` 個有資料的 trade_date**（以覆蓋日計，非日历日）；每分點彙總 total_buy_shares/total_sell_shares/net_shares/active_days/buy_amount/sell_amount；按總活動量（buy＋sell）排序取 top_n。store 完全無該股資料（ensure 失敗但非空抛錯情境外）→ `status="no_data"`＋coverage_note 冷啟動說明。
 - 輸出：`{status, stock_id, window:{requested_days, dates_present[], first_date, last_date}, coverage_note, rows:[...]}`；`coverage_note` **必須**說明實際覆蓋日數與「歷史自首次使用日起累積、BSR 無歷史查詢」——誠實覆蓋為第一-class 需求（Anti-goal）。
 
 ### 6.4 接線與依赖
@@ -139,8 +153,8 @@ bawan 系統目前缺少「券商分點買賣日報表」維度：無法回答�
 ## 9. Risks
 
 - **R1 站點結構變更**（hidden 欄位名/CSV 欄位佈局/下載連結格式）：parser 失败显式 `UpstreamFormatError`＋清晰 log；fixture 固化現行結構為回归基准。
-- **R2 ddddocr 辨識率**：retry loop（≤5、新 session）；耗盡後明確錯誤。若未来辨識率恶化，考虑多模型/前处理（v2）。
-- **R3 归属日誤標**（cutoff 假设——BSR 收盘後實際發布時間未精确验证）：store 记 fetched_at 供核對；影响僅 N 日彙總的日期标签，不影響股數資料；實作階段以實際抓取驗證 cutoff 並調整（可配置）。
+- **R2 ddddocr 辨識率**：miss 已實測存在（C11：2 attempts 中 1 次）→ retry 預算 6 attempts（每次全新 session）；耗盡後明確 `UpstreamUnavailable`。若未来辨識率恶化，考虑多模型/前处理（v2）。
+- **R3 归属日誤標**：cutoff=16:00 依官方產製窗口（15:00–16:00，C10）取保守端，但實際發布可能偶发超窗 → 超窗時抓取到的實為前一日資料、被標為今日（CSV 無日期欄、不可検測）；store 記 fetched_at 供核對；影响僅 N 日彙總的日期标签，不影響股數資料；實作階段以實際抓取驗證 cutoff 並調整（可配置）。
 - **R4 政府站 rate-limit/反爬強化**：當日快取＋禮貌間隔已緩衝；default UA 現行可用；恶化時再議 headers/節流（不在 v1 預埋）。
 
 ## 10. 規模與里程碑
