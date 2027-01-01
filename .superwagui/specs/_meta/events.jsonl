@@ -2075,3 +2075,4 @@
 {"at":"2026-12-31T09:47:34.148Z","specId":"bawan.sources.ticker-map.symbol-resolution","action":"link","by":"agent"}
 {"at":"2026-12-31T09:47:34.150Z","specId":"bawan.sources.ticker-map.public-api","action":"link","by":"agent"}
 {"at":"2026-12-31T09:47:34.153Z","specId":"bawan.sources.ticker-map.entry-schema","action":"link","by":"agent"}
+{"at":"2027-01-01T01:25:29.928Z","specId":"(store)","action":"source_root_set","by":"open","note":"sourceRoot /mnt/md0/raid0_home/sensei/works/stock/bawan-mcp -> /mnt/md0/raid0_home/sensei/works/bawan"}
