@@ -20,8 +20,8 @@ sources:
     certainty: static
   - path: README.md
     startLine: 1
-    endLine: 325
-    digest: sha256:1ce2644499211ebdb287e14e95a866af2eacc6b833b1788b738e00aae76eae34
+    endLine: 412
+    digest: sha256:93a9faf88a47f2db1627e56d99cc230fc91438e0f88a60a694767a1b2a0c8cbe
     certainty: static
   - path: skills/bawan-macro-analysis/SKILL.md
     startLine: 6
@@ -249,6 +249,13 @@ review:
     by: agent
     action: edit
     note: 重錨定：README 標題变更（用戶未提交）net +1 行，[1,285]→[1,286]，EARS 本文不變
+  - at: 2027-01-01
+    by: agent
+    action: edit
+    note: "README 對齊修復＋排版：§4 分類總覽表格→段落描述（標題 267→278、chips 當沖
+      歸屬 market_data、Sharpe/術語統一、scheduler 示例提問修正）；§5 階段史單段落→編號
+      清單；§3 探針指令實測列工具；§1 領域表 chips/screening/portfolio/market_data 行
+      補齊。README 325→412 行，digest re-anchored 1ce26444→93a9faf8，EARS 本文不變"
 ---
 
 合併後文件 SHALL 更新：README.md（資料來源＋7 官方統計源、安裝章節加 macro sync、工具計數 222→237、版權章節加 twei attribution「MIT © 2026 Nowng，凍存於 stock/twei」）；skills/bawan-mcp.md 新增「總經／金融統計（macro）」分類 15 支工具＋參數＋範例並更新索引計數；新 skills/bawan-macro-analysis.md（改編自 twei/skills/taiwan-macro-analysis.md，工具名換新命名，與 bawan-market-overview.md cross-ref 分工：macro＝總經位置、market-overview＝大盤技術/籌碼）；skills/bawan-market-overview.md Step 7 總經事件段引用 macro 工具。twei/skills/*.md 隨 repo 凍存、不搬入 bawan-mcp。

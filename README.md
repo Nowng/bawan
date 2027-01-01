@@ -62,16 +62,16 @@
 
 | 領域套件 | 內容 |
 |---|---|
-| `market_data` | 上市/上櫃行情、歷史價格、公司資料、ESG、財務、MOPS 揭露、ETF、總經、權證、即時報價 |
-| `chips` | 三大法人買賣超、融資融券、當沖、集保股權分散、內部人持股 |
+| `market_data` | 上市/上櫃行情、歷史價格、當沖統計、公司資料、ESG、財務、MOPS 揭露、ETF、總經、權證、即時報價 |
+| `chips` | 三大法人買賣超、融資融券、借券賣出、集保股權分散、內部人持股 |
 | `brokerflow` | 券商分點買賣日報表（證交所法人商資訊站 BSR）：分點買賣排行、N 日跨日彙總；選裝 `[brokerflow]` extra（ddddocr 驗證碼辨識） |
 | `derivatives` | 期交所期貨/選擇權：行情、部位、Put/Call Ratio、保證金；選擇權 IV/Greeks（Black-76） |
 | `technical` | 技術指標（MA、KD、RSI、MACD、布林通道等，由還原權息價格序列計算） |
-| `screening` | 價值/成長選股、同業比較 |
+| `screening` | 價值/成長選股、同業比較、開放條件選股 |
 | `research` | 深度研究（deep research）agent：新聞／sentiment 聚合分析，需選裝 extra |
 | `research_loop` | RD-Agent 式研究迴圈：實驗 ledger 登記／狀態推進／發現記錄（本地 SQLite，4 支工具）；策略假說→回測／factor 評估→發現的封閉迴圈 |
 | `backtest` | 回測引擎與策略（含 HTML 圖表報告、訊號表匯出；需選裝 extra） |
-| `portfolio` | 自選股、交易日誌、風險分析 |
+| `portfolio` | 自選股、交易日誌、風險分析、價格警示、組合最佳化（選裝） |
 | `macro` | 總經資料（twei 合併）：7 官方來源本地 SQLite 快取（央行/國發會/內政部/關務署…），景氣儀錶板、出口動能、利率曲線、信用條件、市場估值/情緒、總經查詢（15 支工具） |
 | `analyst` | 法人預估共識：分析師目標價、評等分佈、分期 EPS 預估（Yahoo Finance 第三方彙總，僅供參考；1 支工具） |
 | `platform` | 伺服器組裝、HTTP 使用者端、快取、分頁、錯誤處理、registry |
@@ -176,9 +176,9 @@ uv run python -m bawan.platform.app
 uv run python -m bawan.platform.app --transport http --port 8003 &
 curl http://127.0.0.1:8003/health        # → ok
 
-# 工具註冊探針（應列出 278 tools，無 warning）
-uv run python -c "from bawan.platform.server import build_server; \
-m = build_server(); print('ok', m.name)"
+# 工具註冊探針（完整 extras 環境下應列出 278 tools；選裝 extra 缺席時對應領域零註冊、各傳出一條 warning）
+uv run python -c "import asyncio; from bawan.platform.server import build_server; \
+m = build_server(); print(m.name, len(asyncio.run(m.list_tools())), 'tools')"
 ```
 
 ### 環境變數（全部選填）
@@ -208,25 +208,99 @@ m = build_server(); print('ok', m.name)"
 
 ## 4. MCP 工具簡介
 
-### 分類總覽（267 個工具）
+### 分類總覽
 
-| 分類 | 數量 | 內容與示例提問 |
-|---|---|---|
-| **市場資料** `market_data` | 148 | 上市/上櫃日收盤與歷史行情、個股日K/月K/年K、估值、融資融券、當沖統計、除權息、公司基本資料與董監、ESG、財務報表（MOPS 綜合損益/資產負債/現金流量）、月營收、股利分派、重大訊息、法說會、ETF（基本資料/月統計/成分股/淨值折溢價）、類股指數、權證、總體（景氣燈號、PMI、匯率）、盤中即時報價、**交易標的清單**（`market_data_list_symbols`：上市/上櫃可交易程式碼）、**交易日感知價格歷史快取**（`market_data_get_price_history`/`_batch`：以 TWSE 交易日曆為基準、CAS 併發安全、SQLite 本地快取）、**本益比河流圖**（`market_data_get_pe_river_chart`：歷史 EPS 季度帶＋分位 PER 帶位）、**財報健檢評分**（`market_data_get_company_health_check`：多構面財報健康檢查）。*"分析臺積電最近走勢" / "鴻海近五年配息穩定嗎？" / "0050 現在溢價多少？"* |
-| **投資組合** `portfolio` | 31 | 自選股管理、交易日誌、風險分析、**價格警示**（`portfolio_price_alert_add`/`_remove`/`_list`＋`price_alert_check`：五類 condition_type、持倉＋自選股 universe、scheduler 共享單例掃描）、**組合最佳化**（選裝 extra `[portfolio-opt]`：`portfolio_optimize` — PyPortfolioOpt 最大 Sharif/最小波動/前沿/階層風險parity HRPOpt）、**風險持久化**（快照儲存、警報歷史、確認機制）、**風險指標**（Historical VaR、Beta 暴露度）。*"把我的持倉加進自選股" / "這五檔怎麼配權重最優？" / "計算組合的 Historical VaR"* |
-| **期貨與選擇權** `derivatives` | 22 | 期交所期貨/選擇權每日行情、三大法人期權部位、大額交易人未沖銷部位、Put/Call Ratio、保證金統計；可回溯查詢；**選擇權 IV/Greeks**（Black-76 純 numpy pricer、無 scipy：`options_implied_volatility` 反解隱含波動率／`options_greeks` delta·gamma·vega·theta／`options_iv_surface` 單日全履約價 IV 曲面／`options_iv_surface_live` live-fetch 自動抓價）、**組合到期損益** `options_compute_payoffs`（Black-76 純 numpy：履約價損益表/最大回撤/損益兩平）。*"臺指期籌碼現在偏多還是偏空？" / "這口 TXO 選擇權的隱含波動率和 delta 多少？"* |
-| **籌碼面** `chips` | 12 | 上市/上櫃三大法人買賣超、融資融券、當沖、集保股權分散（大戶/散戶持股比例）、內部人持股異動。*"外資今天買超哪些股票？"* |
-| **分點籌碼** `brokerflow`（選裝 extra） | 2 | 券商分點買賣日報表（BSR）：`get_broker_branch_ranking` 單日分點買賣排行（買進／賣出／淨買超排序）、`get_broker_branch_summary` N 日跨日彙總；開源 AI 代理工具首見的分點層級籌碼。*"今天哪幾家證券商分公司在買臺積電？"* |
-| **選股** `screening` | 9 | 價值型/成長型篩選、同業比較、**開放條件選股** `screening_run_custom`（20 欄目錄×六運運算元×all/any 組合）。*"幫我找被低估的價值股"* |
-| **技術分析** `technical` | 10 | 還原權息日K、MA、KD、RSI、MACD、布林通道等指標計算；**TA-Lib 指標引擎**（選裝 extra `[indicators]`：`technical_indicator_info` 目錄＋`technical_compute_indicator` 40 個策展函式）；**多時間框架聚合** `technical_resample`（日→週/月 OHLCV 聚合，白名單 freq）、**K線型態偵測** `technical_detect_patterns`。*"鴻海的月K線走勢"* |
-| **回測** `backtest`（選裝 extra） | 15 | vectorbt 回測引擎、ML 策略、walk-forward 分析、**HTML 圖表報告**（`backtesting_generate_report`）、**訊號表匯出**（`backtesting_export_signals`，供 factor 工具橋接）、**選股×回測橋接**（`backtesting_from_screener`：選股結果直接進回測）。*"用動能策略回測臺積電過去三年"* |
-| **因子分析** `factor` | 3 | 因子 IC（逐日截面 Spearman、ICIR／t-stat）、分數量化前視報酬（spread）、turnover（rank 自相關）；alphalens-reloaded 方法論逆向、零執行期依賴。*"這個因子的 IC 穩定嗎？" / "分數前 20% 的報酬 Spread 多少？"* |
-| **排程** `scheduler`（選裝 extra） | 4 | 行程內 cron 排程（APScheduler BackgroundScheduler）：`scheduler_add_job`／`scheduler_list_jobs`／`scheduler_remove_job`／`scheduler_run_now`；job registry（name→cron/task/args/status/last_error）、in-memory 為準。*"幫我掛一個每天凌晨兩點執行的排程" / "家中有沒有排程 job？"* |
-| **研究** `research`（選裝 extra） | 3 | `research_run_comprehensive`、`research_analyze_company`、`research_analyze_sentiment`：多來源新聞／sentiment 聚合的 deep research 報告。*"幫我製作一份臺積電的全面研究報告"* |
-| **研究迴圈** `research_loop` | 4 | `research_loop_` 字首：實驗 ledger（create/list/update/record_finding；sha256 簽名 dedup、寫入本地 bawan.db）——RD-Agent 式研究迴圈的登記基礎設施。*"把這個假說登記進研究 ledger"* |
-| **總經** `macro`（twei 合併） | 15 | 7 官方來源本地 SQLite 快取：景氣迴圈/出口動能/利率曲線/信用條件/市場估值/大盤情緒/國際環境儀錶板＋總經序列查詢（FTS 搜尋、多序列比較、自訂派生計算）。*"現在處於景氣迴圈哪個階段？" / "出口年增率最近轉正了嗎？"* |
-| **盤後日報** `briefing` | 1 | `post_market_briefing`：盤後自動彙整大盤指數、加權成交值、三大法人、波段提醒與自選股動態的日報。*"今天盤後表現如何？"* |
-| **法人預估** `analyst` | 1 | `get_analyst_consensus`：分析師共識目標價（平均/中位數/最高/最低）、評等分佈、分期 EPS 預估——Yahoo Finance 第三方彙總（非官方交換資料），輸出恆附來源標註與查詢時間。*"法人對臺積電的目標價估多少？"* |
+完整 extras 環境下註冊 **278 支工具**、分屬 15 個領域；選裝 extra 缺席時，對應領域零註冊並各傳出一條 warning（設計行為，詳見 §3 故障排除表）。
+
+**市場資料** `market_data` — 148 支
+
+上市/上櫃日收盤與歷史行情、個股日K/月K/年K、估值、融資融券、當沖統計、除權息、公司基本資料與董監、ESG、財務報表（MOPS 綜合損益/資產負債/現金流量）、月營收、股利分派、重大訊息、法說會、ETF（基本資料/月統計/成分股/淨值折溢價）、指數行情（加權、Taiwan 50、櫃買等）、權證、總體（景氣燈號、PMI、匯率）、盤中即時報價。重點工具：**交易標的清單** `market_data_list_symbols`（上市/上櫃可交易程式碼）、**交易日感知價格歷史快取** `market_data_get_price_history`/`_batch`（以 TWSE 交易日曆為基準、CAS 併發安全、SQLite 本地快取）、**本益比河流圖** `market_data_get_pe_river_chart`（歷史 EPS 季度帶＋分位 PER 帶位）、**財報健檢評分** `market_data_get_company_health_check`（多構面財報健康檢查）。
+
+> 示例提問：*"分析臺積電最近走勢"*、*"鴻海近五年配息穩定嗎？"*、*"0050 現在溢價多少？"*
+
+**投資組合** `portfolio` — 31 支
+
+自選股管理、交易日誌、風險分析、**價格警示**（`portfolio_price_alert_add`/`_remove`/`_list`＋`price_alert_check`：五類 condition_type、持倉＋自選股 universe、scheduler 共享單例掃描）、**組合最佳化**（選裝 extra `[portfolio-opt]`：`portfolio_optimize` — PyPortfolioOpt 最大 Sharpe/最小波動/高效前沿/階層風險-parity（HRPOpt））、**風險持久化**（快照儲存、警報歷史、確認機制）、**風險指標**（Historical VaR、Beta 暴露度）。
+
+> 示例提問：*"把我的持倉加進自選股"*、*"這五檔怎麼配權重最優？"*、*"計算組合的 Historical VaR"*
+
+**期貨與選擇權** `derivatives` — 22 支
+
+期交所期貨/選擇權每日行情、三大法人期權部位、大額交易人未沖銷部位、Put/Call Ratio、保證金統計；可回溯查詢。重點工具：**選擇權 IV/Greeks**（Black-76 純 numpy pricer、無 scipy：`options_implied_volatility` 反解隱含波動率／`options_greeks` delta·gamma·vega·theta／`options_iv_surface` 單日全履約價 IV 曲面／`options_iv_surface_live` live-fetch 自動抓價）、**選擇權 delta 與未沖銷部位變化**（`get_options_delta`、`get_options_oi_change`）、**組合到期損益** `options_compute_payoffs`（Black-76 純 numpy：履約價損益表/最大回撤/損益兩平）。
+
+> 示例提問：*"臺指期籌碼現在偏多還是偏空？"*、*"這口 TXO 選擇權的隱含波動率和 delta 多少？"*
+
+**籌碼面** `chips` — 12 支
+
+上市/上櫃三大法人買賣超（個股＋總額歷史）、融資融券、借券賣出（餘額＋交易歷史）、大宗交易明細、集保股權分散（大戶/散戶持股比例）、內部人持股異動、董監持股、外資持股。
+
+> 示例提問：*"外資今天買超哪些股票？"*
+
+**分點籌碼** `brokerflow`（選裝 extra）— 2 支
+
+券商分點買賣日報表（BSR）：`get_broker_branch_ranking` 單日分點買賣排行（買進／賣出／淨買超排序）、`get_broker_branch_summary` N 日跨日彙總；開源 AI 代理工具首見的分點層級籌碼。
+
+> 示例提問：*"今天哪幾家證券商分公司在買臺積電？"*
+
+**選股** `screening` — 9 支
+
+價值型/成長型篩選、同業比較、**開放條件選股** `screening_run_custom`（20 欄條件目錄×6 種運算元×all/any 組合）。
+
+> 示例提問：*"幫我找被低估的價值股"*
+
+**技術分析** `technical` — 10 支
+
+還原權息日K、MA、KD、RSI、MACD、布林通道等指標計算；**TA-Lib 指標引擎**（選裝 extra `[indicators]`：`technical_indicator_info` 目錄＋`technical_compute_indicator` 40 個策展函式）、**多時間框架聚合** `technical_resample`（日→週/月 OHLCV 聚合，白名單 freq）、**K線型態偵測** `technical_detect_patterns`。
+
+> 示例提問：*"鴻海的月K線走勢"*
+
+**回測** `backtest`（選裝 extra）— 15 支
+
+vectorbt 回測引擎、ML 策略、walk-forward 分析、**HTML 圖表報告**（`backtesting_generate_report`）、**訊號表匯出**（`backtesting_export_signals`，供 factor 工具橋接）、**選股×回測橋接**（`backtesting_from_screener`：選股結果直接進回測）。
+
+> 示例提問：*"用動能策略回測臺積電過去三年"*
+
+**因子分析** `factor` — 3 支
+
+因子 IC（逐日截面 Spearman、ICIR／t-stat）、分數分位前視報酬（spread）、turnover（rank 自相關）；alphalens-reloaded 方法論逆向、零執行期依賴。
+
+> 示例提問：*"這個因子的 IC 穩定嗎？"*、*"分數前 20% 的報酬 Spread 多少？"*
+
+**排程** `scheduler`（選裝 extra）— 4 支
+
+程序內 cron 排程（APScheduler BackgroundScheduler）：`scheduler_add_job`／`scheduler_list_jobs`／`scheduler_remove_job`／`scheduler_run_now`；job registry（name→cron/task/args/status/last_error）、in-memory 為準。
+
+> 示例提問：*"幫我掛一個每天凌晨兩點執行的排程"*、*"幫我看看目前掛了哪些排程？"*
+
+**研究** `research`（選裝 extra）— 3 支
+
+`research_run_comprehensive`、`research_analyze_company`、`research_analyze_sentiment`：多來源新聞／sentiment 聚合的 deep research 報告。
+
+> 示例提問：*"幫我製作一份臺積電的全面研究報告"*
+
+**研究迴圈** `research_loop` — 4 支
+
+`research_loop_` 字首：實驗 ledger（create/list/update/record_finding；sha256 簽名去重、寫入本地 bawan.db）——RD-Agent 式研究迴圈的登記基礎設施。
+
+> 示例提問：*"把這個假說登記進研究 ledger"*
+
+**總經** `macro`（twei 合併）— 15 支
+
+7 官方來源本地 SQLite 快取：景氣迴圈/出口動能/利率曲線/信用條件/市場估值/大盤情緒/國際環境儀錶板＋總經序列查詢（FTS 搜尋、多序列比較、自訂派生計算）。
+
+> 示例提問：*"現在處於景氣迴圈哪個階段？"*、*"出口年增率最近轉正了嗎？"*
+
+**盤後日報** `briefing` — 1 支
+
+`post_market_briefing`：盤後自動彙整大盤指數、加權成交值、三大法人、波段提醒與自選股動態的日報。
+
+> 示例提問：*"今天盤後表現如何？"*
+
+**法人預估** `analyst` — 1 支
+
+`get_analyst_consensus`：分析師共識目標價（平均/中位數/最高/最低）、評等分佈、分期 EPS 預估——Yahoo Finance 第三方彙總（非官方交換資料），輸出恆附來源標註與查詢時間。
+
+> 示例提問：*"法人對臺積電的目標價估多少？"*
 
 ### 資料來源
 
@@ -268,7 +342,19 @@ bawan 不是手寫的重複實作，而是以 superwagui spec store 為核心的
 
 ### 階段史
 
-P1 平臺骨架 → P2 市場資料/籌碼/衍生性 → P3 平臺擴充（工廠、快取、DB）→ P4 研究/評測 → P4e 契約移植 → K-section 追補（對照上游工具清單逐批補齊；上游 177 個工具中已覆蓋 176，唯一未做者為經裁示排除的 `get_block_trades_daily`）→ twei 總經合併（同作者 MIT 專案 twei 的 15 支總經工具與同步堆疊移植為 `bawan/macro`，live 同步等價比對後凍存歸檔 twei repo）→ parallel-rtk 整合（2026-12-22：A1–A5 工具整合＋B1–B4 RD-Agent 研究迴圈；254→261 tools、12→13 prompts；ledger `docs/design/2026-12-22-bawan-rtk-integration-ledger.md`）→ portfolio risk persistence（2026-12-23：快照儲存、警報歷史、確認機制；261→264 tools）→ risk metrics enhancement（2026-12-23：Historical VaR、Beta 暴露度計算；264→266 tools）→ analyst consensus（2026-12-24：get_analyst_consensus，Yahoo Finance 第三方彙總法人預估；266→267 tools）→ P1 roadmap（2026-12-24：options_compute_payoffs、technical_detect_patterns、post_market_briefing、backtesting_from_screener；267→271 tools）→ P2 roadmap（2026-12-24：get_pe_river_chart、get_company_health_check、價格警示四支（add/remove/list＋check）、screening_run_custom；271→278 tools）→ 規格 store 遷移（2026-12-30：wagui→superwagui——規格入 `.superwagui/specs/` 版控、citations 以 repo 根為根、sdd 文件歸檔 `docs/superwagui/ledger/`）→ tech-debt cleanup（2026-12-30 起：六階段技術債清理——Phase 0 機械清理與 citations/drift 重錨已交付，後續階段排程中）→ broker-branch-flow（2026-12-31：券商分公司排行／彙總工具＋availability gate；13 條 specs）→ longrange-price-yfinance（2026-12-31：價格跨度路由器——≤30 日 TWSE 月抓、>30 日 yfinance 整段抓取；ticker_map ISIN 同步；19 條 specs）。
+1. **P1 平臺骨架** → **P2 市場資料/籌碼/衍生性** → **P3 平臺擴充**（工廠、快取、DB）→ **P4 研究/評測** → **P4e 契約移植**
+2. **K-section 追補**：對照上游工具清單逐批補齊；上游 177 個工具中已覆蓋 176，唯一未做者為經裁示排除的 `get_block_trades_daily`。
+3. **twei 總經合併**：同作者 MIT 專案 twei 的 15 支總經工具與同步堆疊移植為 `bawan/macro`，live 同步等價比對後凍存歸檔 twei repo。
+4. **parallel-rtk 整合**（2026-12-22）：A1–A5 工具整合＋B1–B4 RD-Agent 研究迴圈；254→261 tools、12→13 prompts；ledger `docs/design/2026-12-22-bawan-rtk-integration-ledger.md`。
+5. **portfolio risk persistence**（2026-12-23）：快照儲存、警報歷史、確認機制；261→264 tools。
+6. **risk metrics enhancement**（2026-12-23）：Historical VaR、Beta 暴露度計算；264→266 tools。
+7. **analyst consensus**（2026-12-24）：`get_analyst_consensus`，Yahoo Finance 第三方彙總法人預估；266→267 tools。
+8. **P1 roadmap**（2026-12-24）：`options_compute_payoffs`、`technical_detect_patterns`、`post_market_briefing`、`backtesting_from_screener`；267→271 tools。
+9. **P2 roadmap**（2026-12-24）：`get_pe_river_chart`、`get_company_health_check`、價格警示四支（add/remove/list＋check）、`screening_run_custom`；271→278 tools。
+10. **規格 store 遷移**（2026-12-30）：wagui→superwagui——規格入 `.superwagui/specs/` 版控、citations 以 repo 根為根、sdd 文件歸檔 `docs/superwagui/ledger/`。
+11. **tech-debt cleanup**（2026-12-30 起）：六階段技術債清理——Phase 0 機械清理與 citations/drift 重錨已交付，後續階段排程中。
+12. **broker-branch-flow**（2026-12-31）：券商分公司排行／彙總工具＋availability gate；13 條 specs。
+13. **longrange-price-yfinance**（2026-12-31）：價格跨度路由器——≤30 日 TWSE 月抓、>30 日 yfinance 整段抓取；ticker_map ISIN 同步；19 條 specs。
 
 ### 變更管理（範例）
 
