@@ -1,0 +1,247 @@
+{
+  "state": "DONE",
+  "ctx": {
+    "designApproved": true,
+    "specIds": [
+      "bawan.market-data.price-range.span-routing",
+      "bawan.market-data.price-range.adjusted-range-contract",
+      "bawan.market-data.price-range.suffix-recovery",
+      "bawan.market-data.price-range.capped-fallback",
+      "bawan.market-data.price-range.no-source-mixing",
+      "bawan.market-data.price-range.adjusted-semantics",
+      "bawan.market-data.price-range.history-depth",
+      "bawan.sources.yfinance.range-fetch",
+      "bawan.sources.yfinance.dependency-policy",
+      "bawan.sources.ticker-map.entry-schema",
+      "bawan.sources.ticker-map.store-ops",
+      "bawan.sources.ticker-map.freshness-guard",
+      "bawan.sources.ticker-map.isin-sync",
+      "bawan.sources.ticker-map.isin-merge",
+      "bawan.sources.ticker-map.public-api",
+      "bawan.sources.ticker-map.symbol-resolution",
+      "bawan.technical.price-tools.longrange-routing",
+      "bawan.technical.price-adapter.longrange-routing",
+      "bawan.portfolio.market-adapter.longrange-routing"
+    ],
+    "tasks": [
+      {
+        "task_id": "T1",
+        "title": "ticker_map 包骨架＋entry schema 資料檔＋store CRUD（lookup/search/insert/delete/replace、atomic 寫入、mtime reload、merge-on-write、Lock）",
+        "files": [
+          "bawan/sources/ticker_map/__init__.py",
+          "bawan/sources/ticker_map/store.py",
+          "bawan/sources/ticker_map/data/ticker_map.json",
+          ".gitignore",
+          "tests/unit/test_ticker_map_store.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.ticker-map.entry-schema",
+          "bawan.sources.ticker-map.store-ops"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_ticker_map_store.py"
+        ]
+      },
+      {
+        "task_id": "T2",
+        "title": "ISIN 同步：三 mode 平行抓取＋cp950 regex 解析（分節標題列／7 欄列／全角空格切割／4 位代號）＋解析失敗拋具名例外",
+        "files": [
+          "bawan/sources/ticker_map/sync.py",
+          "tests/fixtures/ticker_map/strMode2_sample.html",
+          "tests/fixtures/ticker_map/strMode4_sample.html",
+          "tests/fixtures/ticker_map/strMode5_sample.html",
+          "tests/unit/test_ticker_map_sync_parse.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.ticker-map.isin-sync"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_ticker_map_sync_parse.py"
+        ]
+      },
+      {
+        "task_id": "T3",
+        "title": "sync merge 策略：新代號 insert（慣例推導 yf_symbol）、下市標記 delisted、manual 不動、名称/市場更新、SyncResult＋last_sync",
+        "files": [
+          "bawan/sources/ticker_map/sync.py",
+          "tests/unit/test_ticker_map_sync_merge.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.ticker-map.isin-merge"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_ticker_map_sync_merge.py"
+        ]
+      },
+      {
+        "task_id": "T4",
+        "title": "freshness 守衛：ensure_fresh（>7 天觸發）、失敗冷卻 30 分鐘、single-flight lock、查詢永不阻斷（舊資料＋log warning）",
+        "files": [
+          "bawan/sources/ticker_map/store.py",
+          "tests/unit/test_ticker_map_freshness.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.ticker-map.freshness-guard"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_ticker_map_freshness.py"
+        ]
+      },
+      {
+        "task_id": "T5",
+        "title": "resolve_yf_symbol：表內命中回stored yf_symbol（delisted 仍回傳）、表外回候選清單 [.TW, .TWO]",
+        "files": [
+          "bawan/sources/ticker_map/store.py",
+          "tests/unit/test_ticker_map_resolve.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.ticker-map.symbol-resolution"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_ticker_map_resolve.py"
+        ]
+      },
+      {
+        "task_id": "T6",
+        "title": "公開 API sync_ticker_map(force) 於套件 __init__ 匯出＋CLI python -m bawan.sources.ticker_map {sync|status|search|insert|delete|replace}（無 seed、不暴露 MCP tool）",
+        "files": [
+          "bawan/sources/ticker_map/__init__.py",
+          "bawan/sources/ticker_map/__main__.py",
+          "tests/unit/test_ticker_map_cli.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.ticker-map.public-api"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_ticker_map_cli.py"
+        ]
+      },
+      {
+        "task_id": "T7",
+        "title": "yfinance 依賴升主＋fetch_range 模組：yf.Ticker.history(auto_adjust=False, interval=1d, end+1日)→bawan 原生型別、lazy import、空結果/錯誤拋具名例外",
+        "files": [
+          "pyproject.toml",
+          "bawan/sources/yfinance/__init__.py",
+          "bawan/sources/yfinance/daily_bars.py",
+          "tests/unit/test_yfinance_range_fetch.py"
+        ],
+        "spec_ids": [
+          "bawan.sources.yfinance.range-fetch",
+          "bawan.sources.yfinance.dependency-policy"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_yfinance_range_fetch.py"
+        ]
+      },
+      {
+        "task_id": "T8",
+        "title": "跨度路由器 core：RANGE_SWITCH_DAYS=30、fetch_adjusted_range 路由（≤30 TWSE 組合／>30 對照表→yfinance）、AdjustedRange 契約（source/market 語域含 unknown/name/bars/adjusted/events/notes）、整段切換不混接",
+        "files": [
+          "bawan/market_data/services/price_range.py",
+          "tests/unit/test_price_range_router.py"
+        ],
+        "spec_ids": [
+          "bawan.market-data.price-range.span-routing",
+          "bawan.market-data.price-range.adjusted-range-contract",
+          "bawan.market-data.price-range.no-source-mixing"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_price_range_router.py"
+        ]
+      },
+      {
+        "task_id": "T9",
+        "title": "router 失敗處理：yfinance 失敗→另一 suffix 重试一次→capped fallback（跨度月數×1.31s＞30s 不 fallback 回錯誤＋note）→TWSE 組合＋來源標註；興櫃無 TWSE 路徑→既有錯誤",
+        "files": [
+          "bawan/market_data/services/price_range.py",
+          "tests/unit/test_price_range_fallback.py"
+        ],
+        "spec_ids": [
+          "bawan.market-data.price-range.suffix-recovery",
+          "bawan.market-data.price-range.capped-fallback"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_price_range_fallback.py"
+        ]
+      },
+      {
+        "task_id": "T10",
+        "title": "yfinance 路徑復權語意：adjusted＝raw×(AdjClose/Close) 逐列、事件窗口首 bar→今日再 slice、Dividends/Splits 合成事件、factor 由 AdjClose 比率跳變推導、標註合成近似值",
+        "files": [
+          "bawan/sources/yfinance/daily_bars.py",
+          "bawan/market_data/services/price_range.py",
+          "tests/unit/test_price_range_adjusted.py"
+        ],
+        "spec_ids": [
+          "bawan.market-data.price-range.adjusted-semantics"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_price_range_adjusted.py"
+        ]
+      },
+      {
+        "task_id": "T11",
+        "title": "history depth：移除 12 個月人为上限、請求早於最早資料→既有資料＋範圍註記、完全無資料→既有「查無」錯誤",
+        "files": [
+          "bawan/market_data/services/price_range.py",
+          "tests/unit/test_price_range_depth.py"
+        ],
+        "spec_ids": [
+          "bawan.market-data.price-range.history-depth"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_price_range_depth.py"
+        ]
+      },
+      {
+        "task_id": "T12",
+        "title": "接線 price_tools：get_adjusted_price_history 改呼 router＋移除 MAX_MONTHS=12（parse_months 保留）＋輸出來源行；get_technical_indicators 同接線（Q6a）；docstring 更新",
+        "files": [
+          "bawan/technical/price_tools.py",
+          "tests/unit/test_price_tools_longrange.py"
+        ],
+        "spec_ids": [
+          "bawan.technical.price-tools.longrange-routing"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_price_tools_longrange.py tests/technical"
+        ]
+      },
+      {
+        "task_id": "T13",
+        "title": "接線 PriceHistoryAdapter：get_price_history 改呼 router（修復 Path B 快取長區間失敗）、快取語意不變、來源切換 log 記錄、docstring caveat 重申",
+        "files": [
+          "bawan/technical/price_adapter.py",
+          "tests/unit/test_price_adapter_longrange.py"
+        ],
+        "spec_ids": [
+          "bawan.technical.price-adapter.longrange-routing"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q tests/unit/test_price_adapter_longrange.py tests/technical"
+        ]
+      },
+      {
+        "task_id": "T14",
+        "title": "接線 portfolio market_adapter：get_price_history（含 start=None→end−365 天）改呼 router＋全量回歸（pytest/lint-imports/ruff）",
+        "files": [
+          "bawan/portfolio/market_adapter.py",
+          "tests/unit/test_portfolio_market_adapter_longrange.py"
+        ],
+        "spec_ids": [
+          "bawan.portfolio.market-adapter.longrange-routing"
+        ],
+        "verification": [
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/pytest -q",
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/lint-imports",
+          "PATH=\"$PWD/.venv/bin:$PATH\" .venv/bin/ruff check bawan tests"
+        ]
+      }
+    ],
+    "overrides": [],
+    "testsPassed": true,
+    "citationsPassed": true,
+    "driftPassed": true,
+    "reviewDone": true
+  }
+}

@@ -1,0 +1,5175 @@
+{
+  "generatedAt": "2027-01-01T01:34:27.304Z",
+  "nodes": [
+    {
+      "id": "bawan.analyst.consensus",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.analyst.coverage-audit",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.analyst.source-tag",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.backtest-portfolio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.backtesting-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.compare-strategies",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.export-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.fetch-frame",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.list-strategies",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.monte-carlo-simulation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.optimize-strategy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.run-backtest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.run-single-backtest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.run",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine-root",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.extract-metrics",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.kelly-criterion",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.optimize-parameters",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.profit-factor",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.recovery-factor",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.risk-reward-ratio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.run-backtest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.run-combined-backtest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.validate-frame",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-adaptive",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-ensemble-voting",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-ensemble",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-feature-engineering",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-hybrid-adaptive",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-online-features",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-online-learning",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-predictor",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-regime-aware",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-regime-detector",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.ml-regime-features",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.optimization",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.adapt",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.check-label",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.drawdown-series",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.generate-report",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.monthly-returns",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.render-report-html",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.screener-bridge",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.service-ml",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.service-support",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies-base",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-with-llm",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.validate-strategy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.bbands-breakout-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.bollinger-bands-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.breakout-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.ema-crossover-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.ensemble-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.macd-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.mean-reversion-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.momentum-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.online-learning-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.regime-aware-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.rsi-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.sma-crossover-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.stochastic-cross-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.volume-momentum-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.templates.get-strategy-info",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.templates.get-strategy-template",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategy-parser",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategy-templates",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools-ml",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools-support",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-backtest-portfolio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-compare-strategies",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-export-signals",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-generate-report",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-list-strategies",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-monte-carlo-simulation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-optimize-strategy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-parse-strategy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-run-backtest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.backtesting-walk-forward-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.walk-forward",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.briefing.post-market-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.availability-contract",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.service.attribution-date",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.service.ensure-day-data",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.store.broker-branch-flow",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.tools.no-data-semantics",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.tools.ranking-contract",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.brokerflow.tools.summary-contract",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.bfi82u",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.bfiauu",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.block-trades-detail",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.foreign-holdings-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.institutional-amounts",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.institutional-client",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.institutional-utils",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.institutional",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.margin-balance",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.mi-margn",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.mi-qfiis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.mops-insiders-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.mops-insiders",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.otc-institutional-summary",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.shareholding-distribution",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.short-sale-lending",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.t86",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.tdcc-opendata",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.tdcc-qry-stock",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.tpex-insti-daily",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.tpex-insti-summary",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.tpex-margin-balance",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.tpex-qfii",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.twt93u",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.twtasu",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.chips.twtb4u",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.as-option-type",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.as-positive-float",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.coerce-rate",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.greeks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.implied-volatility",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.iv-surface",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.options-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.t-years",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.daily-market-report",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.futures-position",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.institutional-details",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.institutional-general",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.intraday",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.large-traders-oi",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.margin",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options-analytics",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.build-live-surface",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.expiry-from-contract-token",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.fetch-futures-settlement",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.fetch-txo-settlements",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.parity-fallback-f",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.resolve-contract-month",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.black76-price",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.greeks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.implied-volatility",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.normalize-option-type",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.time-to-expiry-years",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.validate-inputs",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.options-greeks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.options-implied-volatility",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.options-iv-surface-live",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.options-iv-surface",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.payoff-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.put-call-ratio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-client",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-daily-report",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-download",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-institutional",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-large-traders",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-put-call-ratio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.taifex-ticks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.trading-statistics",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.agent-server",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.agent-trace",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.harness",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.jev",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.judge",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.review-server",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.seed",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.tool-surface.agent-server.main",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.tool-surface.agent-trace.main",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.tool-surface.seed.build",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.check-pair",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.daily-ic",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.factor-decay",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.forward-returns",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.information-coefficient",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.quantile-returns",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.rank-autocorrelation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.validate-horizon",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.analyze-ic",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.analyze-quantile-returns",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.analyze-turnover",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.build-panel",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.factor-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.fetch-close",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.tools.factor-ic",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.tools.factor-quantile-returns",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.tools.factor-turnover",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.tools.register",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro-parsers-common.parse-error",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.business-cycle",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.credit-conditions",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.derive",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.export-momentum",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.global-environment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.market-sentiment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.market-valuation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.term-structure",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.db.connect",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.db.insert-obs",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.db.put-raw",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.db.upsert-indicator",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.normalize.parse-date",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.normalize.parse-number",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.bot.parse-bot",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.cbc.parse-cbc",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.customs.parse-customs",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.mol.parse-mol",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.ndc.parse-csv",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.ndc.parse-ndc",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.parse-securities",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.split-row",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.stocks.parse-stocks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.wide.series-from-records",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.queries.get-indicator",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.queries.get-observations",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.queries.latest-values",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.queries.search-indicators",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.queries.sync-status",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.fetch-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.main",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.store-series",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.sync-payloads",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.sync-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-business-cycle",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-compare",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-credit-conditions",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-derive",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-describe-indicator",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-export-momentum",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-get-series",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-global-environment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-latest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-market-sentiment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-market-valuation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-search-indicators",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-sync-status",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-sync",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.macro-term-structure",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.tools.register-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.analytics-tools-batch",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.cbc-cert-constraint",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.docs-merge",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.naming-constraint",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.parsers",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.query-tools-batch",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.repo-freeze",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.signal-governance-constraint",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.twei-merge.storage-sync",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.esg.get-companies-with-anticompetitive-losses",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.esg.get-companies-with-inclusive-finance-data",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.esg.get-companies-with-refineries-in-populated-areas",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.esg.register-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.financials.get-company-profitability-analysis-summary",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.health-check-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.price-history.get-price-history-batch",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.price-history.get-price-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.symbols.list-symbols",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.commit-history-snapshot",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.get-or-create-stock",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.lock-history-state",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.read-price-range",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.reserve-history-generation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.write-price-bars",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-range.adjusted-range-contract",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.market-data.price-range.span-routing"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.price-range.adjusted-semantics",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "derives_from",
+          "to": "bawan.sources.yfinance.range-fetch"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.price-range.capped-fallback",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.market-data.price-range.suffix-recovery"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.price-range.history-depth",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.sources.yfinance.range-fetch"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.price-range.no-source-mixing",
+      "type": "constraint",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.market-data.price-range.span-routing"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.price-range.span-routing",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-range.suffix-recovery",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.market-data.price-range.span-routing"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.river-chart-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.commit-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.get-price-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.prepare-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.price-history-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.validate-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.schedule",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.twse-trading-calendar",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.get-abnormal-accumulated-notice-stocks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.get-after-hours-trading",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.get-daily-securities-lending-volume",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.get-market-gain-loss-statistics",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.get-today-notice-stocks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.get-top-20-volume-stocks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.all-stocks-daily-close",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.block-trades-monthly",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.block-trades-yearly",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.broker-tools-batch",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.bwibbu-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.bwibbu-valuation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.column-normalization",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.companies-cumulative-voting",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.companies-ownership-changes-business-scope-trading",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.companies-ownership-changes-business-scope",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.companies-with-ownership-changes",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-basic-info-remainder-batch",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-basic-info",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-ceo-dual-role",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-earnings-forecast-achievement",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-eps-statistics",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-esg-remainder-batch",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-esg",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-financials-supervisor-acknowledgment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-financials",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-governance-info",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-listing",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-news",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-profile",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-profitability-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-quarterly-audit-variance",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.company-shareholder-proposal-exercise",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.cross-market-trading-info",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.dividend-schedule",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.etf-daily-nav",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.etf-holdings",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.etf-info",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.etf-monthly-stats",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.exchange-rates",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.exright-day-trading-indices",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.financial-program-abnormal-recommendations",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.first-listed-foreign-stocks-daily",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.fmnptk-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.fmsrfk-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.fmtqik-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.macro-exchange-rates",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.macro-ndc-indicators",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.margin-loan-restrictions-announcement",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.market-disposal-stocks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.market-foreign",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.market-indices",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.market-snapshot",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.market-statistics",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.market-turnover",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mi-5mins-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mi-index",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-client",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-dividend",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-financial-statements-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-financial-statements",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-investor-conference",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-legacy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-major-news",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-monthly-revenue-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-monthly-revenue",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-t35sc09",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.mops-treasury-guarantees",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.ndc-indicators",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.odd-lot-trading-quotes",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-daily-close",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-exright",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-index",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-odd-lot",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-trading-halt",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.otc-valuation-holdings",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.other-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.price-series",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.realtime-quote",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.securities-trading-changes",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.sitca-client",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stock-daily-avg-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stock-daily-avg",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stock-daily-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stock-daily",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stock-monthly-yearly-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stock-price-changes",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.stocks-no-price-change-first-five-days",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.suspended-day-trading-announcement",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.suspended-day-trading-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.suspended-trading-stocks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.taiex-index-history",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.tpex-daily-quotes",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.tpex-etf",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.tpex-ex-daily-q",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.tpex-pe-qry-date",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.tpex-trading-stock",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.trading-etf",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.trading-market",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.twt49u-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.marketdata.warrants",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.api-client",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.cache",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.circuit-breaker",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.config",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.date-helper",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.db",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.deadline",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.formatters",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.http-resilience",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.http-transport",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.llm",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.pagination",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.prompts.register",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.prompts.run-research-loop",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.discover-tool-modules",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.enabled-sources",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.register-all-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.show-only-sources",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.source-tags",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.tool-registrar",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.response-limit",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.add-job",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.execute",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.register-task",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.remove-job",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.run-now",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.scheduler-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.serde",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.server-app",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.server-assembly",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.server-health",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.structured-output",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.telemetry",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.tool-decorators",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.tool-factory",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.tool-params",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.tool-registry",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.tool-validation",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.config",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.data",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.journal",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.ledger",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.market-adapter.longrange-routing",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "derives_from",
+          "to": "bawan.market-data.price-range.span-routing"
+        }
+      ]
+    },
+    {
+      "id": "bawan.portfolio.optimizer.optimize-efficient-risk",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.optimize-hrp",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.optimize-max-sharpe",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.optimize-min-volatility",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.price-alert-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.risk",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service-journal",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service-optimizer.optimize-portfolio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service-risk",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service-watchlist",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.add-position",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.autofill-tickers",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.check-position-risk",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.clear-portfolio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.compare-tickers",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.correlation-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.ensure-schema",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.existing-position-block",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.get-regime-adjusted-sizing",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.get-risk-alerts",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.get-risk-dashboard",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.normalize-purchase-date",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.normalize-ticker",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.remove-position",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.resolve-tickers",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.risk-adjusted-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.validate-price",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.validate-shares",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.write-2",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.write",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools-journal",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.my-holdings-resource",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-add-position",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-check-position-risk",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-clear-portfolio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-compare-tickers",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-correlation-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-get-my-portfolio",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-get-regime-adjusted-sizing",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-get-risk-alerts",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-get-risk-dashboard",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-optimize",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-remove-position",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-risk-adjusted-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-watchlist-add",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-watchlist-brief",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-watchlist-create",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-watchlist-list",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.portfolio-watchlist-remove",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.watchlist",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.dividend-strategy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.foreign-investment-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.fundamental-healthcheck",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.hotspot-monitoring",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.institutional-flow",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.investment-screening",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.pre-trade-risk-scan",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.registry",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.stock-trend-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.taifex-derivatives",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.prompts.workflow-prompts",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.create",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.experiment-signature",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.get-summary",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.ledger-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.list",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.record-finding",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.update",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.research-loop-create-experiment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.research-loop-list-experiments",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.research-loop-record-finding",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.research-loop-update-experiment",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.analyzer",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.config",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.graph",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.provider-anue",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.provider-exa",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.provider-finmind",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.provider-searxng",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers-base",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.fetch-news-2",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.fetch-news",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.fin-mind-provider",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.is-healthy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.search",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.research-root",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.scoring",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.sentiment-index",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.service-support",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.subagents",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.synthesis-report",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.synthesis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.register",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.scheduler-add-job",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.scheduler-list-jobs",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.scheduler-remove-job",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.scheduler-run-now",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.custom-catalog-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.data",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.screens",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.value-screener",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.bsr.client.normal-day-fetch",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.bsr.client.response-classification",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.bsr.client.retry-budget",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.bsr.parser.format-guard",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.bsr.parser.normal-csv-structure",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.ticker-map.entry-schema",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.sources.ticker-map.store-ops"
+        }
+      ]
+    },
+    {
+      "id": "bawan.sources.ticker-map.freshness-guard",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.sources.ticker-map.isin-sync"
+        }
+      ]
+    },
+    {
+      "id": "bawan.sources.ticker-map.isin-merge",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "derives_from",
+          "to": "bawan.sources.ticker-map.isin-sync"
+        }
+      ]
+    },
+    {
+      "id": "bawan.sources.ticker-map.isin-sync",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.ticker-map.public-api",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.sources.ticker-map.freshness-guard"
+        }
+      ]
+    },
+    {
+      "id": "bawan.sources.ticker-map.store-ops",
+      "type": "requirement",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.ticker-map.symbol-resolution",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.sources.ticker-map.store-ops"
+        }
+      ]
+    },
+    {
+      "id": "bawan.sources.yfinance.range-fetch",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.sources.yfinance.dependency-policy"
+        }
+      ]
+    },
+    {
+      "id": "bawan.taalgo.combined-portfolio-backtest",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.factor-research-toolkit",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.grid-slippage-fix",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.indicator-engine",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.options-iv-greeks",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.portfolio-optimizer-reverse",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.portfolio-optimizer",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.resample",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.scheduler",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.taalgo.screening-universe-fix",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.infer-freq-warning",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.move-package-md",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.msgpack-failure-log",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.noqa-rationale",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.remove-build-all",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.remove-cached-date-range",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.remove-openapi-hook",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.remove-utc-now",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.trim-harness-all",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.type-annotations",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p0.unify-finmind-resolver",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p1.backtest-forbidden-list",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p2.tool-error-unification",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p3.macro-db-session",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p3.signals-dispatch-table",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p4.httpx-test-guard",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p4.mypy-enablement",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p4.sqlite-uri-warning",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p4.vectorbt-warning-policy",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.tech-debt.p5.monthly-fetch-robustness",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical-talib-tools.require-source",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical-talib-tools.technical-compute-indicator",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical-talib-tools.technical-indicator-info",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.config",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.indicators-ext",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.indicators",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.pattern-tool",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.price-adapter.longrange-routing",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "derives_from",
+          "to": "bawan.market-data.price-range.span-routing"
+        }
+      ]
+    },
+    {
+      "id": "bawan.technical.price-tools.longrange-routing",
+      "type": "requirement",
+      "status": "generated",
+      "edges": [
+        {
+          "type": "derives_from",
+          "to": "bawan.market-data.price-range.span-routing"
+        }
+      ]
+    },
+    {
+      "id": "bawan.technical.price-tools",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.resample-tools.technical-resample",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.resample.resample-ohlcv",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-bollinger",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-full-analysis",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-macd",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-resample",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-rsi",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-stochastic",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-support-resistance",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-trend",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.get-volume",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.levels",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.prepare-frame",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.prepared-frame",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.require",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.run",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.technical-service",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.tool-surface",
+      "type": "requirement",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.data-adapter",
+      "type": "design-decision",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.interface",
+      "type": "design-decision",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.module-architecture",
+      "type": "design-decision",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.symbol-namespace",
+      "type": "design-decision",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.momentum-api",
+      "type": "design-decision",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.value-api",
+      "type": "design-decision",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.sources.yfinance.dependency-policy",
+      "type": "design-decision",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.analyst.impl-audit",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "satisfies",
+          "to": "bawan.analyst.coverage-audit"
+        }
+      ]
+    },
+    {
+      "id": "bawan.analyst.impl-consensus",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "satisfies",
+          "to": "bawan.analyst.consensus"
+        }
+      ]
+    },
+    {
+      "id": "bawan.analyst.impl-source-tag",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "satisfies",
+          "to": "bawan.analyst.source-tag"
+        }
+      ]
+    },
+    {
+      "id": "bawan.backtest-service.impl-2",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl-3",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl-4",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl-5",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl-6",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl-7",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl-combined",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.impl",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.one-2",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.one-3",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.one",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest-service.settings",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.extract-trades",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.format-date",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.get-metric-value",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.ranking-key",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.safe-float",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.engine.trade-duration",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.as-series",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.drawdown-figure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.equity-figure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.format-stats",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.heatmap-figure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.reporting.report-data",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.screener-bridge.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.backtest.screener-bridge"
+        }
+      ]
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-bbands-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-bollinger-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-breakout-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-ema-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-macd-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-mean-reversion-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-momentum-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-rsi-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-sma-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.parser.parse-stochastic-strategy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.crossed-above",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.crossed-below",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.hold-state",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.signals.state-transitions",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.strategies.templates.list-available-strategies",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.tools.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.combined-backtest-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.combined-portfolio-backtest-metrics",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.combined-portfolio-backtest-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ensemble-backtest-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ensemble-individual-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ensemble-member-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ensemble-skipped-symbol",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ensemble-summary",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.market-regime-analysis",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ml-backtest-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.ml-training-result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.backtest.types.regime-history-entry",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.briefing.post-market-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.briefing.post-market-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.brokerflow.wiring-layers",
+      "type": "impl-note",
+      "status": "generated",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.iv-near",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives-options-service.surface-summary",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.nth-weekday",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.parse-ym",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.positive-float",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.resolve-finmind-token",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.third-wednesday",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.live-source.token-matcher",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.d1-d2",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.norm-cdf",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.norm-pdf",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.price-at",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.pricer.to-date",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.options.tools.require-service",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.derivatives.payoff-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.derivatives.payoff-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.evals.tool-surface.agent-trace.first-prompt",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.tool-surface.seed.write-rows",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.evals.tool-surface.seed.write-services",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.engine.spearman",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.factor.service.window",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro-parsers-common.series",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.aligned-series",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.asof",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.blk",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.block",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.chg-n",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.direction",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.err",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.fetch",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.idx-block",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.latest",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.leg-spec",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.mom",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.months-ago",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.numeric",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.pct-change",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.pct-rank",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.result",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.tail",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.valuation-market",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.yoy-abs",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.yoy-at",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.yoy",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.analytics.zscore",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.db.get-meta",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.db.set-meta",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.normalize.clean-dim",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.normalize.is-missing",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.normalize.iso",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.normalize.roc-year",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.cbc.dataset-code",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.cbc.infer-frequency",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.cbc.table-order",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.col-cost",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.dp",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.log-cost",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.medians-of",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.securities.to-float",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.parsers.wide.extract-unit",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.queries.row-to-dict",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.decode",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.default-db-path",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.fetch",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.macro.sync.sync-all",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.basic-info.fmt-cumulative-voting",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.basic-info.fmt-ownership-change",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.basic-info.fmt-proposal-exercise",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.financials.get-sort-key",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.company.financials.register-tools",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.health-check-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.market-data.health-check-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.history.price-history.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.price-history.parse-date",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.price-history.price-history-payload",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.price-history.require-service",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.symbols.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.symbols.iso",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.symbols.register-tools",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.history.symbols.require-engine",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.market.broker.register-tools",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.empty-price-frame",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.find-stock-id",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.price-history-store.to-date",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.river-chart-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.market-data.river-chart-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.market-data.services.price-history.ensure-schema",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.read-range",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.services.price-history.resolve-calendar",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.closures-for-year",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.is-closure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.roc-to-date",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.to-plain-date",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading-calendar.trading-days",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.formatter-2",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.formatter-3",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.formatter",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.trading.market.register-tools",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.company-info",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.fundamentals",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.history-refresh",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.history-state",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.market-numbers",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.quote",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.market-data.types.trading-stats",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.names",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.registered-tools",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.resource",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.text-tools",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.registry.tool",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.ensure-scheduler",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.is-available",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.job-dict",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.job-record",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.list-jobs",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.list-tasks",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.noop-task",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.platform.scheduler.shutdown",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.annualized",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.diagnostics",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.ensure-scipy-linkage-methods",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.is-available",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.optimizer.renormalize",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.price-alert-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.portfolio.price-alert-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.portfolio.service-optimizer.portfolio-optimize-mixin",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.read-positions",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.service.settings",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.optimizer-extra-available",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.portfolio.tools.require-service",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.db.now",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.ensure-schema",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.insert-research-experiment",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.row-to-experiment",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.row-to-finding",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.service.update-research-experiment",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research-loop.tools.require-ledger-service",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.map-items",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.research.providers.finmind.request-settings",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.scheduler.tools.require-service",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.screening.custom-catalog-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.screening.custom-catalog-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.technical-talib-tools.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical-talib-tools.indicator-spec",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical-talib-tools.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical-talib-tools.talib-available",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.integration-gate-b5",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.pattern-tool.impl-1",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": [
+        {
+          "type": "related_to",
+          "to": "bawan.technical.pattern-tool"
+        }
+      ]
+    },
+    {
+      "id": "bawan.technical.port-audit",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.resample-tools.configure",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.resample-tools.register",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.resample-tools.require-service",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-2",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-3",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-4",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-5",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-6",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-7",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl-8",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.impl",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.init",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    },
+    {
+      "id": "bawan.technical.service.settings",
+      "type": "impl-note",
+      "status": "confirmed",
+      "edges": []
+    }
+  ]
+}
