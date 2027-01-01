@@ -21,7 +21,7 @@ sources:
   - path: README.md
     startLine: 1
     endLine: 320
-    digest: sha256:23651ddd90dd866b7bccab84a0eebca0e6cf3d4dd49909deafd5874823056270
+    digest: sha256:09eb715b9f9a14b8b6eb4829a3be6b3d43762cfa121f4f7103eb8cce5e7e18dc
     certainty: static
   - path: skills/bawan-macro-analysis/SKILL.md
     startLine: 6
