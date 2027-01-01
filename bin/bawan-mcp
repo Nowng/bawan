@@ -19,4 +19,13 @@ else
   exit 127
 fi
 
-exec "$UV" run --directory "$ROOT" python -m bawan.platform.app "$@"
+# Runtime extras covering every tool documented in skills/bawan/SKILL.md
+# (278-tool catalog). The dev toolchain extra and brokerflow (OCR, not in
+# the catalog) stay opt-in. Regression guard: tests/platform/test_launcher.py.
+exec "$UV" run --directory "$ROOT" \
+  --extra indicators \
+  --extra portfolio-opt \
+  --extra backtesting \
+  --extra research \
+  --extra scheduler \
+  python -m bawan.platform.app "$@"
