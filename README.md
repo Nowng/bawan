@@ -7,9 +7,31 @@
 [![MCP](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**bawan** 是一個面向臺灣證券市場（上市、上櫃、期貨、總體）的 [Model Context Protocol](https://modelcontextprotocol.io/)（MCP）伺服器，讓 AI agent 能直接查詢公開市場資料：即時與歷史行情、公司基本面、ESG、三大法人籌碼、期權部位、技術指標、ETF、個股揭露、總體經濟與研究分析。
+**bawan** 是一個面向臺灣證券市場的 [Model Context Protocol](https://modelcontextprotocol.io/)（MCP）伺服器，把 278 支唯讀工具變成 AI agent 的眼睛與手：從盤後籌碼、公司財報，到 TA-Lib 技術指標、官方總經統計；從策略選股、量化回測，到投資組合風險與自主研究迴圈——agent 以自然語言即可查詢與分析上市、上櫃、期權、總經各域，完成「查資料→分析→研究→複盤」的完整工作流。資料全部來自政府與公開資訊來源（見 §4 資料來源表），不需要付費行情授權。
 
-全部工具皆為**唯讀**（標註 `readOnlyHint`／`idempotentHint`），不修改任何上游資料；伺服器另掛載 `/health` 端點（不回呼上游，供容器健康檢查）。
+全部工具皆為**唯讀**（標註 `readOnlyHint`／`idempotentHint`），不修改任何上游資料，也不下單、不輸出交易指令——bawan 的定位是研究與分析助手，而非交易系統；伺服器另掛載 `/health` 端點（不回呼上游，供容器健康檢查）。
+
+### 功能特色
+
+1. **台股完整盤後數據**：每天收盤後，一句話掌握籌碼與資訊全貌——三大法人（外資／投信／自營商，上市＋上櫃）買賣超、融資融券餘額、當沖統計、借券賣出、鉅額交易（明細／月／年）、內部人與大股東持股異動、集保股權分散、外資持股與產業別外資；搭配 MOPS 公司揭露（月營收、重大訊息、法說會、股利）與盤後日報 `post_market_briefing`（自動彙整大盤指數、加權成交值、三大法人、波段提醒與自選股動態），當日重點一覽無遺。
+
+2. **臺灣總經指標與金融資料**：整合 7 個官方來源（中央銀行、國家發展委員會、內政部、財政部關務署…）的本地 SQLite 快取：景氣循環、出口動能、利率曲線、信用條件、市場估值、大盤情緒、國際環境七面儀錶板；央行金融統計追溯至 1960 年（約 338 萬筆）、關稅進出口統計自 2014 年起；支援 FTS 全文搜尋、多序列比較與自訂派生計算——可以問 agent「現在處於景氣循環哪個階段？」「出口年增率最近轉正了嗎？」
+
+3. **TA-Lib 技術分析指標工具**：內建還原權息日 K 與 MA、KD、RSI、MACD、布林通道等常用指標；選裝 `[indicators]` extra 啟用 TA-Lib 指標引擎（40 個策展函式，`technical_indicator_info` 型錄＋`technical_compute_indicator` 統一入口）；另提供日→週／月多時間框架聚合（`technical_resample`）與 K 線型態偵測（`technical_detect_patterns`）。
+
+4. **法人預估**：`get_analyst_consensus` 提供分析師共識目標價（平均／中位數／最高／最低）、評等分佈與分期 EPS 預估。來源為 Yahoo Finance 第三方彙總（非官方交換資料），輸出恆附來源標註與查詢時間，僅供參考。
+
+5. **策略選股**：價值型／成長型模板與同業比較即開即用；`screening_run_custom` 支援開放條件選股（20 欄條件目錄×6 種運算元×all／any 組合）；選股結果可直接橋接進回測（`backtesting_from_screener`），串起「選股→策略驗證」兩段工作流。
+
+6. **量化策略、機器學習與回測引擎**：選裝 `[backtesting]` extra 啟用 vectorbt 回測引擎：程式化策略回測、機器學習策略、walk-forward 分析、HTML 圖表報告與訊號表匯出；另有因子分析三件套（逐日截面 Spearman IC／ICIR／t-stat、分數分位前視報酬 spread、turnover），方法論逆向自 alphalens-reloaded、零執行期依賴。bawan 不提供下單執行——這些定位為策略研究與驗證的工具鏈。
+
+7. **投資組合管理**：自選股管理、交易日誌、風險分析（Historical VaR、Beta 暴露度）；價格警示支援五類 condition，涵蓋自選股＋持倉 universe（scheduler 共享單例掃描）；選裝 `[portfolio-opt]` extra 以 PyPortfolioOpt 做組合最佳化（最大 Sharpe、最小波動、高效前沿、階層風險-parity（HRPOpt））；風險快照、警報歷史與確認機制皆持久化。
+
+8. **深度研究**：選裝 `[research]` extra 啟用 deep research agent：`research_run_comprehensive`（全面報告）、`research_analyze_company`（個股剖析）、`research_analyze_sentiment`（情緒分析）——多來源新聞與情緒聚合分析，新聞來源含 Anue／中時、FinMind（需 token）與自架 SearXNG，報告附來源引用。
+
+9. **自主研究迴圈**：RD-Agent 式研究迴圈：實驗 ledger 四支工具（`research_loop_create_experiment` 登記假說、`research_loop_list_experiments`／`research_loop_update_experiment` 推進狀態、`research_loop_record_finding` 記錄發現；sha256 簽名去重、寫入本地 SQLite）構成「假說登記→回測／factor 評估→發現記錄」的封閉迴路；`run_research_loop` prompt 範本驅動 agent 自主迭代（需選裝 `[backtesting]`）。
+
+此外，平臺另有程序內 cron 排程（選裝 `[scheduler]` extra）、13 個 prompt 範本、交易日感知價格歷史快取、本益比河流圖、財報健檢評分與 ETF／權證資料等能力，詳見 §4 MCP 工具簡介。
 
 本專案以**規格驅動（spec-driven）**方式開發：自兩個 MIT 授權上游專案（[TWSEMCPServer](https://github.com/twjackysu/TWStockMCPServer)、[maverick-mcp](https://github.com/wshobson/maverick-mcp)）以規格 store 提取、確認規格後逐階段移植，並透過契約測試與雜湊驗證保持與參照行為等價（規格 store 現行規範為 superwagui，詳見 [§5 開發過程](#5-開發過程簡述superwagui-規格驅動)）。
 
@@ -47,7 +69,7 @@
 | `research_loop` | RD-Agent 式研究迴圈：實驗 ledger 登記／狀態推進／發現記錄（本地 SQLite，4 支工具）；策略假說→回測／factor 評估→發現的封閉迴圈 |
 | `backtest` | 回測引擎與策略（含 HTML 圖表報告、訊號表匯出；需選裝 extra） |
 | `portfolio` | 自選股、交易日誌、風險分析 |
-| `macro` | 總經資料（twei 合併）：7 官方來源本地 SQLite 快取（央行/國發會/內政部/關稅署…），景氣儀錶板、出口動能、利率曲線、信用條件、市場估值/情緒、總經查詢（15 支工具） |
+| `macro` | 總經資料（twei 合併）：7 官方來源本地 SQLite 快取（央行/國發會/內政部/關務署…），景氣儀錶板、出口動能、利率曲線、信用條件、市場估值/情緒、總經查詢（15 支工具） |
 | `analyst` | 法人預估共識：分析師目標價、評等分佈、分期 EPS 預估（Yahoo Finance 第三方彙總，僅供參考；1 支工具） |
 | `platform` | 伺服器組裝、HTTP 使用者端、快取、分頁、錯誤處理、registry |
 
@@ -217,7 +239,7 @@ m = build_server(); print('ok', m.name)"
 | `securities` | 央行經研處 | 「證券劃撥存款」月報（macro 快取） |
 | `mol` | 內政部 | 各項統計（戶口、移民、物價、就業、薪資；macro 快取，data.gov.tw） |
 | `bot` | 央行外匯/利率類統計 | data.gov.tw JSON（macro 快取，滾動 ~3 年） |
-| `customs` | 財政部關稅署 | 進出口統計（macro 快取，2014 起） |
+| `customs` | 財政部關務署 | 進出口統計（macro 快取，2014 起） |
 | `stocks` | 上市/上櫃公司 | 每月自結盈餘（macro 快取，data.gov.tw） |
 | `yahoo` | Yahoo Finance（奇摩股市） | 法人預估共識：分析師目標價、評等分佈、分期 EPS（第三方彙總，非官方交換資料；bawan.analyst） |
 | （研究通道） | Anue/中時、FinMind、SearXNG | 新聞搜尋與情緒分析來源；FinMind 需 token、SearXNG 需自架 |

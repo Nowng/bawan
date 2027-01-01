@@ -26,6 +26,19 @@
   - (b) 若確定無資料 → 測試改為「允許空結果但結構正確」或改用確有資料的月份；
   - (c) 若頁面結構變更 → 更新 parser 與契約測試。
 
+## 3. 機關名稱「關稅署」應為「關務署」（待辦：批次修正＋spec 引用 re-anchor）
+
+- **發現脈絡**：2027-01-01 README 專案簡介改寫輪，查證總經資料來源機關名稱時發現：正式名稱為「財政部關務署」——民國 102 年（2013）元旦由「財政部關稅總局」組織改造更名（來源：web.customs.gov.tw 業務介紹／海關大事紀；data.gov.tw dataset 6053「海關進出口貿易統計」提供機關＝財政部關務署）。「財政部關稅署」並非存在机关，屬上游（twei）延誤的命名錯誤。
+- **已修正（本輪）**：README.md 專案簡介段落、§4 macro 分類列（L72）、§4 資料來源表 `customs` 列（L242）——關稅署→關務署；README 引用已 re-anchor（docs-merge.md：README 1-320，digest sha256:23651ddd…）。
+- **未修正（被 spec 引用，不能直接改）**：
+  - `bawan/platform/registry.py:50,53`（15 支 spec 引用）
+  - `bawan/macro/tools.py:311`（20 支 spec 引用）
+  - `bawan/macro/parsers/customs.py:1`（2 支 spec 引用）
+  - `bawan/macro/__init__.py:4`（0 支引用，可直接改）
+  - `skills/bawan/SKILL.md:2277`（docs-merge 引用 6-2328）
+  - `skills/bawan-macro-analysis/SKILL.md:14`（docs-merge 引用 6-219、signal-governance-constraint 引用）
+- **待辦**：批次修正時需对下列檔案的 spec 引用重新錨定（重算各引用範圍 digest），再跑 `spwg verify` 確認 citations 全數通過與 drift 0。
+
 ## 附註（非阻塞觀察）
 
 - `tests/integration/test_taifex.py::TestOpenApiServesJson::test_openapi_still_serves_json_for_some_endpoint` 出現 urllib3 `InsecureRequestWarning`（對本機測試 server 的未驗證 HTTPS 連線；測試本身通過）。低優先：可評估測試端關閉該 warning 或改用 http。
