@@ -87,7 +87,19 @@
 - T6 複驗（冷卻後約 10 分鐘）仍 403 → 與 §1「端點層 bot 阻擋（非 code regression）」判讀一致；bawan 斷路器／冷卻機制按設計作動（冷卻期間不送出請求、不延長封鎖）。
 - **待辦**：同 §1（隔時重跑／UA 與請求參數查驗）；本節僅補強證據。
 
-## 11. 測試 harness 改善項（tests/field/run_field_smoke.py，待辦：下輪測試一併處理）
+## 11. 測試 harness 改善項（tests/field/run_field_smoke.py）——✅ 全數 resolved（2027-01-01）
+
+> **Resolved 2027-01-01**：六項全數落地於 `tests/field/run_field_smoke.py`：
+> ① 30s 分段上限→完整 remaining 讀取；② classify() 加 payload 級健康檢查
+> （content_issue()：errors[]/NoneType/status:error/Traceback → 假綠判 FAIL）；
+> ③ list 型參數 schema 型別識別；④ pre_setup（--allow-write 建 throwaway
+> watchlist）＋write 守則（WRITE_RE/GENERIC_WRITE_RE 唯讀紀律攛截）；
+> ⑤ free-form 必填→NAME_PATTERNS 合成（ticker/name/expiry/query 等）；
+> ⑥ probe 分類→上游失敗（403/429/timeout）改標 WARN（inconclusive）。
+> 另增 CLI：--date/--date-alt（雙路徑日期）、--tools（targeted 複驗）、
+> --allow-write；serverInfo 版本、server 自動推導、T3 liveness。
+> 可重複執行範本：**`docs/pre-release-testing.md`**（每次 pre-release 必跑）。
+> 以下為歷史記錄。
 
 - **30s 分段讀取上限**：`:96` `_read_line(min(remaining, 30.0))` → >30s 冷呼叫誤報 FAIL（`no response within 30.0s`：backtesting_run_backtest/get_pe_river_chart/macro_sync 共 3 筆；T3 暖重試全數通過）。應以完整 remaining 讀取。
 - **classify() 只看 isError**（`:247-254`）：payload 內 section 級錯誤假綠（post_market_briefing、macro_business_cycle）。應加內容層健康檢查。

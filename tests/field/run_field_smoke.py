@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Field-test harness — black-box MCP stdio test of an installed bawan server.
 
-Layers (see docs/field-test-plan-2027-01-01.md):
+Layers (see docs/field-test-plan-2027-01-01.md; reusable runbook:
+docs/pre-release-testing.md):
   T0  launch server, tools/list + resources/list, reconcile vs SKILL.md catalog
+  SETUP  opt-in (--allow-write): throwaway watchlist for stateful tools
   T2  every exposed tool called at least once (schema-driven minimal args);
       date-parameter tools additionally called with an explicit date (dual path)
-  T3  boundary / error probes (~25) on a sample, with liveness checks
+  T3  boundary / error probes (~25) on a sample, with liveness checks;
+      upstream failures (403/429/...) classified WARN (inconclusive), not PASS
   T5  assembly tools + read_my_holdings_resource
 
-Discipline: read-only tools only; 1.0 s sleep between live calls; every call
-recorded as JSONL {layer, category, tool, args, status, duration_s, snippet,
-error}. Statuses: PASS / WARN / FAIL / SKIP.
+Discipline: read-only by default (writes only under --allow-write); 1.0 s
+sleep between live calls; every call recorded as JSONL {layer, category, tool,
+args, status, duration_s, snippet, error, note}. Statuses: PASS / WARN / FAIL /
+SKIP. classify() also runs a payload-level health check so isError=False but
+corrupt payloads (false greens) surface as FAIL.
 """
 from __future__ import annotations
 
@@ -31,7 +36,24 @@ SLOW_WARN_S = 60.0            # compute budget; above -> WARN (still PASS)
 SNIPPET_CHARS = 300
 
 DATE_DEFAULT = "20261230"     # newest known trading day at test time
-DATE_ALT = "20261201"
+DATE_ALT = "20261201"         # override per run via --date / --date-alt
+
+UPSTREAM_RE = re.compile(
+    r"429|403|rate.?limit|too many|冷卻|查詢失敗|upstream|timed?\s?out|"
+    r"no response within|connection|connect|network|DNS|SSL|EOF", re.I)
+
+# Write tools: persist state. Skipped under read-only discipline unless
+# --allow-write (2027-01-01 smoke: watchlist_create fired accidentally once
+# schema-driven arg synthesis made it resolvable — guard now explicit).
+WRITE_RE = re.compile(
+    r"portfolio_(add_position|remove_position|clear_portfolio"
+    r"|journal_(add_trade|close_trade)"
+    r"|price_alert_(add|remove)|risk_alert_acknowledge|risk_snapshot_save"
+    r"|watchlist_(add|create|remove))"
+    r"|backtesting_create_strategy_ensemble"
+    r"|research_loop_(create|update)_experiment"
+    r"|scheduler_(add_job|remove_job|run_now)", re.I)
+GENERIC_WRITE_RE = re.compile(r"^(create|delete|update|remove|import|clear|reset|save)_", re.I)
 
 CAT_RE = re.compile(r"^##\s+\d+\.\s+(.+?)（(\d+)\s*支）")
 TOOL_RE = re.compile(r"^###\s+([A-Za-z0-9_]+)\s*$")
@@ -149,14 +171,23 @@ class McpClient:
             self.proc.kill()
 
 
-NAME_PATTERNS = [
-    (re.compile(r"stock|symbol|securities|tid|seid|code|^id$", re.I), "2330"),
-    (re.compile(r"start.*(date|day)|begin", re.I), DATE_ALT),
-    (re.compile(r"(end|to).*(date|day)", re.I), DATE_DEFAULT),
-    (re.compile(r"date|day|rocdate|trade", re.I), DATE_DEFAULT),
-    (re.compile(r"month", re.I), "202612"),
-    (re.compile(r"year", re.I), "2026"),
-]
+def _build_name_patterns():
+    """(rebuilt in main() so --date/--date-alt take effect)."""
+    return [
+        (re.compile(r"stock|symbol|securities|tid|seid|code|^id$", re.I), "2330"),
+        (re.compile(r"ticker", re.I), "2330"),
+        (re.compile(r"^name$", re.I), "field-test"),
+        (re.compile(r"query|keyword|topic|search", re.I), "台積電"),
+        (re.compile(r"start.*(date|day)|begin", re.I), DATE_ALT),
+        (re.compile(r"(end|to).*(date|day)", re.I), DATE_DEFAULT),
+        (re.compile(r"date|day|rocdate|trade", re.I), DATE_DEFAULT),
+        (re.compile(r"expiry|expire", re.I), DATE_DEFAULT),
+        (re.compile(r"month", re.I), "202612"),
+        (re.compile(r"year", re.I), "2026"),
+    ]
+
+
+NAME_PATTERNS = _build_name_patterns()
 
 EXAMPLE_RE = re.compile(r"[\"'（(]([A-Za-z0-9_\-]{3,12})[\"'）)]")
 
@@ -171,6 +202,27 @@ def _example_from_desc(desc: str):
     if m and re.fullmatch(r"\d{4,6}", m.group(1)):
         return m.group(1)
     return None
+
+
+def _array_element(ps: dict, pname: str, desc: str):
+    """Synthesize one example element for a string-array param (schema-driven).
+
+    Returns None when the element type/example is unknown (object arrays, bare
+    numbers) — the caller then SKIPs honestly instead of firing a call with an
+    empty list that the server rejects (2027-01-01 field round: 12 false FAILs).
+    """
+    items = ps.get("items") or {}
+    itype = items.get("type") or "string"
+    if isinstance(itype, list):
+        itype = itype[0]
+    if itype != "string":
+        return None
+    if items.get("enum"):
+        return items["enum"][0]
+    for rx, v in NAME_PATTERNS:
+        if rx.search(pname):
+            return v
+    return _example_from_desc(items.get("description", "") or desc)
 
 
 def build_args(schema: dict, overrides):
@@ -199,9 +251,14 @@ def build_args(schema: dict, overrides):
             elif ptype == "boolean":
                 val = False
             elif ptype == "array":
-                val = []
+                elem = _array_element(ps, pname, desc)
+                if elem is None:
+                    return None, (f"required param '{pname}' is an array whose "
+                                  f"element example is unknown — override/pre-setup needed")
+                val = [elem]
             elif ptype == "object":
-                val = {}
+                return None, (f"required param '{pname}' is an object — cannot "
+                              f"synthesize domain data (override/pre-setup needed)")
         if val is None:
             return None, f"required param '{pname}' unfilled (type={ptype})"
         args[pname] = val
@@ -244,29 +301,103 @@ def snippet_of(result: dict) -> str:
         return ""
 
 
-def classify(result: dict, duration: float) -> str:
+PAYLOAD_ERROR_RES = [
+    (re.compile(r'"errors"\s*:\s*\[\s*[^\]\s}]', re.I), "payload errors[] non-empty"),
+    (re.compile(r"'NoneType' object has no attribute"), "NoneType attribute error"),
+    (re.compile(r'"status"\s*:\s*"error"'), 'payload status="error"'),
+    (re.compile(r"Traceback \(most recent call last\)"), "python traceback in payload"),
+]
+
+
+def content_issue(text: str):
+    """Payload-level health check: catches false greens (isError=False but the
+    JSON body carries section-level failures — 2027-01-01 round: post_market_
+    briefing, macro_business_cycle)."""
+    for rx, label in PAYLOAD_ERROR_RES:
+        if rx.search(text or ""):
+            return label
+    return None
+
+
+def classify(result: dict, duration: float):
+    """-> (status, note)."""
+    text = " ".join(c.get("text", "") for c in result.get("content", [])
+                    if c.get("type") == "text")
     if result.get("isError"):
-        return "FAIL"
+        return "FAIL", "isError"
+    issue = content_issue(text)
+    if issue:
+        return "FAIL", f"payload-level defect: {issue}"
     if duration > SLOW_WARN_S:
-        return "WARN"
+        return "WARN", f"slow call ({duration}s > {SLOW_WARN_S}s budget)"
     if not result.get("content"):
-        return "WARN"
-    return "PASS"
+        return "WARN", "empty content"
+    return "PASS", None
+
+
+def pre_setup(client, exposed: dict, rec, allow_write: bool) -> dict:
+    """Best-effort stateful pre-setup (opt-in --allow-write).
+
+    Creates a throwaway watchlist so watchlist-dependent tools receive a real
+    id. Portfolio/journal domain data is NOT synthesized — those tools stay
+    SKIP unless overrides are supplied (template: stateful tools section).
+    """
+    ov: dict = {}
+    if not allow_write or "portfolio_watchlist_create" not in exposed:
+        return ov
+    name = f"fieldtest-{time.strftime('%Y%m%d%H%M%S')}"
+    try:
+        t = time.monotonic()
+        res = client.call_tool("portfolio_watchlist_create", {"name": name})
+        d = round(time.monotonic() - t, 1)
+        text = snippet_of(res)
+        m = re.search(r'"(?:watchlist_)?id"\s*:\s*"?([A-Za-z0-9_\-]+)"?', text)
+        if res.get("isError"):
+            rec.log(layer="SETUP", tool="portfolio_watchlist_create",
+                    status="FAIL", duration_s=d, snippet=text, error="isError")
+        elif m:
+            ov["watchlist_id"] = m.group(1)
+            ov["watchlist_name"] = name
+            rec.log(layer="SETUP", tool="portfolio_watchlist_create",
+                    status="PASS", duration_s=d, snippet=text)
+            rec.progress(f"[SETUP] watchlist created id={m.group(1)}")
+        else:
+            rec.log(layer="SETUP", tool="portfolio_watchlist_create",
+                    status="WARN", duration_s=d, snippet=text,
+                    error="id not parseable from response")
+    except Exception as e:
+        rec.log(layer="SETUP", tool="portfolio_watchlist_create",
+                status="FAIL", error=str(e)[:200])
+    return ov
 
 
 def main():
+    global DATE_DEFAULT, DATE_ALT, NAME_PATTERNS
     ap = argparse.ArgumentParser()
     ap.add_argument("--server", required=True)
     ap.add_argument("--skill-md", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--skip-t3", action="store_true")
+    ap.add_argument("--date", default=DATE_DEFAULT,
+                    help="newest trading day at test time (end_date/date fill)")
+    ap.add_argument("--date-alt", default=DATE_ALT,
+                    help="older trading day (start_date fill)")
+    ap.add_argument("--cwd", default=None,
+                    help="server cwd (default: derived from --server path)")
+    ap.add_argument("--allow-write", action="store_true",
+                    help="opt-in: SETUP creates a throwaway watchlist; confirm=True injected")
+    ap.add_argument("--tools", default="",
+                    help="comma-separated regex filter: only matching tools (targeted re-runs)")
     args = ap.parse_args()
+
+    DATE_DEFAULT, DATE_ALT = args.date, args.date_alt
+    NAME_PATTERNS = _build_name_patterns()
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     rec = Recorder(out_dir)
     server_path = Path(args.server).expanduser()
-    cwd = server_path.parent.parent
+    cwd = Path(args.cwd) if args.cwd else server_path.parent.parent
 
     t0 = time.monotonic()
     rec.progress(f"[T0] launching {server_path} (first run builds venv)")
@@ -324,12 +455,36 @@ def main():
     cat_of = {t: c for c, ts in cats for t in ts}
     overrides = {"post_market_briefing": {}, "portfolio_watchlist_brief": {},
                  "technical_get_full_technical_analysis": {}}
+    setup_ov = pre_setup(client, exposed, rec, args.allow_write)
+    tool_filter = None
+    if args.tools:
+        pats = [re.compile(p.strip(), re.I) for p in args.tools.split(",") if p.strip()]
+        tool_filter = lambda n: any(p.search(n) for p in pats)
     n_pass = n_warn = n_fail = n_skip = 0
     for i, tool in enumerate(tools, 1):
         name = tool["name"]
+        if tool_filter and not tool_filter(name):
+            continue
         schema = tool.get("inputSchema", {}) or {}
         layer = "T5" if name in overrides else "T2"
-        a, reason = build_args(schema, overrides.get(name))
+        if not args.allow_write and (WRITE_RE.search(name)
+                                     or GENERIC_WRITE_RE.match(name)):
+            n_skip += 1
+            rec.log(layer=layer, category=cat_of.get(name, "?"), tool=name,
+                    status="SKIP",
+                    error="write tool — read-only discipline "
+                          "(re-run with --allow-write to exercise)")
+            rec.progress(f"[{i}/{len(tools)}] SKIP {name}: write tool "
+                         f"(read-only discipline)")
+            continue
+        base_ov = dict(overrides.get(name) or {})
+        props = schema.get("properties", {}) or {}
+        for kp in ("watchlist_id", "watchlist_name"):
+            if kp in props and kp in setup_ov and kp not in base_ov:
+                base_ov[kp] = setup_ov[kp]
+        if args.allow_write and "confirm" in props and "confirm" not in base_ov:
+            base_ov["confirm"] = True
+        a, reason = build_args(schema, base_ov)
         if a is None:
             n_skip += 1
             rec.log(layer=layer, category=cat_of.get(name, "?"), tool=name,
@@ -340,10 +495,10 @@ def main():
             t = time.monotonic()
             res = client.call_tool(name, a)
             d = round(time.monotonic() - t, 1)
-            st = classify(res, d)
+            st, note = classify(res, d)
             rec.log(layer=layer, category=cat_of.get(name, "?"), tool=name,
                     args=a, status=st, duration_s=d, snippet=snippet_of(res),
-                    error=("isError" if res.get("isError") else None))
+                    error=note)
             n_pass += st == "PASS"
             n_warn += st == "WARN"
             n_fail += st == "FAIL"
@@ -366,11 +521,10 @@ def main():
                     t = time.monotonic()
                     res2 = client.call_tool(name, a2)
                     d2 = round(time.monotonic() - t, 1)
-                    st2 = classify(res2, d2)
+                    st2, note2 = classify(res2, d2)
                     rec.log(layer="T2", category=cat_of.get(name, "?"),
                             tool=name, args=a2, status=st2, duration_s=d2,
-                            snippet=snippet_of(res2),
-                            error=("isError" if res2.get("isError") else None),
+                            snippet=snippet_of(res2), error=note2,
                             note="explicit-date variant")
                     rec.progress(f"[{i}/{len(tools)}] {st2} {name} (date variant, {d2}s)")
                 except Exception as e:
@@ -432,15 +586,25 @@ def main():
                 res = client.call_tool(tool_name, a)
                 d = round(time.monotonic() - t, 1)
                 is_err = bool(res.get("isError"))
+                err_text = snippet_of(res) if is_err else ""
+                if is_err and UPSTREAM_RE.search(err_text):
+                    st, nt = "WARN", ("upstream failure — probe inconclusive "
+                                      "(external factor, not input validation)")
+                elif is_err:
+                    st, nt = "PASS", "informational error (expected)"
+                else:
+                    st, nt = "WARN", "no error raised — check semantics"
                 rec.log(layer="T3", probe=kind, tool=tool_name, args=a,
-                        status="PASS" if is_err else "WARN", duration_s=d,
-                        snippet=snippet_of(res),
-                        note="informational error (expected)" if is_err
-                        else "no error raised — check semantics")
+                        status=st, duration_s=d, snippet=snippet_of(res),
+                        error=err_text[:200] if is_err else None, note=nt)
             except McpError as e:
+                msg = str(e)
+                if UPSTREAM_RE.search(msg):
+                    st, nt = "WARN", "upstream failure — probe inconclusive"
+                else:
+                    st, nt = "PASS", "JSON-RPC error (expected for bad input)"
                 rec.log(layer="T3", probe=kind, tool=tool_name, args=a,
-                        status="PASS", error=str(e)[:300],
-                        note="JSON-RPC error (expected for bad input)")
+                        status=st, error=msg[:300], note=nt)
             except Exception as e:
                 rec.log(layer="T3", probe=kind, tool=tool_name, args=a,
                         status="FAIL", error=str(e)[:300])
@@ -464,6 +628,8 @@ def main():
         "missing_from_exposure": missing, "extra_exposed": extra,
         "resources": res_names, "by_status": by_status, "by_layer": by_layer,
         "launch_s": launch_s, "fails": fails,
+        "date_default": DATE_DEFAULT, "date_alt": DATE_ALT,
+        "allow_write": args.allow_write, "tools_filter": args.tools or None,
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

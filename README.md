@@ -355,6 +355,7 @@ bawan 不是手寫的重複實作，而是以 superwagui spec store 為核心的
 11. **tech-debt cleanup**（2026-12-30 起）：六階段技術債清理——Phase 0 機械清理與 citations/drift 重錨已交付，後續階段排程中。
 12. **broker-branch-flow**（2026-12-31）：券商分公司排行／彙總工具＋availability gate；13 條 specs。
 13. **longrange-price-yfinance**（2026-12-31）：價格跨度路由器——≤30 日 TWSE 月抓、>30 日 yfinance 整段抓取；ticker_map ISIN 同步；19 條 specs。
+14. **Pre-release 實機測試 runbook**（2027-01-01）：278 工具 field 完整輪（PASS 254／FAIL 60／SKIP 32／WARN 7，含逐筆 triage）→ harness 六項改善全數落地（假綠偵測、雙路徑日期、write 守則、上游 WARN 分類）→ 可重複 runbook `docs/pre-release-testing.md` 列入每次 pre-release 環節； defect 與改善規劃見 `docs/release-plan-v1.2.0.md`。
 
 ### 變更管理（範例）
 
@@ -367,6 +368,8 @@ bawan 不是手寫的重複實作，而是以 superwagui spec store 為核心的
 - `docs/design/*-ledger.md` — 決策 ledger（裁示、偏離、closeout）
 - `docs/design/*-verification-report.md` — 驗證報告
 - `docs/superwagui/` — 設計文件（specs/）與實作計畫（plans/）；sdd 歸檔（ledger/）
+- `docs/pre-release-testing.md` — **Pre-release 實機測試 runbook（範本）**：每次版號推進前必跑；含分層判定、失敗 triage、發版 Gate 與報告模板
+- `docs/BACKLOG.md` — 缺陷與改善清單（含 triage 分類）；`docs/release-plan-v1.2.0.md` — 下一版改善規劃
 - spec store：repo 內 `.superwagui/`（規格節點＋引用 digest＋audit log；引用路徑以 repo 根目錄為根，如 `bawan/...`、`tests/...`；衍生性 facts `.superwagui/facts.json` 不入庫）
 
 ### 本機重現驗證
