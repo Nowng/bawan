@@ -1,6 +1,6 @@
 [project]
 name = "bawan"
-version = "0.1.0"
+version = "1.1.0"
 description = "Bawan MCP server — TW financial-data tools"
 requires-python = ">=3.12"
 dependencies = [
