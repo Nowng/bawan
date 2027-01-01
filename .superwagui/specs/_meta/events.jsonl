@@ -2076,3 +2076,4 @@
 {"at":"2026-12-31T09:47:34.150Z","specId":"bawan.sources.ticker-map.public-api","action":"link","by":"agent"}
 {"at":"2026-12-31T09:47:34.153Z","specId":"bawan.sources.ticker-map.entry-schema","action":"link","by":"agent"}
 {"at":"2027-01-01T01:25:29.928Z","specId":"(store)","action":"source_root_set","by":"open","note":"sourceRoot /mnt/md0/raid0_home/sensei/works/stock/bawan-mcp -> /mnt/md0/raid0_home/sensei/works/bawan"}
+{"at":"2027-01-01T03:55:00.533Z","specId":"bawan.taalgo.portfolio-optimizer-reverse","action":"update","by":"agent","note":"drift 修复：三筆 pypfopt 引用去除尾部空行後 re-anchor，使 citations 與 drift 後端 digest 一致；規格內容不變","from":"confirmed","to":"confirmed"}

@@ -20,18 +20,18 @@ sources:
     certainty: static
   - path: .venv/lib/python3.13/site-packages/pypfopt/base_optimizer.py
     startLine: 25
-    endLine: 124
-    digest: sha256:85e21e4e7076484d7899737ca5888573baa632beb67d2fdff67bfe3ac82390aa
+    endLine: 122
+    digest: sha256:f532478b554c17f69ea6ac5874909df7b250bc0b002b75206f2b2d935b5e7663
     certainty: static
   - path: .venv/lib/python3.13/site-packages/pypfopt/expected_returns.py
     startLine: 29
-    endLine: 40
-    digest: sha256:c5308698a91c811ef0979cfc371214c29d93517724aa4d96189581ad7277fa6d
+    endLine: 38
+    digest: sha256:6b0278d528e8396defa0204f38dcfec6a6a0b0cba23904efef3d38b4c662220d
     certainty: static
   - path: .venv/lib/python3.13/site-packages/pypfopt/risk_models.py
     startLine: 150
-    endLine: 178
-    digest: sha256:3119effac2b4033ac01f407e96fa64bf1031285e7cb361d8f2dc39f700ac31d9
+    endLine: 176
+    digest: sha256:a9c3b814c68658312460fb390611bae27e3949dec98dbfe31e10132a6543673e
     certainty: static
   - path: .venv/lib/python3.13/site-packages/pypfopt/hierarchical_portfolio.py
     startLine: 25
@@ -50,5 +50,12 @@ review:
     by: user
     action: transition
     note: 使用者裁示確認（m17887）。
+  - at: 2027-01-01
+    by: agent
+    action: edit
+    note: Re-anchor 三筆 pypfopt 引用：去除引用範圍尾部空行（base_optimizer
+      [25,124]→[25,122]、expected_returns [29,40]→[29,38]、risk_models
+      [150,178]→[150,176]），digest 同步更新。規格內容未變。原因：drift 後端計算 digest
+      前裁剪尾部空行、citations 後端不裁剪，原引用（含尾部空行）被 drift 誤判為 changed；re-anchor 後兩後端一致。
 ---
 
