@@ -1,3 +1,8 @@
+---
+name: bawan-stock-option-analysis
+description: TXO options & futures analysis playbook — put/call ratio sentiment, large-trader positions, strike structure, hedging pressure, expiry events; stock futures as the single-stock directional substitute (TWSE has no single-stock options). 分析臺指期/選擇權部位、避險壓力與到期事件時使用。
+---
+
 # bawan 選擇權與期貨分析 Playbook
 
 > **用途**：以臺指選擇權（TXO）為主的指數衍生品分析：情緒（PCR）、部位（大額交易人、三大法人）、履約價結構、規避壓力與結算事件；並涵蓋個股股票期貨疊加。

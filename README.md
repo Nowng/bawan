@@ -13,7 +13,7 @@
 
 本專案以**規格驅動（spec-driven）**方式開發：自兩個 MIT 授權上游專案（[TWSEMCPServer](https://github.com/twjackysu/TWStockMCPServer)、[maverick-mcp](https://github.com/wshobson/maverick-mcp)）以規格 store 提取、確認規格後逐階段移植，並透過契約測試與雜湊驗證保持與參照行為等價（規格 store 現行規範為 superwagui，詳見 [§5 開發過程](#5-開發過程簡述superwagui-規格驅動)）。
 
-- 版本：1.0.0｜執行環境：Python ≥ 3.12｜框架：FastMCP 4.1.3
+- 版本：1.1.0｜執行環境：Python ≥ 3.12｜框架：FastMCP 4.1.3
 - 規模：**278 個 MCP 工具**、**13 個 prompt 範本**（9 個工具使用範本＋4 個工作流程 prompt；其中 `run_backtest_workflow`、`run_research_loop` 需 `[backtesting]` 選裝，未安裝時為 11 個）
 - 傳輸：stdio（預設）或 streamable HTTP（預設 `127.0.0.1:8003`，路徑 `/mcp`）
 
@@ -95,9 +95,19 @@ client 設定指向 `http://127.0.0.1:8003/mcp`；健康檢查：`curl http://12
 
 > 上游專案的公開示範（VS Code Copilot、Gemini CLI）同樣適用：只要 client 支援 MCP 的 tools/prompts 即可。
 
+### 方式 C：pi 一鍵安裝（pi package）
+
+倉庫根附 pi package manifest（`package.json`，`pi-package`）＋ `mcp.json` ＋ `bin/bawan-mcp` 啟動 wrapper，在 pi（[pi-rust](https://github.com/yannelli/pi-rust)）agent 下一行安裝：
+
+```bash
+pi install git:github.com/Nowng/bawan
+```
+
+安裝後 pi 自動：(1) 將 `mcp.json` 的 bawan stdio server 註冊為 `mcp__bawan__bawan`（工具以 `mcp__bawan__<tool>` 命名空間提供）；(2) 載入 `skills/*/SKILL.md` 全部 playbook 為 agent skills。執行期需求：本機已裝 pi 與 [uv](https://docs.astral.sh/uv/)——`bin/bawan-mcp` 以 `uv run` 啟動 `python -m bawan.platform.app`，首次啟動自動同步依賴。
+
 ### 附隨 skills（agent playbooks）
 
-倉庫 `skills/` 附 8 份 playbook，讀者為小型語言模型：`bawan.md`（唯一工具介面型錄）＋7 份分析工作流程（個股技術面、大盤、總經、基本面、選擇權、市場情緒、研究迴圈）。接 LLM agent 時建議將 `bawan.md` 載入 system prompt，並依任務型別載入對應 playbook；研究迴圈流程見 `bawan-research-loop.md`（假說登記→回測→factor 評估→發現記錄）。
+倉庫 `skills/` 附 8 份 playbook（各為 `skills/<name>/SKILL.md`，pi 可直接載入），讀者為小型語言模型：`skills/bawan/SKILL.md`（唯一工具介面型錄）＋7 份分析工作流程（個股技術面、大盤、總經、基本面、選擇權、市場情緒、研究迴圈）。接 LLM agent 時建議將工具型錄載入 system prompt，並依任務型別載入對應 playbook；研究迴圈流程見 `skills/bawan-research-loop/SKILL.md`（假說登記→回測→factor 評估→發現記錄）。
 
 ---
 

@@ -1,3 +1,8 @@
+---
+name: bawan-stock-sentiment-analysis
+description: TW stock sentiment playbook — foreign & ETF flows, margin trading, block trades, insider changes, overheating alerts, news events. 判讀個股市場情緺（外資與 ETF 流向、融資融券、鉅額交易、內部人、過熱警示、新聞事件）時使用。
+---
+
 # bawan 個股情緒分析 Playbook
 
 > **用途**：從籌碼、資金流與行為訊號判斷單一股票的市場情緒：外資與 ETF 流向、融資融券（槓桿情緒）、鉅額交易（法人佈局）、內部人動向、過熱與風險警示、新聞事件。

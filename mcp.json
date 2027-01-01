@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bawan": {
+      "command": "~/.pi/agent/git/github.com/Nowng/bawan/bin/bawan-mcp",
+      "description": "bawan — TW stock market MCP server (278 read-only tools: quotes, fundamentals, chips, options, ESG, screening, technical, macro, backtest, factor)"
+    }
+  }
+}

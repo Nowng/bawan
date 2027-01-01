@@ -1,3 +1,8 @@
+---
+name: bawan
+description: bawan MCP tool catalog — 278 read-only TW market tools (quotes, fundamentals, chips, options/futures, ESG, screening, technical, macro, backtest, factor, scheduler, analyst consensus). Look up any bawan tool's category, parameters and types here before calling. The only authoritative tool-interface manual. 需要查詢 bawan 工具的分類、參數或型別時，以本手冊為準。
+---
+
 # bawan MCP 工具介面手冊
 
 bawan 是臺股股市 MCP 伺服器，提供 **278 支**工具，涵蓋行情、財報、籌碼、期權、ESG、選股、技術分析、總經資料、投資組合、回測、因子分析、排程與法人預估共識。本檔案是**唯一的工具介面手冊**：每支工具的分類、引數與型別以本檔案為準。

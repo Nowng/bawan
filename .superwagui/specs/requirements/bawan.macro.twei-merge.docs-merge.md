@@ -13,19 +13,19 @@ sources:
     endLine: 127
     digest: sha256:dd671503a5855d8d8824b13302ceab81ce63eb22ed0a38fac1fde7b4645da4a7
     certainty: static
-  - path: skills/bawan.md
-    startLine: 1
-    endLine: 2323
+  - path: skills/bawan/SKILL.md
+    startLine: 6
+    endLine: 2328
     digest: sha256:3632a0c14dec38baca5b0d671a14aebf67545674b1576b8f6d33a103df2bede5
     certainty: static
   - path: README.md
     startLine: 1
-    endLine: 289
-    digest: sha256:8a48c3ce7cd0f12dd14c99f703c3ff56ab08888919e1d184790e57b0aeb587a5
+    endLine: 299
+    digest: sha256:35e6aae50c889f2aaf2db9298402e3f0707edfdf6178cf3a8f5e7d5fd77cebce
     certainty: static
-  - path: skills/bawan-macro-analysis.md
-    startLine: 1
-    endLine: 214
+  - path: skills/bawan-macro-analysis/SKILL.md
+    startLine: 6
+    endLine: 219
     digest: sha256:c9a1affe1a64a05ede5b029bab9649d5edb86f9f5bfcfea2620ef8876655ca4c
     certainty: static
 edges: []

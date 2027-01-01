@@ -1,3 +1,8 @@
+---
+name: bawan-research-loop
+description: RD-Agent-style research loop playbook — hypothesis registry → backtest/factor evaluation → findings log, driven by the run_research_loop prompt and research_loop_* tools. 執行系統化假說驅動研究（假說登記→回測→factor 評估→發現記錄）時使用。
+---
+
 # bawan 研究迴圈 Playbook（RD-Agent 式）
 
 搭配 `run_research_loop` prompt 與 `research_loop_*` 實驗ledger工具使用的標準迴圈走法。

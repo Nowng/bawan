@@ -1,3 +1,8 @@
+---
+name: bawan-market-overview
+description: TW market overview playbook — trend, volume, fund flows (三大法人/融資融券) and sentiment for the listed market. 分析臺股大盤趨勢、量能、資金流與市場情緺時使用。
+---
+
 # bawan 大盤分析 Playbook
 
 > **用途**：分析臺股大盤（上市市場為主）的趨勢、量能、資金流與情緒，產出結構化的大盤報告。

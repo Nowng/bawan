@@ -13,9 +13,9 @@ sources:
     endLine: 394
     digest: sha256:07db09434fb94f7cad541bcf8a395e83643af5471ff21e19b7f8ade615a7824c
     certainty: static
-  - path: skills/bawan-macro-analysis.md
-    startLine: 25
-    endLine: 27
+  - path: skills/bawan-macro-analysis/SKILL.md
+    startLine: 30
+    endLine: 32
     digest: sha256:57c057795a67936cc58415b0056d9424d32ba3032d1be1f97831821d2ecf9743
     certainty: static
 edges: []

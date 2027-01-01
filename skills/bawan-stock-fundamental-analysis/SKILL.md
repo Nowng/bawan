@@ -1,3 +1,8 @@
+---
+name: bawan-stock-fundamental-analysis
+description: TW stock fundamental analysis playbook — business & industry, growth, profitability, capital structure, valuation, dividends, governance risk. 分析個股基本面（業務與產業、成長性、烏利能力、財務結構、估值、股利、治理風險）時使用。
+---
+
 # bawan 個股基本面分析 Playbook
 
 > **用途**：分析單一股票的基本面：業務與產業、成長性、獲利能力、財務結構、估值、股利與治理風險，產出結構化的基本面報告。

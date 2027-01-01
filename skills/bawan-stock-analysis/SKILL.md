@@ -1,3 +1,8 @@
+---
+name: bawan-stock-analysis
+description: TW stock technical analysis playbook — price trend, technical indicators, volume, key price levels, plus the stock-futures overlay. 分析個股技術面（價格趨勢、技術指標、量能、關鍵價位＋股票期貨）時使用。
+---
+
 # bawan 個股技術面分析 Playbook
 
 > **用途**：分析單一股票的價格趨勢、技術指標、量能與關鍵價位；若該股有股票期貨，加上市場部位資料一併研判。

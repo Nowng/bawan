@@ -1,3 +1,8 @@
+---
+name: bawan-macro-analysis
+description: TW macro analysis playbook on bawan's twei cache (15 tools) — fixed order: business-cycle positioning → growth & external demand → prices → employment → money & credit → financial conditions → conclusion. 分析臺灣總體經濟時使用：景氣定位→成長與外需→物價→就業→貨幣與信用→金融條件→結論。
+---
+
 # 臺灣總體經濟分析（bawan 總經快取版）
 
 用 bawan 的總經工具（twei 合併快取，15 支，見 `bawan.md` §14），以大型投資機構研究報告的框架分析臺灣總體經濟。

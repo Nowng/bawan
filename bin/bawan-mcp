@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# bawan MCP stdio launcher — used by pi's package-mcp adapter
+# (pi install git:github.com/Nowng/bawan → mcp.json → this wrapper).
+# Starts `python -m bawan.platform.app` via uv; first run syncs project deps.
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
+UV=""
+if command -v uv >/dev/null 2>&1; then
+  UV="$(command -v uv)"
+elif [ -x "$HOME/.local/bin/uv" ]; then
+  UV="$HOME/.local/bin/uv"
+elif [ -x "$HOME/.cargo/bin/uv" ]; then
+  UV="$HOME/.cargo/bin/uv"
+else
+  echo "bawan-mcp: 'uv' not found (checked PATH, ~/.local/bin, ~/.cargo/bin)." >&2
+  echo "Install uv first: https://docs.astral.sh/uv/getting-started/installation/" >&2
+  exit 127
+fi
+
+exec "$UV" run --directory "$ROOT" python -m bawan.platform.app "$@"
