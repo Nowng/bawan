@@ -39,6 +39,12 @@
   - `skills/bawan-macro-analysis/SKILL.md:14`（docs-merge 引用 6-219、signal-governance-constraint 引用）
 - **待辦**：批次修正時需对下列檔案的 spec 引用重新錨定（重算各引用範圍 digest），再跑 `spwg verify` 確認 citations 全數通過與 drift 0。
 
+## 4. brokerflow 2 支工具未列入 SKILL.md 型錄（待查驗：文件缺口 vs 設計排除）
+
+- **發現脈絡**：2027-01-01 實機測試前盤點（launcher extras 修復）時發現：`bawan/brokerflow/tools.py:114` 的 `register_tools` 會註冊 `get_broker_branch_ranking` 與 `get_broker_branch_summary`（券商分點流向，依赖 brokerflow extra：ddddocr OCR＋beautifulsoup4），但 `skills/bawan/SKILL.md` 的 278 支型錄完全沒有這兩支——文件宣稱的「278 read-only tools」与程式可注册面存在落差。
+- **現行處置（本輪決定）**：launcher 的 extras 清单刻意不含 brokerflow（OCR 依赖沉重；且不在型錄）→ 預設安裝曝光面＝型錄 278＋資源工具 1，与文件精确對齊。
+- **待辦**：確認設計意图——(a) 若這兩支属於型錄：補進 SKILL.md 型錄＋launcher extras；(b) 若属 opt-in 領域：在 README/SKILL.md 說明 brokerflow extra 的启用方式，並考慮在缺席警告文案中指引。
+
 ## 附註（非阻塞觀察）
 
 - `tests/integration/test_taifex.py::TestOpenApiServesJson::test_openapi_still_serves_json_for_some_endpoint` 出現 urllib3 `InsecureRequestWarning`（對本機測試 server 的未驗證 HTTPS 連線；測試本身通過）。低優先：可評估測試端關閉該 warning 或改用 http。
